@@ -10,24 +10,24 @@
 /* ---------- tokens: light is the base, both dark states re-declare ---------- */
 :root{
   color-scheme: light;
-  --ground:#ECEFEA;
+  --ground:#F8EFF2;
   --surface:#FFFFFF;
-  --surface-2:#F4F7F2;
-  --ink:#17211D;
-  --ink-2:#4E5C55;
-  --ink-3:#7C8A82;
-  --line:#DCE2DA;
-  --line-2:#C6CFC3;
-  --accent:#14655A;
-  --accent-2:#0E4A42;
-  --accent-soft:#DCEBE5;
-  --ok:#2C7A55;
-  --warn:#8A6512;
-  --warn-soft:#F4EBD4;
-  --crit:#A03A31;
-  --ok-soft:#DBECE2;
+  --surface-2:#FCF4F7;
+  --ink:#2E1E27;
+  --ink-2:#6C5361;
+  --ink-3:#9C8492;
+  --line:#EEDCE3;
+  --line-2:#E0C6D1;
+  --accent:#AE3F66;
+  --accent-2:#8B2C4E;
+  --accent-soft:#F8E2EA;
+  --ok:#4F8A6B;
+  --warn:#A5732A;
+  --warn-soft:#F7EAD8;
+  --crit:#BE4A45;
+  --ok-soft:#E2EFE7;
   --on-accent:#FFFFFF;
-  --shadow:0 1px 2px rgba(20,35,30,.05), 0 10px 28px -16px rgba(20,35,30,.28);
+  --shadow:0 1px 2px rgba(70,30,50,.05), 0 12px 30px -16px rgba(120,50,85,.30);
   /* hue-coded surfaces: the hsl() is assembled at the element that carries --h */
   --chip-s:34%; --chip-l:91%; --chipfg-s:44%; --chipfg-l:25%;
   --bar-s:44%;  --bar-l:42%;  --tabbg-s:32%;  --tabbg-l:93%;
@@ -39,48 +39,48 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --ground:#111512;
-    --surface:#191F1B;
-    --surface-2:#212822;
-    --ink:#E7EDE7;
-    --ink-2:#A6B3AB;
-    --ink-3:#78867E;
-    --line:#2A332D;
-    --line-2:#3A453D;
-    --accent:#5AC4AE;
-    --accent-2:#8FD9C8;
-    --accent-soft:#16332C;
-    --ok:#69C293;
-    --warn:#D8AC4E;
-    --warn-soft:#33291245;
-    --crit:#E08078;
-    --ok-soft:#17321f45;
-    --on-accent:#0C1512;
-    --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -18px rgba(0,0,0,.8);
+    --ground:#171015;
+    --surface:#211822;
+    --surface-2:#2A1F2A;
+    --ink:#F3E7ED;
+    --ink-2:#C0A8B5;
+    --ink-3:#957F8C;
+    --line:#372A34;
+    --line-2:#4A3945;
+    --accent:#EE9AB6;
+    --accent-2:#F6C2D3;
+    --accent-soft:#3B2230;
+    --ok:#7EC49B;
+    --warn:#DCB061;
+    --warn-soft:#3A2A1545;
+    --crit:#EE8A84;
+    --ok-soft:#1E33251f;
+    --on-accent:#2A0F1B;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.85);
     --chip-s:24%; --chip-l:21%; --chipfg-s:48%; --chipfg-l:74%;
     --bar-s:48%;  --bar-l:56%; --tabbg-s:20%;  --tabbg-l:19%;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --ground:#111512;
-  --surface:#191F1B;
-  --surface-2:#212822;
-  --ink:#E7EDE7;
-  --ink-2:#A6B3AB;
-  --ink-3:#78867E;
-  --line:#2A332D;
-  --line-2:#3A453D;
-  --accent:#5AC4AE;
-  --accent-2:#8FD9C8;
-  --accent-soft:#16332C;
-  --ok:#69C293;
-  --warn:#D8AC4E;
-  --warn-soft:#33291245;
-  --crit:#E08078;
-  --ok-soft:#17321f45;
-  --on-accent:#0C1512;
-  --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -18px rgba(0,0,0,.8);
+  --ground:#171015;
+  --surface:#211822;
+  --surface-2:#2A1F2A;
+  --ink:#F3E7ED;
+  --ink-2:#C0A8B5;
+  --ink-3:#957F8C;
+  --line:#372A34;
+  --line-2:#4A3945;
+  --accent:#EE9AB6;
+  --accent-2:#F6C2D3;
+  --accent-soft:#3B2230;
+  --ok:#7EC49B;
+  --warn:#DCB061;
+  --warn-soft:#3A2A1545;
+  --crit:#EE8A84;
+  --ok-soft:#1E33251f;
+  --on-accent:#2A0F1B;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.85);
   --chip-s:24%; --chip-l:21%; --chipfg-s:48%; --chipfg-l:74%;
   --bar-s:48%;  --bar-l:56%; --tabbg-s:20%;  --tabbg-l:19%;
 }
@@ -100,7 +100,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- masthead ---------- */
 .mast{
-  position:sticky;top:0;z-index:40;background:var(--surface);
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(180deg, var(--surface) 55%, var(--surface-2));
   border-bottom:1px solid var(--line);
 }
 .mast-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -113,12 +114,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .search{position:relative}
 .search input{
-  width:230px;padding:9px 12px 9px 32px;border:1px solid var(--line-2);border-radius:8px;
+  width:230px;padding:9px 14px 9px 32px;border:1px solid var(--line-2);border-radius:999px;
   background:var(--surface-2);
 }
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.5}
 .btn{
-  display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:8px;
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
   border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-weight:600;font-size:14px;
   transition:background .15s ease, border-color .15s ease;
 }
@@ -145,7 +146,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:20px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
 .stat{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
   display:flex;flex-direction:column;gap:3px;
 }
 .stat .v{font-family:var(--f-mono);font-size:23px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
@@ -170,16 +171,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .tab:last-of-type{border-bottom:0}
 .tab .bar{width:4px;align-self:stretch;min-height:22px;border-radius:2px;
-  background:hsl(var(--h,168) var(--bar-s) var(--bar-l));opacity:.9}
+  background:hsl(var(--h,340) var(--bar-s) var(--bar-l));opacity:.9}
 .tab .nm{flex:1;font-size:14px;font-weight:500;line-height:1.25}
 .tab .ct{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
-.tab[aria-current="true"]{background:hsl(var(--h,168) var(--tabbg-s) var(--tabbg-l));border-radius:8px;padding-left:0}
+.tab[aria-current="true"]{background:hsl(var(--h,340) var(--tabbg-s) var(--tabbg-l));border-radius:8px;padding-left:0}
 .tab[aria-current="true"] .nm{font-weight:700}
 .tab:hover .nm{color:var(--accent-2)}
 @media (max-width:860px){
   .tab{width:auto;flex:0 0 auto;border-bottom:0;padding:7px 12px 7px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
   .tab .bar{min-height:16px}
-  .tab[aria-current="true"]{border-color:hsl(var(--h,168) var(--bar-s) var(--bar-l))}
+  .tab[aria-current="true"]{border-color:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
   .rail .rail-head{display:none}
 }
 .add-cat{margin-top:12px;font-size:13px;color:var(--ink-2);background:none;border:1px dashed var(--line-2);
@@ -201,7 +202,7 @@ select.plain{padding:7px 10px;border:1px solid var(--line);border-radius:8px;bac
 .group{margin-bottom:26px}
 .group-head{
   display:flex;align-items:baseline;gap:10px;padding:0 2px 8px;margin-bottom:2px;
-  border-bottom:2px solid hsl(var(--h,168) var(--bar-s) var(--bar-l) / .4);
+  border-bottom:2px solid hsl(var(--h,340) var(--bar-s) var(--bar-l) / .4);
 }
 .group-head h2{font-family:var(--f-display);font-size:19px;font-weight:500;margin:0;letter-spacing:-.01em}
 .group-head .meta{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
@@ -212,12 +213,12 @@ select.plain{padding:7px 10px;border:1px solid var(--line);border-radius:8px;bac
 .sub-head .r{flex:1;height:1px;background:var(--line)}
 
 .row{
-  display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;
-  padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:6px;
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:11px 13px;background:var(--surface);border:1px solid var(--line);border-radius:15px;margin-top:7px;
 }
 .row:hover{border-color:var(--line-2)}
 .thumb{
-  width:46px;height:46px;border-radius:8px;object-fit:cover;background:var(--surface-2);
+  width:52px;height:52px;border-radius:13px;object-fit:cover;background:var(--surface-2);
   border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
 }
 .thumb span{font-family:var(--f-display);font-size:19px;color:var(--ink-3)}
@@ -236,7 +237,7 @@ select.plain{padding:7px 10px;border:1px solid var(--line);border-radius:8px;bac
 .acts button:hover{background:var(--surface-2);color:var(--ink)}
 .acts button.del:hover{color:var(--crit)}
 @media (max-width:640px){
-  .row{grid-template-columns:46px minmax(0,1fr);row-gap:8px}
+  .row{grid-template-columns:52px minmax(0,1fr);row-gap:8px}
   .right{grid-column:1/-1;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px}
   .price{text-align:left}
 }
@@ -246,22 +247,22 @@ select.plain{padding:7px 10px;border:1px solid var(--line);border-radius:8px;bac
 .pill.ordered{background:var(--accent-soft);color:var(--accent-2)}
 .pill.todo{background:var(--warn-soft);color:var(--warn)}
 .chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;
-  background:hsl(var(--h,168) var(--chip-s) var(--chip-l));
-  color:hsl(var(--h,168) var(--chipfg-s) var(--chipfg-l))}
+  background:hsl(var(--h,340) var(--chip-s) var(--chip-l));
+  color:hsl(var(--h,340) var(--chipfg-s) var(--chipfg-l))}
 
 /* ---------- empty ---------- */
 .empty{
-  text-align:center;padding:56px 24px;border:1px dashed var(--line-2);border-radius:14px;background:var(--surface);
+  text-align:center;padding:56px 24px;border:1px dashed var(--line-2);border-radius:20px;background:var(--surface);
 }
 .empty h3{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0 0 6px}
 .empty p{color:var(--ink-2);margin:0 auto 18px;max-width:42ch}
 
 /* ---------- dialogs ---------- */
 dialog{
-  border:0;padding:0;border-radius:14px;background:var(--surface);color:var(--ink);
+  border:0;padding:0;border-radius:20px;background:var(--surface);color:var(--ink);
   box-shadow:var(--shadow);width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 40px);
 }
-dialog::backdrop{background:rgba(12,20,17,.5)}
+dialog::backdrop{background:rgba(46,20,34,.55)}
 dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .dlg-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);flex:0 0 auto}
@@ -274,7 +275,7 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .field label{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--ink-2)}
 .field input,.field select,.field textarea{
-  padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface-2);width:100%;
+  padding:10px 12px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface-2);width:100%;
 }
 .field textarea{min-height:64px;resize:vertical;font-family:var(--f-ui)}
 .field .hint{font-size:11px;color:var(--ink-3)}
@@ -283,6 +284,58 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .inline-new .btn{padding:8px 11px;white-space:nowrap}
 .photo-row{display:flex;gap:12px;align-items:center}
 .photo-prev{width:76px;height:76px;border-radius:10px;border:1px solid var(--line);object-fit:cover;background:var(--surface-2)}
+
+/* ---------- header menu ---------- */
+.menu-wrap{position:relative}
+.menu{
+  position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:212px;
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;
+  box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;
+}
+.menu button{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:none;border:0;cursor:pointer;padding:9px 11px;border-radius:9px;
+  font-size:14px;font-weight:600;color:var(--ink);
+}
+.menu button:hover{background:var(--accent-soft);color:var(--accent-2)}
+.menu button svg{width:16px;height:16px;flex:0 0 auto;opacity:.75}
+@media (max-width:640px){          /* on a phone it slides up from the bottom, always in reach */
+  .menu{
+    position:fixed;left:12px;right:12px;top:auto;min-width:0;
+    bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:18px;
+  }
+  .menu button{padding:13px 14px;font-size:15px}
+}
+.btn.danger{background:var(--crit);border-color:var(--crit);color:#fff}
+.btn.danger:hover{filter:brightness(1.08)}
+#dlgConfirm{width:min(420px,calc(100vw - 24px))}
+#dlgConfirm .dlg-body p{margin:0;color:var(--ink-2);line-height:1.5}
+#dlgConfirm .dlg-body b{color:var(--ink)}
+
+/* ---------- photo viewer ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:rgba(30,12,22,.88);
+  display:grid;place-items:center;padding:24px;
+  opacity:0;transition:opacity .18s ease;
+}
+.lightbox.on{opacity:1}
+.lightbox img{
+  max-width:min(100%,900px);max-height:calc(100vh - 130px);
+  border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);object-fit:contain;background:#fff;
+}
+.lightbox .cap{
+  position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));
+  text-align:center;color:#F6E6EE;font-size:14px;padding:0 24px;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.lightbox .x{
+  position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;
+  width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.16);color:#fff;font-size:19px;line-height:1;
+}
+.lightbox .x:hover{background:rgba(255,255,255,.28)}
+img.thumb{cursor:zoom-in}
+.photo-prev{cursor:zoom-in}
 
 /* ---------- toast ---------- */
 .toast{
@@ -294,10 +347,44 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .foot{max-width:1180px;margin:0 auto;padding:6px 20px 40px;color:var(--ink-3);font-size:12px}
-.subcat-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.subcat-list .s{font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;display:flex;gap:6px;align-items:center}
-.subcat-list .s button{border:0;background:none;cursor:pointer;color:var(--ink-3);padding:0;line-height:1}
-.subcat-list .s button:hover{color:var(--crit)}
+/* ---------- category manager ---------- */
+.cat-block{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--surface-2);overflow:hidden}
+.cat-block > summary{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none;
+}
+.cat-block > summary::-webkit-details-marker{display:none}
+.cat-block > summary::before{
+  content:"›";font-size:17px;color:var(--ink-3);transition:transform .15s ease;display:inline-block;width:10px;
+}
+.cat-block[open] > summary::before{transform:rotate(90deg)}
+.cat-block .bar{width:4px;align-self:stretch;min-height:20px;border-radius:2px;
+  background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.cat-name{
+  flex:1;min-width:0;font:inherit;font-weight:600;font-size:14px;color:var(--ink);
+  background:none;border:1px solid transparent;border-radius:8px;padding:4px 7px;
+}
+.cat-name:hover{border-color:var(--line-2)}
+.cat-name:focus{background:var(--surface);border-color:var(--accent);outline:none}
+.cat-block .ct{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.kill{
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink-3);cursor:pointer;
+  border-radius:999px;font-size:11px;font-weight:700;padding:4px 10px;white-space:nowrap;
+}
+.kill:hover{color:var(--crit);border-color:var(--crit)}
+.kill[data-armed="1"]{background:var(--crit);border-color:var(--crit);color:#fff}
+.cat-body{padding:2px 12px 12px 36px;display:flex;flex-direction:column;gap:6px}
+.sub-line{display:flex;align-items:center;gap:6px}
+.sub-line input{
+  flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+}
+.sub-line input:focus{border-color:var(--accent);outline:none}
+.sub-line .x{border:0;background:none;cursor:pointer;color:var(--ink-3);padding:4px 6px;line-height:1;border-radius:50%}
+.sub-line .x:hover{color:var(--crit);background:var(--surface-2)}
+.sub-line .x[data-armed="1"]{color:#fff;background:var(--crit)}
+.add-sub-line{display:flex;gap:6px;margin-top:2px}
+.add-sub-line input{flex:1;min-width:0;border:1px dashed var(--line-2);border-radius:999px;padding:6px 12px;
+  background:none;font:inherit;font-size:13px}
 
 /* ---------- iPhone / home-screen app ---------- */
 .mast-in,.wrap,.foot{
@@ -309,7 +396,7 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 :root.standalone .dlg-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 @media (max-width:860px){
   /* 16px stops iOS zooming the page in when a field takes focus */
-  .field input,.field select,.field textarea,.search input,.inline-new input,#newCat,#newSub{font-size:16px}
+  .field input,.field select,.field textarea,.search input,.inline-new input,#newCat{font-size:16px}
   .search input{width:100%}
   .search{flex:1 1 180px}
   .tools{width:100%}
@@ -350,9 +437,25 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
         <input id="q" type="search" placeholder="Search items, stores, notes…" aria-label="Search everything">
       </div>
       <span class="mode" id="mode" title="Where your list is saved"><span class="dot"></span><span id="modeText">Connecting…</span></span>
-      <button class="btn icon" id="btnExport" title="Export or back up">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-      </button>
+      <div class="menu-wrap">
+        <button class="btn icon" id="btnMenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="menu" id="menu" hidden role="menu" aria-label="Menu">
+          <button type="button" role="menuitem" data-menu="cats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Manage categories</button>
+          <button type="button" role="menuitem" data-menu="export">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+            Settings &amp; export</button>
+          <button type="button" role="menuitem" data-menu="print">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>
+            Print / save as PDF</button>
+          <button type="button" role="menuitem" data-menu="sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></svg>
+            Sync now</button>
+        </div>
+      </div>
       <button class="btn primary" id="btnAdd">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
         Add item
@@ -377,6 +480,12 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 </main>
 <div class="foot" id="foot"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="x" type="button" id="lbClose" aria-label="Close photo">✕</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
 
 <dialog id="dlgItem">
   <form method="dialog" id="formItem">
@@ -487,6 +596,15 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
   </form>
 </dialog>
 
+<dialog id="dlgConfirm">
+  <div class="dlg-head"><h2 id="cfTitle">Delete this?</h2></div>
+  <div class="dlg-body"><p id="cfBody"></p></div>
+  <div class="dlg-foot">
+    <button class="btn" type="button" data-close>Keep it</button>
+    <button class="btn danger" type="button" id="cfGo">Delete</button>
+  </div>
+</dialog>
+
 <dialog id="dlgCat">
   <div class="dlg-head"><h2>Categories</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
   <div class="dlg-body">
@@ -497,22 +615,17 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
         <button class="btn primary" type="button" id="btnAddCat">Add</button>
       </div>
     </div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-    <div class="field">
-      <label for="catPick">Add subcategories to</label>
-      <select id="catPick"></select>
-    </div>
-    <div style="display:flex;gap:8px">
-      <input id="newSub" dir="auto" placeholder="e.g. Summer pyjamas">
-      <button class="btn" type="button" id="btnAddSub">Add</button>
-    </div>
-    <div class="subcat-list" id="subList"></div>
+    <p class="hint" style="color:var(--ink-3);font-size:12px;margin:2px 0 14px">
+      Tap a name to rename it. Open a category to edit its subcategories.
+      Deleting never deletes your items — they just lose that label.
+    </p>
+    <div id="catManage"></div>
   </div>
   <div class="dlg-foot"><button class="btn primary" type="button" data-close>Done</button></div>
 </dialog>
 
 <dialog id="dlgExport">
-  <div class="dlg-head"><h2>Export &amp; settings</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-head"><h2>Settings &amp; export</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
   <div class="dlg-body">
     <div class="grid2">
       <div class="field">
@@ -836,6 +949,71 @@ function toast(msg){
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 3800);
 }
 
+/* ---------- ask before anything is destroyed ---------- */
+const dlgConfirm = document.getElementById("dlgConfirm");
+function askConfirm(title, body, okLabel){
+  return new Promise(resolve => {
+    document.getElementById("cfTitle").textContent = title;
+    document.getElementById("cfBody").innerHTML = body;
+    const go = document.getElementById("cfGo");
+    go.textContent = okLabel || "Delete";
+    let answered = false;
+    const yes = () => { answered = true; dlgConfirm.close(); };
+    go.addEventListener("click", yes, {once: true});
+    dlgConfirm.addEventListener("close", () => {
+      go.removeEventListener("click", yes);
+      resolve(answered);
+    }, {once: true});
+    dlgConfirm.showModal();
+    document.querySelector("#dlgConfirm [data-close]").focus();
+  });
+}
+
+/* ---------- header menu ---------- */
+const menuEl = document.getElementById("menu"), menuBtn = document.getElementById("btnMenu");
+function toggleMenu(on){
+  const show = on === undefined ? menuEl.hidden : on;
+  menuEl.hidden = !show;
+  menuBtn.setAttribute("aria-expanded", String(show));
+}
+menuBtn.addEventListener("click", e => { e.stopPropagation(); toggleMenu(); });
+document.addEventListener("click", e => {
+  if(!menuEl.hidden && !menuEl.contains(e.target) && e.target !== menuBtn) toggleMenu(false);
+});
+menuEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-menu]");
+  if(!b) return;
+  toggleMenu(false);
+  const what = b.dataset.menu;
+  if(what === "cats")   openCats();
+  if(what === "export") openSettings();
+  if(what === "print")  setTimeout(() => window.print(), 120);
+  if(what === "sync"){
+    if(!dbReady()){ toast("This copy isn't connected to your shared list."); return; }
+    toast("Checking for changes…");
+    pull(false).then(() => { if(pendingCount()) push(); });
+  }
+});
+
+/* ---------- photo viewer ---------- */
+function openPhoto(src, caption){
+  if(!src) return;
+  const box = document.getElementById("lightbox");
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lbCap").textContent = caption || "";
+  box.hidden = false;
+  requestAnimationFrame(() => box.classList.add("on"));
+  document.getElementById("lbClose").focus();
+}
+function closePhoto(){
+  const box = document.getElementById("lightbox");
+  if(box.hidden) return;
+  box.classList.remove("on");
+  setTimeout(() => { box.hidden = true; document.getElementById("lbImg").removeAttribute("src"); }, 180);
+}
+document.getElementById("lightbox").addEventListener("click", closePhoto);
+document.getElementById("lbImg").addEventListener("click", e => e.stopPropagation());
+
 /* ======================= rendering ======================= */
 function visibleItems(){
   const q = ui.q.trim().toLowerCase();
@@ -881,12 +1059,12 @@ function renderRail(){
   const total = liveItems().length;
   const cats = liveCats();
   const tabs = cats.map(c => `
-    <button class="tab" style="--h:${c.h||168}" data-cat="${c.id}" aria-current="${ui.cat===c.id}">
+    <button class="tab" style="--h:${c.h||340}" data-cat="${c.id}" aria-current="${ui.cat===c.id}">
       <span class="bar"></span><span class="nm">${esc(c.name)}</span><span class="ct">${counts[c.id]||0}</span>
     </button>`).join("");
   document.getElementById("rail").innerHTML = `
     <div class="rail-head"><span class="lbl">Rooms &amp; categories</span><span class="ct num" style="font-size:12px;color:var(--ink-3)">${total}</span></div>
-    <button class="tab" style="--h:168" data-cat="all" aria-current="${ui.cat==='all'}">
+    <button class="tab" style="--h:340" data-cat="all" aria-current="${ui.cat==='all'}">
       <span class="bar"></span><span class="nm">Everything</span><span class="ct">${total}</span>
     </button>
     ${tabs}
@@ -911,7 +1089,7 @@ function renderFilters(){
 }
 
 function itemRow(i){
-  const c = catById(i.cat) || {name:"—", h:168, subs:[]};
+  const c = catById(i.cat) || {name:"—", h:340, subs:[]};
   const sub = (c.subs.find(s => s.id === i.sub) || {}).name;
   const st = i.status || "bought";
   const qty = Number(i.qty) || 0;
@@ -923,7 +1101,7 @@ function itemRow(i){
     BUYER[i.by||"both"]
   ].filter(Boolean).join(' <span class="sep">·</span> ');
   return `
-  <article class="row" style="--h:${c.h||168}">
+  <article class="row" style="--h:${c.h||340}">
     ${i.photo
       ? `<img class="thumb" src="${i.photo}" alt="" loading="lazy">`
       : `<div class="thumb"><span>${esc((i.name||"?").trim().charAt(0).toUpperCase())}</span></div>`}
@@ -971,9 +1149,9 @@ function renderList(){
       html += groupBlock(c, inCat, false);
     }
     const orphans = items.filter(i => !catById(i.cat) || catById(i.cat).del);
-    if(orphans.length) html += groupBlock({name:"Uncategorised", h:168, subs:[]}, orphans, false);
+    if(orphans.length) html += groupBlock({name:"Uncategorised", h:340, subs:[]}, orphans, false);
   }else{
-    const c = catById(ui.cat) || {name:"—", h:168, subs:[]};
+    const c = catById(ui.cat) || {name:"—", h:340, subs:[]};
     html = groupBlock(c, items, true);
   }
   el.innerHTML = html;
@@ -999,7 +1177,7 @@ function groupBlock(c, list, bySub){
   }else{
     inner = list.map(itemRow).join("");
   }
-  return `<section class="group" style="--h:${c.h||168}">
+  return `<section class="group" style="--h:${c.h||340}">
     <div class="group-head">
       <h2>${esc(c.name)}</h2>
       <span class="meta">${list.length} ${list.length===1?"entry":"entries"} · ${pieces} pcs${spent ? ` · ${money(spent)} ${esc(S.currency||"")}` : ""}</span>
@@ -1167,14 +1345,14 @@ function loadPhoto(file){
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const MAX = 560;
+      const MAX = 900;                    // big enough to actually look at, small enough to sync fast
       const scale = Math.min(1, MAX / Math.max(img.width, img.height));
       const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
       const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
       const cx = cv.getContext("2d");
       cx.fillStyle = "#ffffff"; cx.fillRect(0,0,w,h);
       cx.drawImage(img, 0, 0, w, h);
-      photoDraft = cv.toDataURL("image/jpeg", 0.62);
+      photoDraft = cv.toDataURL("image/jpeg", 0.72);
       paintPhoto();
     };
     img.onerror = () => toast("That image couldn't be read. Try a JPG or PNG.");
@@ -1186,18 +1364,54 @@ function loadPhoto(file){
 
 /* ======================= category dialog ======================= */
 const dlgCat = document.getElementById("dlgCat");
-function openCats(){
-  const sel = document.getElementById("catPick");
-  sel.innerHTML = liveCats().map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-  if(ui.cat !== "all") sel.value = ui.cat;
-  paintSubs();
-  dlgCat.showModal();
+function openCats(openId){
+  renderCats(openId || (ui.cat !== "all" ? ui.cat : null));
+  if(!dlgCat.open) dlgCat.showModal();
 }
-function paintSubs(){
-  const c = catById(document.getElementById("catPick").value);
-  document.getElementById("subList").innerHTML = c
-    ? (c.subs||[]).map(s => `<span class="s">${esc(s.name)}<button data-delsub="${s.id}" title="Remove" aria-label="Remove ${esc(s.name)}">✕</button></span>`).join("")
-    : "";
+const catCount = id => liveItems().filter(i => i.cat === id).length;
+const subCount = (cid, sid) => liveItems().filter(i => i.cat === cid && i.sub === sid).length;
+
+function renderCats(openId){
+  const open = openId || [...document.querySelectorAll(".cat-block[open]")].map(d => d.dataset.cid)[0];
+  document.getElementById("catManage").innerHTML = liveCats().map(c => {
+    const n = catCount(c.id);
+    const subs = (c.subs || []).map(s => {
+      const sn = subCount(c.id, s.id);
+      return `<div class="sub-line">
+        <input value="${esc(s.name)}" dir="auto" data-rn-sub="${c.id}|${s.id}" aria-label="Subcategory name">
+        <button class="x" type="button" data-del-sub="${c.id}|${s.id}"
+          title="${sn ? sn + " item(s) use this" : "Remove"}" aria-label="Remove ${esc(s.name)}">✕</button>
+      </div>`;
+    }).join("");
+    return `<details class="cat-block" style="--h:${c.h || 340}" data-cid="${c.id}" ${c.id === open ? "open" : ""}>
+      <summary>
+        <span class="bar"></span>
+        <input class="cat-name" value="${esc(c.name)}" dir="auto" data-rn-cat="${c.id}" aria-label="Category name">
+        <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
+        <button class="kill" type="button" data-del-cat="${c.id}">Delete</button>
+      </summary>
+      <div class="cat-body">
+        ${subs || `<span class="hint" style="font-size:12px;color:var(--ink-3)">No subcategories yet.</span>`}
+        <div class="add-sub-line">
+          <input placeholder="+ add a subcategory" dir="auto" data-new-sub="${c.id}" aria-label="New subcategory">
+        </div>
+      </div>
+    </details>`;
+  }).join("") || `<p style="color:var(--ink-3);font-size:13px">No categories left — add one above.</p>`;
+}
+// a delete button has to be pressed twice, so nothing disappears by accident
+function arm(btn, label){
+  if(btn.dataset.armed === "1") return true;
+  document.querySelectorAll('[data-armed="1"]').forEach(b => {
+    b.dataset.armed = ""; if(b.dataset.wasText) b.textContent = b.dataset.wasText;
+  });
+  btn.dataset.wasText = btn.textContent;
+  btn.dataset.armed = "1";
+  if(label) btn.textContent = label;
+  setTimeout(() => {
+    if(btn.dataset.armed === "1"){ btn.dataset.armed = ""; if(btn.dataset.wasText) btn.textContent = btn.dataset.wasText; }
+  }, 4000);
+  return false;
 }
 
 /* ======================= export ======================= */
@@ -1233,9 +1447,17 @@ async function copyOut(what, text){
 /* ======================= events ======================= */
 document.addEventListener("click", e => {
   const t = e.target;
+  if(t.matches("img.thumb")){                       // tap a photo to see it big
+    const row = t.closest(".row");
+    openPhoto(t.src, row ? (row.querySelector(".nm") || {}).textContent : "");
+    return;
+  }
+  if(t.matches(".cat-name")){        // typing in the name must not fold the category shut
+    e.preventDefault(); t.focus(); return;
+  }
   const closeBtn = t.closest("[data-close]");
   if(closeBtn){ closeBtn.closest("dialog").close(); return; }
-  const tab = t.closest("[data-cat]");
+  const tab = t.closest(".tab[data-cat]");
   if(tab){ ui.cat = tab.dataset.cat; render(); window.scrollTo({top:0, behavior:"smooth"}); return; }
   const seg = t.closest("[data-f]");
   if(seg){ ui[seg.dataset.f] = seg.dataset.v; render(); return; }
@@ -1246,18 +1468,49 @@ document.addEventListener("click", e => {
   if(dl){
     const it = S.items.find(x => x.id === dl.dataset.del);
     if(!it) return;
-    it.del = true; it.updatedAt = Date.now();
-    scheduleSave();
-    toast(`Removed “${it.name}”.`);
+    const qty = Number(it.qty) || 0;
+    const detail = [qty ? `${qty} ${esc(it.unit || "pcs")}` : "", esc(it.store || "")].filter(Boolean).join(" · ");
+    askConfirm(
+      "Delete this entry?",
+      `<b>${esc(it.name)}</b>${detail ? "<br>" + detail : ""}<br><br>` +
+      `It disappears for both of you, and there's no undo.`,
+      "Delete it"
+    ).then(yes => {
+      if(!yes) return;
+      it.del = true; it.updatedAt = Date.now();
+      scheduleSave();
+      toast(`Removed “${it.name}”.`);
+    });
     return;
   }
-  const ds = t.closest("[data-delsub]");
-  if(ds){
-    const c = catById(document.getElementById("catPick").value);
+  const dc = t.closest("[data-del-cat]");
+  if(dc){
+    e.preventDefault();
+    const c = catById(dc.dataset.delCat);
     if(!c) return;
-    c.subs = c.subs.filter(s => s.id !== ds.dataset.delsub);
+    const n = catCount(c.id);
+    if(!arm(dc, n ? `Delete + ${n}?` : "Sure?")){
+      if(n) toast(`“${c.name}” holds ${n} item${n===1?"":"s"} — they'll stay in the list as uncategorised.`);
+      return;
+    }
+    c.del = true; c.updatedAt = Date.now();
+    if(ui.cat === c.id) ui.cat = "all";
+    scheduleSave(); renderCats();
+    toast(`Removed “${c.name}”.`);
+    return;
+  }
+  const ds = t.closest("[data-del-sub]");
+  if(ds){
+    e.preventDefault();
+    const [cid, sid] = ds.dataset.delSub.split("|");
+    const c = catById(cid);
+    if(!c) return;
+    if(!arm(ds)) return;
+    const s = (c.subs || []).find(x => x.id === sid);
+    c.subs = (c.subs || []).filter(x => x.id !== sid);
     c.updatedAt = Date.now();
-    scheduleSave(); paintSubs();
+    scheduleSave(); renderCats(cid);
+    toast(`Removed “${s ? s.name : "subcategory"}”.`);
     return;
   }
 });
@@ -1289,42 +1542,77 @@ document.getElementById("formItem").addEventListener("submit", e => { e.preventD
 document.getElementById("btnSaveMore").addEventListener("click", () => saveItem(true));
 document.getElementById("btnPhoto").addEventListener("click", () => document.getElementById("fPhoto").click());
 document.getElementById("btnPhotoClear").addEventListener("click", () => { photoDraft = null; paintPhoto(); });
+document.getElementById("fPhotoPrev").addEventListener("click", () => {
+  openPhoto(photoDraft, document.getElementById("fName").value.trim());
+});
 document.getElementById("fPhoto").addEventListener("change", e => { loadPhoto(e.target.files[0]); e.target.value = ""; });
-document.getElementById("catPick").addEventListener("change", paintSubs);
 document.getElementById("btnAddCat").addEventListener("click", () => {
   const el = document.getElementById("newCat"), name = el.value.trim();
   if(!name) return;
-  createCategory(name);
-  el.value = "";
-  openCats();
-  document.getElementById("catPick").value = liveCats()[liveCats().length-1].id;
-  paintSubs();
-  toast(`Added “${name}”. Now give it some subcategories.`);
-  document.getElementById("newSub").focus();
-});
-document.getElementById("btnAddSub").addEventListener("click", () => {
-  const el = document.getElementById("newSub"), name = el.value.trim();
-  const c = catById(document.getElementById("catPick").value);
-  if(!name || !c) return;
-  if((c.subs||[]).some(s => s.name.toLowerCase() === name.toLowerCase())){
-    toast(`“${name}” is already in ${c.name}.`); el.select(); return;
+  if(liveCats().some(c => c.name.toLowerCase() === name.toLowerCase())){
+    toast(`“${name}” already exists.`); el.select(); return;
   }
-  c.subs.push({id: uid(), name}); c.updatedAt = Date.now();
+  const cat = createCategory(name);
   el.value = "";
-  scheduleSave(); paintSubs(); el.focus();
-});
-document.getElementById("newSub").addEventListener("keydown", e => {
-  if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnAddSub").click(); }
+  renderCats(cat.id);
+  toast(`Added “${name}”. Now give it some subcategories.`);
+  const box = document.querySelector(`[data-new-sub="${cat.id}"]`);
+  if(box) box.focus();
 });
 document.getElementById("newCat").addEventListener("keydown", e => {
   if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnAddCat").click(); }
 });
-document.getElementById("btnExport").addEventListener("click", () => {
+
+/* renaming and adding subcategories, all inside the manager list */
+const catManage = document.getElementById("catManage");
+function addSubTo(cid, input){
+  const name = input.value.trim();
+  const c = catById(cid);
+  if(!name || !c) return;
+  if((c.subs || []).some(s => s.name.toLowerCase() === name.toLowerCase())){
+    toast(`“${name}” is already in ${c.name}.`); input.select(); return;
+  }
+  c.subs = (c.subs || []).concat([{id: uid(), name}]);
+  c.updatedAt = Date.now();
+  input.value = "";
+  scheduleSave(); renderCats(cid);
+  const box = document.querySelector(`[data-new-sub="${cid}"]`);
+  if(box) box.focus();
+}
+catManage.addEventListener("change", e => {
+  const t = e.target;
+  if(t.dataset.rnCat){
+    const c = catById(t.dataset.rnCat), name = t.value.trim();
+    if(!c) return;
+    if(!name){ t.value = c.name; return; }          // never let a category go nameless
+    if(name === c.name) return;
+    c.name = name; c.updatedAt = Date.now();
+    scheduleSave(); toast(`Renamed to “${name}”.`);
+  }
+  if(t.dataset.rnSub){
+    const [cid, sid] = t.dataset.rnSub.split("|");
+    const c = catById(cid), s = c && (c.subs || []).find(x => x.id === sid);
+    if(!s) return;
+    const name = t.value.trim();
+    if(!name){ t.value = s.name; return; }
+    if(name === s.name) return;
+    s.name = name; c.updatedAt = Date.now();
+    scheduleSave();
+  }
+  if(t.dataset.newSub) addSubTo(t.dataset.newSub, t);
+});
+catManage.addEventListener("keydown", e => {
+  if(e.key !== "Enter") return;
+  e.preventDefault();
+  if(e.target.dataset.newSub) addSubTo(e.target.dataset.newSub, e.target);
+  else e.target.blur();                              // commits via the change handler
+});
+function openSettings(){
   document.getElementById("fCurrency").value = S.currency || "";
   document.getElementById("fTagline").value = S.tagline || "";
   document.getElementById("sizeNote").textContent = diagnostics();
   document.getElementById("dlgExport").showModal();
-});
+}
 document.getElementById("fCurrency").addEventListener("change", e => { S.currency = e.target.value.trim() || "EGP"; scheduleSave(); });
 document.getElementById("fTagline").addEventListener("change", e => { S.tagline = e.target.value.trim(); scheduleSave(); });
 document.getElementById("btnCsv").addEventListener("click", () => copyOut("Your spreadsheet", csv()));
@@ -1366,6 +1654,10 @@ function diagnostics(){
   return `List size ${size} · ${where} · offline cache ${ls}. Photos are the heavy part — if saving ever fails, remove a few.`;
 }
 document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && !document.getElementById("lightbox").hidden){
+    e.preventDefault(); e.stopPropagation(); closePhoto(); return;
+  }
+  if(e.key === "Escape" && !menuEl.hidden){ e.preventDefault(); toggleMenu(false); menuBtn.focus(); return; }
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   const dialogOpen = !!document.querySelector("dialog[open]");
   if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s"){
@@ -1394,13 +1686,13 @@ function roundRect(x, l, t, w, h, r){
 function appIcon(size){
   const c = document.createElement("canvas"); c.width = c.height = size;
   const x = c.getContext("2d"), k = size/180;
-  x.fillStyle = "#14655A"; x.fillRect(0,0,size,size);
+  x.fillStyle = "#AE3F66"; x.fillRect(0,0,size,size);
   // a folded stack of linens
-  const bars = [[38,54,92,24,"#F4F1E8"],[30,88,120,24,"#DCEBE5"],[44,122,92,24,"#A9CFC4"]];
+  const bars = [[38,54,92,24,"#FDF4F7"],[30,88,120,24,"#F8DCE6"],[44,122,92,24,"#EDB6CB"]];
   for(const [bx,by,bw,bh,col] of bars){
     x.fillStyle = col; roundRect(x, bx*k, by*k, bw*k, bh*k, 7*k); x.fill();
   }
-  x.fillStyle = "#E8B44A"; x.beginPath(); x.arc(146*k, 36*k, 11*k, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#F3D08A"; x.beginPath(); x.arc(146*k, 36*k, 11*k, 0, Math.PI*2); x.fill();
   return c.toDataURL("image/png");
 }
 function setupIosApp(){
