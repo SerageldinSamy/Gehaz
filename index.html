@@ -644,6 +644,7 @@ img.thumb{cursor:zoom-in}
       <button class="btn" type="button" id="btnPrint">Print / save as PDF</button>
       <button class="btn" type="button" id="btnSaveNow">Save now</button>
       <button class="btn" type="button" id="btnRestore">Restore from backup</button>
+      <button class="btn" type="button" id="btnPhotoFix">Re-upload photos from this device</button>
     </div>
     <p class="hint" style="margin-top:10px;color:var(--ink-3);font-size:12px">
       Paste the CSV straight into Excel, Numbers or Google Sheets. Print gives you a clean paper list — on iPhone,
@@ -704,12 +705,32 @@ const ui = { cat:"all", status:"all", buyer:"all", sort:"recent", q:"" };
 let editingId = null, photoDraft = null;
 
 /* ======================= merge (so two devices reconcile) ======================= */
+const PHOTO_ELSEWHERE = "on-server";
+const hasRealPhoto = p => !!p && p !== PHOTO_ELSEWHERE;
+
 function mergeLists(a, b, key){
   const out = new Map();
   for(const x of (a||[])) out.set(x[key], x);
   for(const x of (b||[])){
     const cur = out.get(x[key]);
     if(!cur || (x.updatedAt||0) >= (cur.updatedAt||0)) out.set(x[key], x);
+  }
+  return [...out.values()];
+}
+/* Same newest-wins rule as mergeLists, with one guarantee on top: a version
+   that has no photo can never erase a version that has one, unless the photo
+   was deliberately removed (which bumps updatedAt with a real empty value). */
+function mergeItems(a, b){
+  const out = new Map();
+  for(const x of (a || [])) out.set(x.id, x);
+  for(const x of (b || [])){
+    const cur = out.get(x.id);
+    if(!cur){ out.set(x.id, x); continue; }
+    const win  = (x.updatedAt || 0) >= (cur.updatedAt || 0) ? x : cur;
+    const lose = win === x ? cur : x;
+    out.set(x.id, (!hasRealPhoto(win.photo) && hasRealPhoto(lose.photo) && win.photo === PHOTO_ELSEWHERE)
+      ? {...win, photo: lose.photo}
+      : win);
   }
   return [...out.values()];
 }
@@ -722,7 +743,7 @@ function merge(a, b){
     currency: newer.currency || a.currency || "EGP",
     tagline: newer.tagline || a.tagline,
     cats: mergeLists(a.cats, b.cats, "id"),
-    items: mergeLists(a.items, b.items, "id")
+    items: mergeItems(a.items, b.items)
   };
 }
 function prune(st){
@@ -733,17 +754,27 @@ function prune(st){
 }
 
 /* ======================= persistence ======================= */
+/* Browser storage holds about 5MB, far less than a list of photos, so the
+   local cache deliberately keeps only a PLACEHOLDER for any photo that is
+   already safely on the server. The placeholder is never rendered, never
+   pushed, and never allowed to overwrite the real photo — a blank photo only
+   ever reaches the database when you actually delete one. */
+
 function readLocal(){
   try{ const raw = localStorage.getItem(LSKEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
 }
 function writeLocal(){
-  try{ localStorage.setItem(LSKEY, JSON.stringify(S)); return true; }
+  // photos of items not yet sent to the server must be kept — they exist nowhere else
+  let unsent;
+  try{ unsent = new Set(pendingItems().map(i => i.id)); }catch(e){ unsent = new Set(); }
+  const slim = keepNone => ({
+    ...S,
+    items: S.items.map(i =>
+      hasRealPhoto(i.photo) && (keepNone || !unsent.has(i.id)) ? {...i, photo: PHOTO_ELSEWHERE} : i)
+  });
+  try{ localStorage.setItem(LSKEY, JSON.stringify(slim(false))); return true; }
   catch(e){
-    try{ // second try without photos, so at least the list survives
-      const lean = {...S, items: S.items.map(i => ({...i, photo:null}))};
-      localStorage.setItem(LSKEY, JSON.stringify(lean));
-      toast("Photos are too large for this device's offline copy — the list itself is safe.");
-    }catch(e2){}
+    try{ localStorage.setItem(LSKEY, JSON.stringify(slim(true))); }catch(e2){}
     return false;
   }
 }
@@ -796,7 +827,7 @@ const rowOf = i => ({
   qty: Number(i.qty) || 0, unit: i.unit || "", status: i.status || "bought",
   store: i.store || "", price: i.price == null ? null : Number(i.price),
   bought_on: i.date || null, place: i.place || "", buyer: i.by || "both",
-  notes: i.notes || "", photo: i.photo || null, del: !!i.del,
+  notes: i.notes || "", photo: hasRealPhoto(i.photo) ? i.photo : null, del: !!i.del,
   created_at: i.createdAt || Date.now(), updated_at: i.updatedAt || Date.now()
 });
 const itemOf = r => ({
@@ -836,7 +867,8 @@ function setOnline(v){
   if(warn) warn.hidden = v;
   setSaveState("idle");
 }
-const pendingItems = () => S.items.filter(i => (i.updatedAt || 0) > (pushed.get(i.id) || 0));
+const pendingItems = () => S.items.filter(i =>
+  (i.updatedAt || 0) > (pushed.get(i.id) || 0) && i.photo !== PHOTO_ELSEWHERE);
 const pendingCount = () => pendingItems().length + (metaSig() !== lastMetaSig ? 1 : 0);
 
 function scheduleSave(){
@@ -855,13 +887,23 @@ async function push(){
   push._busy = true;
   setSaveState("saving");
   try{
+    // batch by payload size, not row count — one photo can be 200KB
     const queue = pendingItems();
-    for(let n = 0; n < queue.length; n += 20){
-      const chunk = queue.slice(n, n + 20);
+    let chunk = [], bytes = 0;
+    const flush = async () => {
+      if(!chunk.length) return;
       await req("POST", "/rest/v1/gehaz_items", chunk.map(rowOf),
                 {"Prefer": "resolution=merge-duplicates,return=minimal"});
       chunk.forEach(i => pushed.set(i.id, i.updatedAt || 0));
+      chunk = []; bytes = 0;
+    };
+    for(const i of queue){
+      const size = (i.photo || "").length + 400;
+      if(chunk.length && bytes + size > 900000) await flush();
+      chunk.push(i); bytes += size;
+      if(chunk.length >= 20) await flush();
     }
+    await flush();
     // categories are one shared blob, so never send ours until we've actually
     // read theirs — otherwise reconnecting could overwrite her new subcategories
     const sig = metaSig();
@@ -873,6 +915,8 @@ async function push(){
     }
     setOnline(true);
     pendingSave = pendingCount() > 0;
+    // now that the photos are safely on the server, shrink the local cache
+    writeLocal();
     setSaveState("saved");
     flashSaved();
   }catch(err){
@@ -902,7 +946,7 @@ async function pull(quiet){
         // the server already holds this version, so it is not ours to send
         if((pushed.get(r.id) || 0) < (r.updatedAt || 0)) pushed.set(r.id, r.updatedAt || 0);
       }
-      S.items = mergeLists(S.items, incoming, "id");
+      S.items = mergeItems(S.items, incoming);
       changed = true;
     }
     if(metas && metas.length){
@@ -1043,7 +1087,7 @@ function renderStats(){
   const pieces = bought.reduce((n,i) => n + (Number(i.qty)||0), 0);
   const spent  = bought.reduce((n,i) => n + (Number(i.price)||0) * (Number(i.qty)||1), 0);
   const todo   = items.filter(i => i.status === "todo").length;
-  const withPhoto = items.filter(i => i.photo).length;
+  const withPhoto = items.filter(i => hasRealPhoto(i.photo)).length;
   const cur = S.currency || "";
   document.getElementById("stats").innerHTML = `
     <div class="stat"><span class="lbl">Entries logged</span><span class="v">${items.length}</span></div>
@@ -1102,7 +1146,7 @@ function itemRow(i){
   ].filter(Boolean).join(' <span class="sep">·</span> ');
   return `
   <article class="row" style="--h:${c.h||340}">
-    ${i.photo
+    ${hasRealPhoto(i.photo)
       ? `<img class="thumb" src="${i.photo}" alt="" loading="lazy">`
       : `<div class="thumb"><span>${esc((i.name||"?").trim().charAt(0).toUpperCase())}</span></div>`}
     <div class="body">
@@ -1345,14 +1389,14 @@ function loadPhoto(file){
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const MAX = 900;                    // big enough to actually look at, small enough to sync fast
+      const MAX = 820;                    // big enough to actually look at, small enough to sync fast
       const scale = Math.min(1, MAX / Math.max(img.width, img.height));
       const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
       const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
       const cx = cv.getContext("2d");
       cx.fillStyle = "#ffffff"; cx.fillRect(0,0,w,h);
       cx.drawImage(img, 0, 0, w, h);
-      photoDraft = cv.toDataURL("image/jpeg", 0.72);
+      photoDraft = cv.toDataURL("image/jpeg", 0.70);
       paintPhoto();
     };
     img.onerror = () => toast("That image couldn't be read. Try a JPG or PNG.");
@@ -1642,6 +1686,17 @@ document.getElementById("btnRestore").addEventListener("click", () => {
   scheduleSave();
   toast(`Restored — ${liveItems().length} entries now in the list.`);
 });
+/* If one device still holds photos the shared list has lost, this sends them
+   back up. Harmless to run: it only ever adds photos, never removes any. */
+document.getElementById("btnPhotoFix").addEventListener("click", () => {
+  const held = liveItems().filter(i => hasRealPhoto(i.photo));
+  if(!held.length){ toast("This device isn't holding any photos to send."); return; }
+  const now = Date.now();
+  held.forEach((i, n) => { i.updatedAt = now + n; pushed.delete(i.id); });
+  scheduleSave();
+  toast(`Sending ${held.length} photo${held.length === 1 ? "" : "s"} back to your shared list…`);
+});
+
 function diagnostics(){
   const kb = Math.round(JSON.stringify(S).length / 1024);
   const size = kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : kb + " KB";
