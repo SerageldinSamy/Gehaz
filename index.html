@@ -720,6 +720,7 @@ function mergeLists(a, b, key){
 /* Same newest-wins rule as mergeLists, with one guarantee on top: a version
    that has no photo can never erase a version that has one, unless the photo
    was deliberately removed (which bumps updatedAt with a real empty value). */
+let rescuedPhotos = [];        // ids whose photo this device put back
 function mergeItems(a, b){
   const out = new Map();
   for(const x of (a || [])) out.set(x.id, x);
@@ -728,9 +729,14 @@ function mergeItems(a, b){
     if(!cur){ out.set(x.id, x); continue; }
     const win  = (x.updatedAt || 0) >= (cur.updatedAt || 0) ? x : cur;
     const lose = win === x ? cur : x;
-    out.set(x.id, (!hasRealPhoto(win.photo) && hasRealPhoto(lose.photo) && win.photo === PHOTO_ELSEWHERE)
-      ? {...win, photo: lose.photo}
-      : win);
+    // A missing photo never beats a real one. The only way a photo goes away
+    // is someone pressing Remove, which stamps photoCleared on the record.
+    if(!hasRealPhoto(win.photo) && hasRealPhoto(lose.photo) && !win.photoCleared){
+      out.set(x.id, {...win, photo: lose.photo});
+      rescuedPhotos.push(x.id);
+    }else{
+      out.set(x.id, win);
+    }
   }
   return [...out.values()];
 }
@@ -764,19 +770,27 @@ function readLocal(){
   try{ const raw = localStorage.getItem(LSKEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
 }
 function writeLocal(){
-  // photos of items not yet sent to the server must be kept — they exist nowhere else
+  // Photos not yet sent to the server exist nowhere else, so they are always
+  // kept. Beyond those, keep the most recent photos up to a budget well under
+  // the browser's limit — a second copy that can rescue the shared list — and
+  // replace the rest with a placeholder. If even that won't fit, shrink again.
   let unsent;
   try{ unsent = new Set(pendingItems().map(i => i.id)); }catch(e){ unsent = new Set(); }
-  const slim = keepNone => ({
-    ...S,
-    items: S.items.map(i =>
-      hasRealPhoto(i.photo) && (keepNone || !unsent.has(i.id)) ? {...i, photo: PHOTO_ELSEWHERE} : i)
-  });
-  try{ localStorage.setItem(LSKEY, JSON.stringify(slim(false))); return true; }
-  catch(e){
-    try{ localStorage.setItem(LSKEY, JSON.stringify(slim(true))); }catch(e2){}
-    return false;
+  const build = budget => {
+    const keep = new Set();
+    let used = 0;
+    for(const i of S.items.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))){
+      if(!hasRealPhoto(i.photo)) continue;
+      if(unsent.has(i.id)){ keep.add(i.id); used += i.photo.length; continue; }
+      if(used + i.photo.length <= budget){ keep.add(i.id); used += i.photo.length; }
+    }
+    return {...S, items: S.items.map(i =>
+      hasRealPhoto(i.photo) && !keep.has(i.id) ? {...i, photo: PHOTO_ELSEWHERE} : i)};
+  };
+  for(const budget of [1500000, 600000, 0]){
+    try{ localStorage.setItem(LSKEY, JSON.stringify(build(budget))); return true; }catch(e){}
   }
+  return false;
 }
 function setMode(m, why){
   mode = m;
@@ -1362,7 +1376,9 @@ function saveItem(keepOpen){
   const now = Date.now();
   if(editingId){
     const it = S.items.find(x => x.id === editingId);
-    Object.assign(it, data, {updatedAt: now});
+    // record a deliberate removal, so an empty photo is never mistaken for a gap
+    const cleared = hasRealPhoto(it.photo) && !data.photo ? true : (data.photo ? false : it.photoCleared);
+    Object.assign(it, data, {updatedAt: now, photoCleared: !!cleared});
   }else{
     S.items.push({id: uid(), createdAt: now, updatedAt: now, ...data});
   }
@@ -1817,6 +1833,19 @@ try{ setupIosApp(); }catch(err){}
   // shared list doesn't have gets sent once the first pull comes back
   const catchUp = async () => { await pull(true); if(pendingCount()) push(); };
   await catchUp();
+  // if this device was still holding photos the shared list had lost, send them back
+  const saved = [...new Set(rescuedPhotos)];
+  rescuedPhotos = [];
+  if(saved.length){
+    const now = Date.now();
+    saved.forEach((id, n) => {
+      const it = S.items.find(x => x.id === id);
+      if(it){ it.updatedAt = now + n; pushed.delete(id); }
+    });
+    writeLocal(); render();
+    toast(`Found ${saved.length} photo${saved.length === 1 ? "" : "s"} this device still had — putting them back.`);
+    push();
+  }
   if(syncedOnce){                     // only claim we're connected once we actually are
     setMode("shared");
     setSaveState("idle");
