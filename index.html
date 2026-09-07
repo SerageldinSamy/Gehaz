@@ -306,6 +306,33 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
   }
   .menu button{padding:13px 14px;font-size:15px}
 }
+.who-pick{display:flex;flex-direction:column;gap:9px}
+.who-btn{
+  display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer;
+  padding:14px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface-2);
+}
+.who-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.who-btn b{font-family:var(--f-display);font-size:19px;font-weight:500}
+.who-btn span{font-size:13px;color:var(--ink-3)}
+.who-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2);
+}
+.who-chip:hover{border-color:var(--accent);color:var(--accent-2)}
+.who-sel{
+  font:inherit;font-size:11px;font-weight:700;border:1px solid var(--line-2);border-radius:999px;
+  background:var(--surface);color:var(--ink-2);padding:3px 8px;
+}
+.menu-version{
+  border-top:1px solid var(--line);margin-top:5px;padding:8px 11px 4px;
+  font-size:11px;color:var(--ink-3);font-family:var(--f-mono);letter-spacing:.02em;
+}
+.ver-badge{
+  display:flex;align-items:baseline;gap:8px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:11px;padding:9px 13px;margin-bottom:16px;font-size:13px;
+}
+.ver-badge b{font-family:var(--f-mono);font-size:15px;color:var(--accent-2)}
+.ver-badge span{color:var(--ink-3);font-size:12px;margin-left:auto}
 .btn.danger{background:var(--crit);border-color:var(--crit);color:#fff}
 .btn.danger:hover{filter:brightness(1.08)}
 #dlgConfirm{width:min(420px,calc(100vw - 24px))}
@@ -436,6 +463,7 @@ img.thumb{cursor:zoom-in}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search items, stores, notes…" aria-label="Search everything">
       </div>
+      <button class="who-chip" id="whoChip" type="button" title="Change who's using this device"></button>
       <span class="mode" id="mode" title="Where your list is saved"><span class="dot"></span><span id="modeText">Connecting…</span></span>
       <div class="menu-wrap">
         <button class="btn icon" id="btnMenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
@@ -454,6 +482,7 @@ img.thumb{cursor:zoom-in}
           <button type="button" role="menuitem" data-menu="sync">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></svg>
             Sync now</button>
+          <div class="menu-version" id="menuVersion"></div>
         </div>
       </div>
       <button class="btn primary" id="btnAdd">
@@ -596,6 +625,21 @@ img.thumb{cursor:zoom-in}
   </form>
 </dialog>
 
+<dialog id="dlgWho">
+  <div class="dlg-head"><h2>Who's using this?</h2></div>
+  <div class="dlg-body">
+    <p style="margin:0 0 16px;color:var(--ink-2);line-height:1.5">
+      The list is the same for both of you — this just decides which categories you see first.
+      You can switch any time from the header.
+    </p>
+    <div class="who-pick">
+      <button class="who-btn" type="button" data-who="bride"><b>Bride</b><span>Her clothing and things</span></button>
+      <button class="who-btn" type="button" data-who="groom"><b>Groom</b><span>His clothing and things</span></button>
+      <button class="who-btn" type="button" data-who="all"><b>Both of us</b><span>Show every category</span></button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="dlgConfirm">
   <div class="dlg-head"><h2 id="cfTitle">Delete this?</h2></div>
   <div class="dlg-body"><p id="cfBody"></p></div>
@@ -627,6 +671,7 @@ img.thumb{cursor:zoom-in}
 <dialog id="dlgExport">
   <div class="dlg-head"><h2>Settings &amp; export</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
   <div class="dlg-body">
+    <div class="ver-badge" id="verBadge"></div>
     <div class="grid2">
       <div class="field">
         <label for="fCurrency">Currency</label>
@@ -681,6 +726,12 @@ const SEED = [
 const STATUS = {bought:"Bought", ordered:"Ordered", todo:"Still to buy"};
 const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", family:"Family"};
 const LSKEY  = "gehaz-ledger-v1";
+/* Bumped every time a new file is published — check it after an upload to
+   confirm you're looking at the new version and not a cached old one. */
+const VERSION = "1.8";
+const WHOKEY = "gehaz-who";           // which of you is using this device (per-device, not shared)
+const WHOLABEL = {bride: "Bride", groom: "Groom", all: "Both of us"};
+const BUILT   = "31 Aug 2026";
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 
 // Seed ids are derived from the names, never random: two devices that both
@@ -691,6 +742,7 @@ function seedState(){
     v:1, savedAt:0, currency:"EGP", tagline:"Everything we've bought for the new home",
     cats: SEED.map(([name,h,subs]) => ({
       id: slug(name), name, h, updatedAt: 0,
+      who: name === "Bride's clothing" ? "bride" : name === "Groom's clothing" ? "groom" : "both",
       subs: subs.map(s => ({id: slug(name) + "--" + slug(s), name: s}))
     })),
     items: []
@@ -701,7 +753,7 @@ function seedState(){
 let S = null;                 // shared document state
 let mode = "local";           // "shared" | "local"
 let saveTimer = null, pendingSave = false;
-const ui = { cat:"all", status:"all", buyer:"all", sort:"recent", q:"" };
+const ui = { cat:"all", sub:"all", status:"all", buyer:"all", sort:"recent", q:"" };
 let editingId = null, photoDraft = null;
 
 /* ======================= merge (so two devices reconcile) ======================= */
@@ -996,6 +1048,9 @@ function flashSaved(){
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const liveItems = () => S.items.filter(i => !i.del);
 const liveCats  = () => S.cats.filter(c => !c.del);
+// the categories this person sees: shared ones plus their own
+const myCats = () => liveCats().filter(c => who === "all" || !c.who || c.who === "both" || c.who === who);
+const catIsMine = id => { const c = catById(id); return !c || who === "all" || !c.who || c.who === "both" || c.who === who; };
 const catById   = id => S.cats.find(c => c.id === id);
 function money(n){
   if(n == null || n === "" || isNaN(n)) return "";
@@ -1026,6 +1081,26 @@ function askConfirm(title, body, okLabel){
     document.querySelector("#dlgConfirm [data-close]").focus();
   });
 }
+
+/* ---------- who is holding this device ---------- */
+let who = "all";
+try{ who = localStorage.getItem(WHOKEY) || ""; }catch(e){ who = ""; }
+function setWho(v, announce){
+  who = v;
+  try{ localStorage.setItem(WHOKEY, v); }catch(e){}
+  ui.cat = "all"; ui.sub = "all";
+  const chip = document.getElementById("whoChip");
+  chip.textContent = WHOLABEL[v] || "Both of us";
+  if(S) render();
+  if(announce) toast(v === "all" ? "Showing every category." : `Showing the categories for the ${WHOLABEL[v].toLowerCase()}.`);
+}
+document.getElementById("whoChip").addEventListener("click", () => document.getElementById("dlgWho").showModal());
+document.getElementById("dlgWho").addEventListener("click", e => {
+  const b = e.target.closest("[data-who]");
+  if(!b) return;
+  document.getElementById("dlgWho").close();
+  setWho(b.dataset.who, true);
+});
 
 /* ---------- header menu ---------- */
 const menuEl = document.getElementById("menu"), menuBtn = document.getElementById("btnMenu");
@@ -1076,7 +1151,10 @@ document.getElementById("lbImg").addEventListener("click", e => e.stopPropagatio
 function visibleItems(){
   const q = ui.q.trim().toLowerCase();
   return liveItems().filter(i => {
+    if(!catIsMine(i.cat)) return false;
     if(ui.cat !== "all" && i.cat !== ui.cat) return false;
+    if(ui.sub === "__none"){ if(i.sub) return false; }
+    else if(ui.sub !== "all" && i.sub !== ui.sub) return false;
     if(ui.status !== "all" && (i.status || "bought") !== ui.status) return false;
     if(ui.buyer !== "all" && (i.by || "both") !== ui.buyer) return false;
     if(!q) return true;
@@ -1113,9 +1191,10 @@ function renderStats(){
 
 function renderRail(){
   const counts = {};
-  for(const i of liveItems()) counts[i.cat] = (counts[i.cat]||0) + 1;
-  const total = liveItems().length;
-  const cats = liveCats();
+  const mine = liveItems().filter(i => catIsMine(i.cat));
+  for(const i of mine) counts[i.cat] = (counts[i.cat]||0) + 1;
+  const total = mine.length;
+  const cats = myCats();
   const tabs = cats.map(c => `
     <button class="tab" style="--h:${c.h||340}" data-cat="${c.id}" aria-current="${ui.cat===c.id}">
       <span class="bar"></span><span class="nm">${esc(c.name)}</span><span class="ct">${counts[c.id]||0}</span>
@@ -1129,6 +1208,20 @@ function renderRail(){
     <button class="add-cat" id="btnCats">＋ Manage categories</button>`;
 }
 
+/* Only offer subcategories that actually hold something, so the list stays
+   short. With a room selected it shows just that room's; otherwise it groups
+   them by room, because names like "Rugs" or "Curtains" repeat. */
+function subFilterOptions(){
+  const used = new Set(liveItems().map(i => i.sub).filter(Boolean));
+  const cats = ui.cat === "all" ? myCats() : myCats().filter(c => c.id === ui.cat);
+  return cats.map(c => {
+    const subs = (c.subs || []).filter(s => used.has(s.id));
+    if(!subs.length) return "";
+    const opts = subs.map(s =>
+      `<option value="${s.id}" ${ui.sub === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("");
+    return ui.cat === "all" ? `<optgroup label="${esc(c.name)}">${opts}</optgroup>` : opts;
+  }).join("");
+}
 function renderFilters(){
   const f = document.getElementById("filters");
   f.innerHTML = `
@@ -1136,6 +1229,11 @@ function renderFilters(){
       ${[["all","All"],["bought","Bought"],["ordered","Ordered"],["todo","Still to buy"]]
         .map(([k,l]) => `<button data-f="status" data-v="${k}" aria-pressed="${ui.status===k}">${l}</button>`).join("")}
     </div>
+    <select class="plain" id="fSubFilter" aria-label="Subcategory">
+      <option value="all">All subcategories</option>
+      <option value="__none" ${ui.sub==="__none"?"selected":""}>Without a subcategory</option>
+      ${subFilterOptions()}
+    </select>
     <select class="plain" id="fBuyer" aria-label="Bought by">
       <option value="all">Anyone</option>
       ${Object.entries(BUYER).map(([k,l]) => `<option value="${k}" ${ui.buyer===k?"selected":""}>${l}</option>`).join("")}
@@ -1201,7 +1299,7 @@ function renderList(){
   }
   let html = "";
   if(ui.cat === "all"){
-    for(const c of liveCats()){
+    for(const c of myCats()){
       const inCat = items.filter(i => i.cat === c.id);
       if(!inCat.length) continue;
       html += groupBlock(c, inCat, false);
@@ -1248,7 +1346,7 @@ function renderFoot(){
   const when = S.savedAt ? new Date(S.savedAt).toLocaleString() : "nothing logged yet";
   const n = liveItems().length;
   const keys = matchMedia("(pointer: fine)").matches ? " · press N for a new item, / to search" : "";
-  f.textContent = `${saved}Last change: ${when} · ${n} ${n===1?"entry":"entries"} · ${liveCats().length} categories${keys}`;
+  f.textContent = `${saved}Last change: ${when} · ${n} ${n===1?"entry":"entries"} · ${liveCats().length} categories · v${VERSION}${keys}`;
 }
 
 function render(){
@@ -1268,7 +1366,8 @@ const NEW = "__new__";
 let lastCat = "", lastSub = "";
 function fillCatSelects(catId, subId){
   const cs = document.getElementById("fCat");
-  cs.innerHTML = liveCats().map(c => `<option value="${c.id}" ${c.id===catId?"selected":""}>${esc(c.name)}</option>`).join("")
+  const list = liveCats().filter(c => catIsMine(c.id) || c.id === catId);
+  cs.innerHTML = list.map(c => `<option value="${c.id}" ${c.id===catId?"selected":""}>${esc(c.name)}</option>`).join("")
     + `<option value="${NEW}">＋ New category…</option>`;
   lastCat = cs.value;
   fillSubSelect(subId);
@@ -1447,6 +1546,10 @@ function renderCats(openId){
       <summary>
         <span class="bar"></span>
         <input class="cat-name" value="${esc(c.name)}" dir="auto" data-rn-cat="${c.id}" aria-label="Category name">
+        <select class="who-sel" data-who-cat="${c.id}" aria-label="Who sees this category" title="Who sees this category">
+          ${[["both","Both"],["bride","Bride only"],["groom","Groom only"]].map(([k,l]) =>
+            `<option value="${k}" ${(c.who || "both") === k ? "selected" : ""}>${l}</option>`).join("")}
+        </select>
         <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
         <button class="kill" type="button" data-del-cat="${c.id}">Delete</button>
       </summary>
@@ -1512,13 +1615,18 @@ document.addEventListener("click", e => {
     openPhoto(t.src, row ? (row.querySelector(".nm") || {}).textContent : "");
     return;
   }
-  if(t.matches(".cat-name")){        // typing in the name must not fold the category shut
+  if(t.matches(".cat-name") || t.matches(".who-sel")){   // controls in the header must not fold it shut
     e.preventDefault(); t.focus(); return;
   }
   const closeBtn = t.closest("[data-close]");
   if(closeBtn){ closeBtn.closest("dialog").close(); return; }
   const tab = t.closest(".tab[data-cat]");
-  if(tab){ ui.cat = tab.dataset.cat; render(); window.scrollTo({top:0, behavior:"smooth"}); return; }
+  if(tab){
+    ui.cat = tab.dataset.cat;
+    const c = catById(ui.cat);
+    if(ui.sub !== "all" && ui.sub !== "__none" && !(c && (c.subs||[]).some(s => s.id === ui.sub))) ui.sub = "all";
+    render(); window.scrollTo({top:0, behavior:"smooth"}); return;
+  }
   const seg = t.closest("[data-f]");
   if(seg){ ui[seg.dataset.f] = seg.dataset.v; render(); return; }
   if(t.closest("[data-add]") || t.closest("#btnAdd")){ openItem(null); return; }
@@ -1576,8 +1684,9 @@ document.addEventListener("click", e => {
 });
 document.getElementById("q").addEventListener("input", e => { ui.q = e.target.value; renderStats(); renderList(); });
 document.getElementById("filters").addEventListener("change", e => {
-  if(e.target.id === "fBuyer") ui.buyer = e.target.value;
-  if(e.target.id === "fSort")  ui.sort  = e.target.value;
+  if(e.target.id === "fBuyer")     ui.buyer = e.target.value;
+  if(e.target.id === "fSort")      ui.sort  = e.target.value;
+  if(e.target.id === "fSubFilter") ui.sub   = e.target.value;
   render();
 });
 document.getElementById("fCat").addEventListener("change", e => {
@@ -1659,6 +1768,10 @@ catManage.addEventListener("change", e => {
     s.name = name; c.updatedAt = Date.now();
     scheduleSave();
   }
+  if(t.dataset.whoCat){
+    const c = catById(t.dataset.whoCat);
+    if(c){ c.who = t.value; c.updatedAt = Date.now(); scheduleSave(); }
+  }
   if(t.dataset.newSub) addSubTo(t.dataset.newSub, t);
 });
 catManage.addEventListener("keydown", e => {
@@ -1668,6 +1781,8 @@ catManage.addEventListener("keydown", e => {
   else e.target.blur();                              // commits via the change handler
 });
 function openSettings(){
+  document.getElementById("verBadge").innerHTML =
+    `Version <b>${VERSION}</b> <span>published ${BUILT}</span>`;
   document.getElementById("fCurrency").value = S.currency || "";
   document.getElementById("fTagline").value = S.tagline || "";
   document.getElementById("sizeNote").textContent = diagnostics();
@@ -1820,6 +1935,13 @@ const localState = readLocal();
 S = localState && localState.cats ? prune(localState) : seedState();
 render();
 setMode("checking");
+document.getElementById("menuVersion").textContent = `Version ${VERSION} · ${BUILT}`;
+if(who === "bride" || who === "groom" || who === "all"){
+  setWho(who, false);
+}else{
+  setWho("all", false);                       // sensible until they choose
+  document.getElementById("dlgWho").showModal();
+}
 try{ setupIosApp(); }catch(err){}
 
 (async function boot(){
@@ -1833,6 +1955,16 @@ try{ setupIosApp(); }catch(err){}
   // shared list doesn't have gets sent once the first pull comes back
   const catchUp = async () => { await pull(true); if(pendingCount()) push(); };
   await catchUp();
+  // categories made before roles existed get one from their name, once
+  let tagged = false;
+  for(const c of S.cats){
+    if(c.who) continue;
+    const n = (c.name || "").toLowerCase();
+    c.who = /bride/.test(n) ? "bride" : /groom/.test(n) ? "groom" : "both";
+    if(c.who !== "both"){ c.updatedAt = Date.now(); tagged = true; }
+  }
+  if(tagged){ writeLocal(); render(); push(); }
+
   // if this device was still holding photos the shared list had lost, send them back
   const saved = [...new Set(rescuedPhotos)];
   rescuedPhotos = [];
