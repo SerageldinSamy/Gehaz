@@ -319,6 +319,52 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
   }
   .menu button{padding:13px 14px;font-size:15px}
 }
+
+/* ---------- dashboard ---------- */
+#dash{display:none}
+#dash.on{display:block}
+.dash-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dash-head h2{font-family:var(--f-display);font-weight:500;font-size:26px;margin:0;letter-spacing:-.01em}
+.dash-head .sub{color:var(--ink-3);font-size:13px}
+.dash-head .spacer{flex:1}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h3{font-family:var(--f-display);font-weight:500;font-size:17px;margin:0 0 2px}
+.panel .note{font-size:12px;color:var(--ink-3);margin:0 0 14px}
+.panel.wide{grid-column:1/-1}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar-row .lab{font-size:13px;color:var(--ink-2);line-height:1.3;
+  display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.bar-row .dot{width:7px;height:7px;border-radius:2px;flex:0 0 auto;
+  background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.track{background:var(--surface-2);border-radius:3px;height:14px;position:relative}
+.track i{display:block;height:14px;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+.bar-row .val{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.cols-chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
+.col-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+.col-wrap i{display:block;width:100%;max-width:24px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+.col-wrap span{font-size:10px;color:var(--ink-3);font-family:var(--f-mono);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.col-wrap b{font-size:10px;font-family:var(--f-mono);color:var(--ink-2);font-weight:500}
+.dash-table{width:100%;border-collapse:collapse;font-size:13px}
+.dash-table td{padding:5px 0;border-top:1px solid var(--line)}
+.dash-table tr:first-child td{border-top:0}
+.dash-table td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.panel .numbers{display:none}
+#dash.shownums .panel .plot{display:none}
+#dash.shownums .panel .numbers{display:block}
+.gap-chips{display:flex;flex-wrap:wrap;gap:7px}
+.gap-chips span{font-size:12px;border:1px dashed var(--line-2);border-radius:999px;padding:4px 11px;color:var(--ink-2)}
+.empty-note{color:var(--ink-3);font-size:13px;margin:0}
+
+
+/* ===================== dashboard =====================
+   Every panel is one series answering "how much" — so one hue, no legend, and
+   the name and number sit beside each bar. A Numbers toggle swaps every chart
+   for its plain table, which is the accessible read of the same figures. */
+
 /* ---------- what's new ---------- */
 .log-entry{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .log-entry:first-child{border-top:0;padding-top:2px}
@@ -405,6 +451,13 @@ img.thumb{cursor:zoom-in}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .foot{max-width:1180px;margin:0 auto;padding:6px 20px 40px;color:var(--ink-3);font-size:12px}
 /* ---------- category manager ---------- */
+.sec-title{font-family:var(--f-display);font-weight:500;font-size:19px;margin:24px 0 4px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.place-line{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.place-line input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.place-line input:focus{border-color:var(--accent);outline:none}
+.place-line .ct{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
 .cat-block{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--surface-2);overflow:hidden}
 .cat-block > summary{
   display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none;
@@ -510,6 +563,9 @@ img.thumb{cursor:zoom-in}
           <button type="button" role="menuitem" data-menu="print">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>
             Print / save as PDF</button>
+          <button type="button" role="menuitem" data-menu="dash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg>
+            Dashboard</button>
           <button type="button" role="menuitem" data-menu="backups">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
             Snapshots &amp; restore</button>
@@ -535,6 +591,7 @@ img.thumb{cursor:zoom-in}
     <strong>Can't reach your shared list right now.</strong>
     Keep adding — everything is held on this device and sent automatically as soon as the connection comes back.
   </div>
+  <section id="dash" aria-label="Dashboard"></section>
   <section class="stats" id="stats" aria-label="Summary"></section>
   <div class="cols">
     <aside class="rail" id="rail" aria-label="Categories"></aside>
@@ -626,9 +683,17 @@ img.thumb{cursor:zoom-in}
       </div>
       <div class="grid2">
         <div class="field">
-          <label for="fPlace">Stored where?</label>
-          <input id="fPlace" dir="auto" list="places" placeholder="e.g. Bedroom wardrobe, top shelf">
+          <label for="fPlaceSel">Where is it?</label>
+          <select id="fPlaceSel"></select>
+          <div class="inline-new" id="rowNewPlace" hidden>
+            <input id="inNewPlace" dir="auto" placeholder="Name it — e.g. Box 7">
+            <button class="btn" type="button" data-make="place">Create</button>
+            <button class="btn" type="button" data-cancel-new="place" aria-label="Cancel">✕</button>
+          </div>
+          <input id="fPlace" dir="auto" list="places" placeholder="Extra detail — e.g. top shelf, left side"
+                 style="margin-top:7px">
           <datalist id="places"></datalist>
+          <span class="hint">Pick a saved place, or just type the detail underneath.</span>
         </div>
         <div class="field">
           <label for="fBy">Bought by</label>
@@ -740,7 +805,7 @@ img.thumb{cursor:zoom-in}
 </dialog>
 
 <dialog id="dlgCat">
-  <div class="dlg-head"><h2>Categories</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-head"><h2>Categories &amp; places</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
   <div class="dlg-body">
     <div class="field">
       <label for="newCat">Add a category</label>
@@ -754,6 +819,18 @@ img.thumb{cursor:zoom-in}
       Deleting never deletes your items — they just lose that label.
     </p>
     <div id="catManage"></div>
+
+    <h3 class="sec-title">Places</h3>
+    <p class="hint" style="color:var(--ink-3);font-size:12px;margin:0 0 10px">
+      Boxes, shelves, wherever things live. You pick one from a list when adding an item, then filter by it.
+    </p>
+    <div class="field">
+      <div style="display:flex;gap:8px">
+        <input id="newPlace" dir="auto" placeholder="e.g. Box 1">
+        <button class="btn primary" type="button" id="btnAddPlace">Add</button>
+      </div>
+    </div>
+    <div id="placeManage"></div>
   </div>
   <div class="dlg-foot"><button class="btn primary" type="button" data-close>Done</button></div>
 </dialog>
@@ -818,9 +895,21 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "2.0";
+const VERSION = "2.2";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "2.2", d: "20 Dec 2026", notes: [
+    "Dashboard — Menu → Dashboard. What you have most of, where the money went, where things are stored, who paid, your most-used shops, month by month, what's still outstanding, and which rooms are still empty.",
+    "Every chart has a Numbers button that swaps it for the plain figures.",
+    "The number beside each room now counts pieces, not lines — six towels in one entry count as six. Hover it to see both.",
+    "Snapshots hardened: each device keeps its own daily copy so one can't overwrite the other's, forty are kept instead of twenty-one, and a snapshot is taken automatically just before any restore."
+  ]},
+  {v: "2.1", d: "20 Dec 2026", notes: [
+    "Places: save the spots you use often — Box 1, under the bed — and pick one from a dropdown when adding an item.",
+    "A second line underneath for the one-off detail you'd rather just type, like “top shelf, left side”.",
+    "Filter by place to see everything in Box 1 at once, plus “Nowhere recorded” for what you haven't sorted yet.",
+    "Manage the list under Menu → Manage categories, down in the Places section."
+  ]},
   {v: "2.0", d: "7 Sep 2026", notes: [
     "Daily snapshots of the whole list, kept for three weeks — Menu → Snapshots & restore. Restoring only ever adds things back.",
     "Photos are squeezed to a firm size limit before saving, so they can never overwhelm storage.",
@@ -873,7 +962,7 @@ const CHANGELOG = [
 ];
 const WHOKEY = "gehaz-who";           // which of you is using this device (per-device, not shared)
 const WHOLABEL = {bride: "Bride", groom: "Groom", all: "Both of us"};
-const BUILT   = "7 Sep 2026";
+const BUILT   = "20 Dec 2026";
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 
 // Seed ids are derived from the names, never random: two devices that both
@@ -895,7 +984,7 @@ function seedState(){
 let S = null;                 // shared document state
 let mode = "local";           // "shared" | "local"
 let saveTimer = null, pendingSave = false;
-const ui = { cat:"all", sub:"all", status:"all", buyer:"all", sort:"recent", q:"" };
+const ui = { cat:"all", sub:"all", place:"all", status:"all", buyer:"all", sort:"recent", q:"" };
 let editingId = null, photoDraft = null;
 
 /* ======================= merge (so two devices reconcile) ======================= */
@@ -943,6 +1032,7 @@ function merge(a, b){
     currency: newer.currency || a.currency || "EGP",
     tagline: newer.tagline || a.tagline,
     lockHash: newer.lockHash || a.lockHash || b.lockHash,
+    places: mergeLists(a.places || [], b.places || [], "id"),
     cats: mergeLists(a.cats, b.cats, "id"),
     items: mergeItems(a.items, b.items)
   };
@@ -1047,7 +1137,7 @@ const rowOf = i => ({
   cats: asList(i.cats).join(","), subs: asList(i.subs).join(","), hidden: !!i.hidden,
   qty: Number(i.qty) || 0, unit: i.unit || "", status: i.status || "bought",
   store: i.store || "", price: i.price == null ? null : Number(i.price),
-  bought_on: i.date || null, place: i.place || "", buyer: i.by || "both",
+  bought_on: i.date || null, place: i.place || "", place_id: i.placeId || null, buyer: i.by || "both",
   notes: i.notes || "", photo: hasRealPhoto(i.photo) ? i.photo : null, del: !!i.del,
   created_at: i.createdAt || Date.now(), updated_at: i.updatedAt || Date.now()
 });
@@ -1057,11 +1147,11 @@ const itemOf = r => ({
   subs: r.subs ? String(r.subs).split(",").filter(Boolean) : (r.sub ? [r.sub] : []),
   hidden: !!r.hidden,
   status: r.status, store: r.store, price: r.price == null ? null : Number(r.price),
-  date: r.bought_on || "", place: r.place, by: r.buyer, notes: r.notes,
+  date: r.bought_on || "", place: r.place, placeId: r.place_id || "", by: r.buyer, notes: r.notes,
   photo: r.photo || null, del: !!r.del,
   createdAt: Number(r.created_at) || 0, updatedAt: Number(r.updated_at) || 0
 });
-const metaSig = () => JSON.stringify([S.cats, S.currency, S.tagline, S.lockHash || ""]);
+const metaSig = () => JSON.stringify([S.cats, S.places || [], S.currency, S.tagline, S.lockHash || ""]);
 
 function setSaveState(s){          // "saving" | "saved" | "idle"
   const el = document.getElementById("mode"), t = document.getElementById("modeText");
@@ -1133,7 +1223,7 @@ async function push(){
     const sig = metaSig();
     if(syncedOnce && sig !== lastMetaSig){
       await req("POST", "/rest/v1/gehaz_meta",
-        [{space: DB.space, cats: S.cats, currency: S.currency, tagline: S.tagline,
+        [{space: DB.space, cats: S.cats, places: S.places || [], currency: S.currency, tagline: S.tagline,
           lock_hash: S.lockHash || null, updated_at: Date.now()}],
         {"Prefer": "resolution=merge-duplicates,return=minimal"});
       lastMetaSig = sig;
@@ -1181,6 +1271,7 @@ async function pull(quiet){
       if(m.currency) S.currency = m.currency;
       if(m.tagline)  S.tagline  = m.tagline;
       if(m.lock_hash) S.lockHash = m.lock_hash;
+      if(Array.isArray(m.places)) S.places = mergeLists(S.places || [], m.places, "id");
       lastMetaSig = metaSig();
       changed = true;
     }
@@ -1210,6 +1301,9 @@ const liveItems = () => S.items.filter(i => !i.del);
 const liveCats  = () => S.cats.filter(c => !c.del);
 // the categories this person sees: shared ones plus their own
 const myCats = () => liveCats().filter(c => who === "all" || !c.who || c.who === "both" || c.who === who);
+const livePlaces = () => (S.places || []).filter(p => !p.del);
+const placeById  = id => (S.places || []).find(p => p.id === id);
+const placeName  = i => { const p = placeById(i.placeId); return p ? p.name : ""; };
 const catIsMine = id => { const c = catById(id); return !c || who === "all" || !c.who || c.who === "both" || c.who === who; };
 const itemIsMine = i => !asList(i.cats).length || asList(i.cats).some(catIsMine);
 const itemInCat  = (i, id) => asList(i.cats).includes(id);
@@ -1249,18 +1343,28 @@ function askConfirm(title, body, okLabel){
    A dated snapshot of the whole list, kept server-side. This is the safety net
    for anything the app itself gets wrong: nothing here can be undone by a bad
    sync, because each snapshot is its own row that only this code writes. */
-const BACKUP_KEEP = 21;
+const BACKUP_KEEP = 40;
+// each device keeps its own daily slot, so one device can't overwrite the
+// other's known-good copy of the same day
+function deviceTag(){
+  try{
+    let t = localStorage.getItem("gehaz-device");
+    if(!t){ t = Math.random().toString(36).slice(2, 7); localStorage.setItem("gehaz-device", t); }
+    return t;
+  }catch(e){ return "x"; }
+}
 async function makeBackup(force){
   if(!dbReady() || !syncedOnce) return;
   const day = new Date().toISOString().slice(0, 10);
-  const id = `${DB.space}-${day}`;
+  const id = `${DB.space}-${day}-${deviceTag()}`;
   let last = null;
   try{ last = localStorage.getItem("gehaz-last-backup"); }catch(e){}
   if(!force && last === day) return;                    // one a day is plenty
   if(!liveItems().length) return;                       // never snapshot an empty list
+  const rowId = force ? `${id}-${Date.now().toString(36)}` : id;
   try{
     await req("POST", "/rest/v1/gehaz_backups",
-      [{id, space: DB.space, made_at: Date.now(), items: liveItems().length, payload: JSON.stringify(S)}],
+      [{id: rowId, space: DB.space, made_at: Date.now(), items: liveItems().length, payload: JSON.stringify(S)}],
       {"Prefer": "resolution=merge-duplicates,return=minimal"});
     try{ localStorage.setItem("gehaz-last-backup", day); }catch(e){}
     const old = await req("GET",
@@ -1301,6 +1405,7 @@ document.getElementById("bkBody").addEventListener("click", async e => {
     "entries that exist in both keep whichever version is newer.", "Restore");
   if(!ok) return;
   try{
+    await makeBackup(true);              // so the restore itself can be undone
     const rows = await req("GET", `/rest/v1/gehaz_backups?select=payload&id=eq.${encodeURIComponent(b.dataset.bk)}`);
     const snap = rows && rows[0] && JSON.parse(rows[0].payload);
     if(!snap || !Array.isArray(snap.items)) throw new Error("bad snapshot");
@@ -1389,6 +1494,161 @@ document.getElementById("lockGo").addEventListener("click", submitLock);
   }));
 
 /* ---------- what's new ---------- */
+var dashOn = false;   // hoisted: render() can run before this line
+const dashItems = () => liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked));
+const pieces = i => Number(i.qty) || 0;
+const lineTotal = i => (Number(i.price) || 0) * (pieces(i) || 1);
+const owned = i => (i.status || "bought") !== "todo";
+
+function barPanel(title, note, rows, fmt, cls){
+  if(!rows.length) return `<div class="panel ${cls||""}"><h3>${esc(title)}</h3>
+    <p class="note">${esc(note)}</p><p class="empty-note">Nothing to show yet.</p></div>`;
+  const max = Math.max(...rows.map(r => r.v)) || 1;
+  const plot = rows.map(r => `
+    <div class="bar-row" style="--h:${r.h || 340}" title="${esc(r.tip || r.k)}">
+      <span class="lab">${r.h !== undefined ? `<i class="dot"></i>` : ""}${esc(r.k)}</span>
+      <span class="track"><i style="width:${Math.max(2, Math.round(r.v / max * 100))}%"></i></span>
+      <span class="val">${fmt(r.v)}</span>
+    </div>`).join("");
+  const table = rows.map(r => `<tr><td>${esc(r.k)}</td><td>${fmt(r.v)}</td></tr>`).join("");
+  return `<div class="panel ${cls||""}">
+    <h3>${esc(title)}</h3><p class="note">${esc(note)}</p>
+    <div class="plot bars">${plot}</div>
+    <table class="numbers dash-table">${table}</table>
+  </div>`;
+}
+
+function renderDash(){
+  const box = document.getElementById("dash");
+  const items = dashItems();
+  const cur = S.currency || "";
+  const have = items.filter(owned);
+  const todo = items.filter(i => !owned(i));
+  const spent = have.reduce((n, i) => n + lineTotal(i), 0);
+  const est = todo.reduce((n, i) => n + lineTotal(i), 0);
+  const totalPieces = have.reduce((n, i) => n + pieces(i), 0);
+  const avg = have.length ? spent / have.length : 0;
+
+  const money2 = v => money(Math.round(v));
+  const count = v => String(v);
+
+  // spend per room
+  const byCat = {};
+  for(const i of have) for(const cid of new Set(asList(i.cats))) byCat[cid] = (byCat[cid] || 0) + lineTotal(i);
+  const catRows = Object.entries(byCat).map(([id, v]) => {
+    const c = catById(id);
+    return {k: c ? c.name : "Uncategorised", v, h: c ? (c.h || 340) : 340,
+            tip: `${c ? c.name : "Uncategorised"} — ${money2(v)} ${cur}`};
+  }).filter(r => r.v > 0).sort((a, b) => b.v - a.v);
+
+  // what there is a lot of — pieces per subcategory
+  const bySub = {};
+  for(const i of have) for(const sid of new Set(asList(i.subs))) bySub[sid] = (bySub[sid] || 0) + pieces(i);
+  const subRows = Object.entries(bySub).map(([sid, v]) => {
+    for(const c of liveCats()){
+      const hit = (c.subs || []).find(x => x.id === sid);
+      if(hit) return {k: hit.name, v, h: c.h || 340, tip: `${hit.name} — ${v} pieces, in ${c.name}`};
+    }
+    return null;
+  }).filter(Boolean).sort((a, b) => b.v - a.v).slice(0, 10);
+
+  // where things live
+  const byPlace = {};
+  for(const i of have) if(i.placeId) byPlace[i.placeId] = (byPlace[i.placeId] || 0) + pieces(i);
+  const placeRows = Object.entries(byPlace).map(([id, v]) => {
+    const p = placeById(id);
+    return {k: p ? p.name : "—", v, tip: `${p ? p.name : ""} — ${v} pieces`};
+  }).sort((a, b) => b.v - a.v);
+  const noPlace = have.filter(i => !i.placeId && !i.place).length;
+
+  // who paid
+  const byBuyer = {};
+  for(const i of have) byBuyer[i.by || "both"] = (byBuyer[i.by || "both"] || 0) + lineTotal(i);
+  const buyerRows = Object.entries(byBuyer).map(([k, v]) => ({k: BUYER[k] || k, v}))
+    .filter(r => r.v > 0).sort((a, b) => b.v - a.v);
+
+  // shops
+  const byShop = {};
+  for(const i of have) if((i.store || "").trim()) byShop[i.store.trim()] = (byShop[i.store.trim()] || 0) + lineTotal(i);
+  const shopRows = Object.entries(byShop).map(([k, v]) => ({k, v}))
+    .filter(r => r.v > 0).sort((a, b) => b.v - a.v).slice(0, 8);
+
+  // month by month
+  const byMonth = {};
+  for(const i of have) if(i.date) byMonth[String(i.date).slice(0, 7)] = (byMonth[String(i.date).slice(0, 7)] || 0) + lineTotal(i);
+  const months = Object.keys(byMonth).sort().slice(-12);
+  const mMax = Math.max(...months.map(m => byMonth[m]), 1);
+  const monthPlot = months.length ? `
+    <div class="plot cols-chart">${months.map(m => {
+      const v = byMonth[m];
+      const lab = new Date(m + "-01").toLocaleDateString(undefined, {month: "short"});
+      return `<div class="col-wrap" title="${esc(lab)} — ${money2(v)} ${esc(cur)}">
+        ${v === mMax ? `<b>${money2(v)}</b>` : ""}
+        <i style="height:${Math.max(2, Math.round(v / mMax * 100))}%"></i>
+        <span>${esc(lab)}</span></div>`;
+    }).join("")}</div>
+    <table class="numbers dash-table">${months.map(m =>
+      `<tr><td>${esc(new Date(m + "-01").toLocaleDateString(undefined, {month: "long", year: "numeric"}))}</td>
+       <td>${money2(byMonth[m])} ${esc(cur)}</td></tr>`).join("")}</table>` : `<p class="empty-note">No dates recorded yet.</p>`;
+
+  // rooms still untouched, and what is left to buy
+  const emptyCats = myCats().filter(c => !have.some(i => asList(i.cats).includes(c.id)));
+  const todoByCat = {};
+  for(const i of todo) for(const cid of new Set(asList(i.cats))) todoByCat[cid] = (todoByCat[cid] || 0) + 1;
+  const todoRows = Object.entries(todoByCat).map(([id, v]) => {
+    const c = catById(id);
+    return {k: c ? c.name : "Uncategorised", v, h: c ? (c.h || 340) : 340};
+  }).sort((a, b) => b.v - a.v);
+
+  box.innerHTML = `
+    <div class="dash-head">
+      <h2>How it's going</h2>
+      <span class="sub">${who === "all" ? "everything" : WHOLABEL[who].toLowerCase() + "'s view"}${locked && hiddenCount() ? " · private items not counted" : ""}</span>
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="dashNums">Numbers</button>
+      <button class="btn primary" type="button" id="dashBack">Back to the list</button>
+    </div>
+    <section class="stats">
+      <div class="stat"><span class="lbl">Spent so far</span><span class="v">${money2(spent) || "0"}<small>${esc(cur)}</small></span></div>
+      <div class="stat"><span class="lbl">Pieces owned</span><span class="v">${totalPieces}</span></div>
+      <div class="stat"><span class="lbl">Entries</span><span class="v">${have.length}</span></div>
+      <div class="stat"><span class="lbl">Average entry</span><span class="v">${money2(avg) || "0"}<small>${esc(cur)}</small></span></div>
+      <div class="stat want"><span class="lbl">Still to buy</span><span class="v">${todo.length}<small>${est ? "≈ " + money2(est) + " " + cur : ""}</small></span></div>
+    </section>
+    <div class="panels">
+      ${barPanel("What you have most of", "Pieces counted per subcategory, biggest first.", subRows, count)}
+      ${barPanel("Where the money went", "Total spent per room.", catRows, v => money2(v) + " " + cur)}
+      ${barPanel("Where things are", noPlace ? `By place. ${noPlace} entr${noPlace === 1 ? "y has" : "ies have"} no place recorded.` : "Pieces stored in each place.", placeRows, count)}
+      ${barPanel("Who paid", "Spend by whoever bought it.", buyerRows, v => money2(v) + " " + cur)}
+      ${barPanel("Shops you used most", "Total spent per shop.", shopRows, v => money2(v) + " " + cur)}
+      <div class="panel">
+        <h3>Month by month</h3><p class="note">What you spent, by the date on each entry.</p>
+        ${monthPlot}
+      </div>
+      ${barPanel("Still to buy", "Outstanding entries per room.", todoRows, count)}
+      <div class="panel">
+        <h3>Nothing bought yet</h3>
+        <p class="note">Rooms with no entries at all — the gaps worth a look.</p>
+        ${emptyCats.length
+          ? `<div class="gap-chips">${emptyCats.map(c => `<span>${esc(c.name)}</span>`).join("")}</div>`
+          : `<p class="empty-note">Every room has something in it.</p>`}
+      </div>
+    </div>`;
+  document.getElementById("dashBack").addEventListener("click", () => showDash(false));
+  document.getElementById("dashNums").addEventListener("click", e => {
+    box.classList.toggle("shownums");
+    e.target.textContent = box.classList.contains("shownums") ? "Charts" : "Numbers";
+  });
+}
+function showDash(on){
+  dashOn = on;
+  const box = document.getElementById("dash");
+  box.classList.toggle("on", on);
+  document.getElementById("stats").hidden = on;
+  document.querySelector(".cols").hidden = on;
+  if(on){ renderDash(); window.scrollTo({top: 0}); }
+}
+
 function openLog(){
   document.getElementById("logBody").innerHTML = CHANGELOG.map(e => `
     <div class="log-entry ${e.v === VERSION ? "now" : ""}">
@@ -1445,6 +1705,7 @@ menuEl.addEventListener("click", e => {
   if(what === "export") openSettings();
   if(what === "log")     openLog();
   if(what === "backups") openBackups();
+  if(what === "dash")    showDash(true);
   if(what === "print")  setTimeout(() => window.print(), 120);
   if(what === "sync"){
     if(!dbReady()){ toast("This copy isn't connected to your shared list."); return; }
@@ -1481,6 +1742,8 @@ function visibleItems(){
     if(ui.cat !== "all" && !itemInCat(i, ui.cat)) return false;
     if(ui.sub === "__none"){ if(asList(i.subs).length) return false; }
     else if(ui.sub !== "all" && !itemInSub(i, ui.sub)) return false;
+    if(ui.place === "__none"){ if(i.placeId || i.place) return false; }
+    else if(ui.place !== "all" && i.placeId !== ui.place) return false;
     if(ui.status !== "all" && (i.status || "bought") !== ui.status) return false;
     if(ui.buyer !== "all" && (i.by || "both") !== ui.buyer) return false;
     if(!q) return true;
@@ -1494,7 +1757,7 @@ function visibleItems(){
         if(s) names.push(s.name);
       }
     }
-    return [i.name, i.store, i.notes, i.place, ...names].join(" ").toLowerCase().includes(q);
+    return [i.name, i.store, i.notes, i.place, placeName(i), ...names].join(" ").toLowerCase().includes(q);
   });
 }
 function sortItems(list){
@@ -1526,15 +1789,21 @@ function renderStats(){
 function renderRail(){
   const counts = {};
   const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked));
-  for(const i of mine) for(const cid of new Set(asList(i.cats))) counts[cid] = (counts[cid]||0) + 1;
-  const total = mine.length;
+  const entries = {};
+  // the number beside a category is how many THINGS are in it, not how many lines
+  for(const i of mine) for(const cid of new Set(asList(i.cats))){
+    counts[cid]  = (counts[cid]  || 0) + (Number(i.qty) || 0);
+    entries[cid] = (entries[cid] || 0) + 1;
+  }
+  const total = mine.reduce((n, i) => n + (Number(i.qty) || 0), 0);
   const cats = myCats();
   const tabs = cats.map(c => `
-    <button class="tab" style="--h:${c.h||340}" data-cat="${c.id}" aria-current="${ui.cat===c.id}">
+    <button class="tab" style="--h:${c.h||340}" data-cat="${c.id}" aria-current="${ui.cat===c.id}"
+      title="${entries[c.id]||0} entr${(entries[c.id]||0)===1?"y":"ies"} · ${counts[c.id]||0} pieces">
       <span class="bar"></span><span class="nm">${esc(c.name)}</span><span class="ct">${counts[c.id]||0}</span>
     </button>`).join("");
   document.getElementById("rail").innerHTML = `
-    <div class="rail-head"><span class="lbl">Rooms &amp; categories</span><span class="ct num" style="font-size:12px;color:var(--ink-3)">${total}</span></div>
+    <div class="rail-head"><span class="lbl">Rooms · pieces</span><span class="ct num" style="font-size:12px;color:var(--ink-3)">${total}</span></div>
     <button class="tab" style="--h:340" data-cat="all" aria-current="${ui.cat==='all'}">
       <span class="bar"></span><span class="nm">Everything</span><span class="ct">${total}</span>
     </button>
@@ -1556,6 +1825,12 @@ function subFilterOptions(){
     return ui.cat === "all" ? `<optgroup label="${esc(c.name)}">${opts}</optgroup>` : opts;
   }).join("");
 }
+// only places that actually hold something, so the list stays short
+function placeFilterOptions(){
+  const used = new Set(liveItems().map(i => i.placeId).filter(Boolean));
+  return livePlaces().filter(p => used.has(p.id))
+    .map(p => `<option value="${p.id}" ${ui.place === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("");
+}
 function renderFilters(){
   const f = document.getElementById("filters");
   f.innerHTML = `
@@ -1567,6 +1842,11 @@ function renderFilters(){
       <option value="all">All subcategories</option>
       <option value="__none" ${ui.sub==="__none"?"selected":""}>Without a subcategory</option>
       ${subFilterOptions()}
+    </select>
+    <select class="plain" id="fPlaceFilter" aria-label="Where it is">
+      <option value="all">Anywhere</option>
+      <option value="__none" ${ui.place==="__none"?"selected":""}>Nowhere recorded</option>
+      ${placeFilterOptions()}
     </select>
     <select class="plain" id="fBuyer" aria-label="Bought by">
       <option value="all">Anyone</option>
@@ -1594,7 +1874,7 @@ function itemRow(i){
   const line = (Number(i.price)||0) * (qty||1);
   const meta = [
     i.store && esc(i.store),
-    i.place && `<span title="Stored">📍 ${esc(i.place)}</span>`,
+    (placeName(i) || i.place) && `<span title="Where it is">📍 ${esc([placeName(i), i.place].filter(Boolean).join(" · "))}</span>`,
     i.date && `<span class="num">${esc(i.date)}</span>`,
     BUYER[i.by||"both"]
   ].filter(Boolean).join(' <span class="sep">·</span> ');
@@ -1695,6 +1975,7 @@ function renderFoot(){
 
 function render(){
   document.getElementById("brandSub").textContent = S.tagline || "";
+  if(dashOn) try{ renderDash(); }catch(e){}
   try{ paintLockChip(); }catch(e){}
   renderStats(); renderRail(); renderFilters(); renderList(); renderFoot(); refreshDatalists();
 }
@@ -1725,16 +2006,27 @@ function fillSubSelect(subId){
     + `<option value="${NEW}">＋ New subcategory…</option>`;
   lastSub = ss.value;
 }
+const ROWID = {cat: "rowNewCat", sub: "rowNewSub", place: "rowNewPlace"};
+const INPID = {cat: "inNewCat",  sub: "inNewSub",  place: "inNewPlace"};
+const SELID = {cat: "fCat",      sub: "fSub",      place: "fPlaceSel"};
+let lastPlace = "";
 function showNewRow(kind, on){
-  document.getElementById(kind === "cat" ? "rowNewCat" : "rowNewSub").hidden = !on;
-  const input = document.getElementById(kind === "cat" ? "inNewCat" : "inNewSub");
+  document.getElementById(ROWID[kind]).hidden = !on;
+  const input = document.getElementById(INPID[kind]);
   if(on){ input.value = ""; setTimeout(() => input.focus(), 20); }
 }
 function cancelNew(kind){
   showNewRow(kind, false);
-  const sel = document.getElementById(kind === "cat" ? "fCat" : "fSub");
-  sel.value = kind === "cat" ? lastCat : lastSub;
+  const sel = document.getElementById(SELID[kind]);
+  sel.value = kind === "cat" ? lastCat : kind === "sub" ? lastSub : lastPlace;
   if(kind === "cat") fillSubSelect(lastSub);
+}
+function fillPlaceSelect(placeId){
+  const sel = document.getElementById("fPlaceSel");
+  sel.innerHTML = `<option value="">— no particular place —</option>` +
+    livePlaces().map(p => `<option value="${p.id}" ${p.id === placeId ? "selected" : ""}>${esc(p.name)}</option>`).join("") +
+    `<option value="${NEW}">＋ New place…</option>`;
+  lastPlace = sel.value;
 }
 const HUES = [262,212,190,28,42,222,292,332,206,12,344,150,96,56,320,80,320,132];
 function createCategory(name){
@@ -1743,7 +2035,23 @@ function createCategory(name){
   scheduleSave();
   return cat;
 }
+function createPlace(name){
+  const place = {id: uid(), name, updatedAt: Date.now()};
+  S.places = (S.places || []).concat([place]);
+  scheduleSave();
+  return place;
+}
 function makeNew(kind){
+  if(kind === "place"){
+    const name = document.getElementById("inNewPlace").value.trim();
+    if(!name){ document.getElementById("inNewPlace").focus(); return; }
+    const existing = livePlaces().find(p => p.name.toLowerCase() === name.toLowerCase());
+    const place = existing || createPlace(name);
+    showNewRow("place", false);
+    fillPlaceSelect(place.id);
+    toast(existing ? `“${name}” already exists — selected it.` : `Place “${name}” added.`);
+    return;
+  }
   if(kind === "cat"){
     const name = document.getElementById("inNewCat").value.trim();
     if(!name){ document.getElementById("inNewCat").focus(); return; }
@@ -1823,6 +2131,8 @@ function openItem(id){
   document.getElementById("fPrice").value = it ? (it.price ?? "") : "";
   document.getElementById("fDate").value  = it ? it.date || "" : new Date().toISOString().slice(0,10);
   document.getElementById("fPlace").value = it ? it.place || "" : "";
+  showNewRow("place", false);
+  fillPlaceSelect(it ? it.placeId || "" : "");
   document.getElementById("fBy").value    = it ? it.by || "both" : "both";
   document.getElementById("fNotes").value = it ? it.notes || "" : "";
   photoDraft = it ? (it.photo || null) : null;
@@ -1859,6 +2169,7 @@ function readForm(){
     price: document.getElementById("fPrice").value === "" ? null : Number(document.getElementById("fPrice").value),
     date: document.getElementById("fDate").value,
     place: document.getElementById("fPlace").value.trim(),
+    placeId: (v => v === NEW ? lastPlace : v)(document.getElementById("fPlaceSel").value),
     by: document.getElementById("fBy").value,
     notes: document.getElementById("fNotes").value.trim(),
     photo: photoDraft
@@ -1885,7 +2196,7 @@ function saveItem(keepOpen){
     document.getElementById("fNotes").value = "";
     document.getElementById("fPrice").value = "";
     photoDraft = null; paintPhoto();
-    showNewRow("cat", false); showNewRow("sub", false);
+    showNewRow("cat", false); showNewRow("sub", false); showNewRow("place", false);
     document.getElementById("fName").focus();
     toast("Saved. Next one…");
     return false;
@@ -1938,11 +2249,24 @@ function loadPhoto(file){
 const dlgCat = document.getElementById("dlgCat");
 function openCats(openId){
   renderCats(openId || (ui.cat !== "all" ? ui.cat : null));
+  renderPlaces();
   if(!dlgCat.open) dlgCat.showModal();
 }
 const catCount = id => liveItems().filter(i => i.cat === id).length;
 const subCount = (cid, sid) => liveItems().filter(i => i.cat === cid && i.sub === sid).length;
 
+const placeCount = id => liveItems().filter(i => i.placeId === id).length;
+function renderPlaces(){
+  const box = document.getElementById("placeManage");
+  box.innerHTML = livePlaces().map(p => {
+    const n = placeCount(p.id);
+    return `<div class="place-line">
+      <input value="${esc(p.name)}" dir="auto" data-rn-place="${p.id}" aria-label="Place name">
+      <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
+      <button class="kill" type="button" data-del-place="${p.id}">Delete</button>
+    </div>`;
+  }).join("") || `<p style="color:var(--ink-3);font-size:13px">No places yet — add one above.</p>`;
+}
 function renderCats(openId){
   const open = openId || [...document.querySelectorAll(".cat-block[open]")].map(d => d.dataset.cid)[0];
   document.getElementById("catManage").innerHTML = liveCats().map(c => {
@@ -1992,7 +2316,7 @@ function arm(btn, label){
 
 /* ======================= export ======================= */
 function csv(){
-  const head = ["Category","Subcategory","Item","Quantity","Unit","Status","Brand / shop","Unit price","Line total","Currency","Date bought","Stored where","Bought by","Notes"];
+  const head = ["Category","Subcategory","Item","Quantity","Unit","Status","Brand / shop","Unit price","Line total","Currency","Date bought","Place","Detail","Bought by","Notes"];
   const rows = sortItems(liveItems().filter(i => !(i.hidden && locked))).map(i => {
     const cs = asList(i.cats).map(id => (catById(id) || {}).name).filter(Boolean).join(" / ");
     const sub = asList(i.subs).map(sid => {
@@ -2005,7 +2329,7 @@ function csv(){
     const qty = Number(i.qty)||0, price = Number(i.price)||0;
     return [cs, sub, i.name, qty, i.unit||"", STATUS[i.status||"bought"], i.store||"",
             i.price==null?"":price, i.price==null?"":price*(qty||1), S.currency||"", i.date||"",
-            i.place||"", BUYER[i.by||"both"], (i.notes||"").replace(/\n/g," ")];
+            placeName(i), i.place||"", BUYER[i.by||"both"], (i.notes||"").replace(/\n/g," ")];
   });
   const q = v => `"${String(v).replace(/"/g,'""')}"`;
   return "﻿" + [head, ...rows].map(r => r.map(q).join(",")).join("\r\n");
@@ -2086,6 +2410,22 @@ document.addEventListener("click", e => {
     toast(`Removed “${c.name}”.`);
     return;
   }
+  const dp = t.closest("[data-del-place]");
+  if(dp){
+    e.preventDefault();
+    const pl = placeById(dp.dataset.delPlace);
+    if(!pl) return;
+    const n = placeCount(pl.id);
+    if(!arm(dp, n ? `Delete + ${n}?` : "Sure?")){
+      if(n) toast(`${n} item${n===1?"":"s"} sit${n===1?"s":""} in “${pl.name}” — they stay, they just lose the label.`);
+      return;
+    }
+    pl.del = true; pl.updatedAt = Date.now();
+    if(ui.place === pl.id) ui.place = "all";
+    scheduleSave(); renderPlaces();
+    toast(`Removed “${pl.name}”.`);
+    return;
+  }
   const ds = t.closest("[data-del-sub]");
   if(ds){
     e.preventDefault();
@@ -2106,6 +2446,7 @@ document.getElementById("filters").addEventListener("change", e => {
   if(e.target.id === "fBuyer")     ui.buyer = e.target.value;
   if(e.target.id === "fSort")      ui.sort  = e.target.value;
   if(e.target.id === "fSubFilter") ui.sub   = e.target.value;
+  if(e.target.id === "fPlaceFilter") ui.place = e.target.value;
   render();
 });
 document.getElementById("fCat").addEventListener("change", e => {
@@ -2116,14 +2457,19 @@ document.getElementById("fSub").addEventListener("change", e => {
   if(e.target.value === NEW){ showNewRow("sub", true); return; }
   showNewRow("sub", false); lastSub = e.target.value;
 });
+document.getElementById("fPlaceSel").addEventListener("change", e => {
+  if(e.target.value === NEW){ showNewRow("place", true); return; }
+  showNewRow("place", false); lastPlace = e.target.value;
+});
 document.getElementById("dlgItem").addEventListener("click", e => {
   const mk = e.target.closest("[data-make]"); if(mk){ makeNew(mk.dataset.make); return; }
   const cx = e.target.closest("[data-cancel-new]"); if(cx){ cancelNew(cx.dataset.cancelNew); }
 });
-["inNewCat","inNewSub"].forEach(id => {
+["inNewCat","inNewSub","inNewPlace"].forEach(id => {
   document.getElementById(id).addEventListener("keydown", e => {
-    if(e.key === "Enter"){ e.preventDefault(); makeNew(id === "inNewCat" ? "cat" : "sub"); }
-    if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); cancelNew(id === "inNewCat" ? "cat" : "sub"); }
+    const kind = id === "inNewCat" ? "cat" : id === "inNewSub" ? "sub" : "place";
+    if(e.key === "Enter"){ e.preventDefault(); makeNew(kind); }
+    if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); cancelNew(kind); }
   });
 });
 document.getElementById("formItem").addEventListener("submit", e => { e.preventDefault(); saveItem(false); });
@@ -2146,6 +2492,30 @@ document.getElementById("btnAddCat").addEventListener("click", () => {
   toast(`Added “${name}”. Now give it some subcategories.`);
   const box = document.querySelector(`[data-new-sub="${cat.id}"]`);
   if(box) box.focus();
+});
+document.getElementById("btnAddPlace").addEventListener("click", () => {
+  const el = document.getElementById("newPlace"), name = el.value.trim();
+  if(!name) return;
+  if(livePlaces().some(p => p.name.toLowerCase() === name.toLowerCase())){
+    toast(`“${name}” already exists.`); el.select(); return;
+  }
+  createPlace(name);
+  el.value = "";
+  renderPlaces(); el.focus();
+  toast(`Added “${name}”.`);
+});
+document.getElementById("newPlace").addEventListener("keydown", e => {
+  if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnAddPlace").click(); }
+});
+document.getElementById("placeManage").addEventListener("change", e => {
+  const t = e.target;
+  if(!t.dataset.rnPlace) return;
+  const p = placeById(t.dataset.rnPlace), name = t.value.trim();
+  if(!p) return;
+  if(!name){ t.value = p.name; return; }
+  if(name === p.name) return;
+  p.name = name; p.updatedAt = Date.now();
+  scheduleSave(); toast(`Renamed to “${name}”.`);
 });
 document.getElementById("newCat").addEventListener("keydown", e => {
   if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnAddCat").click(); }
