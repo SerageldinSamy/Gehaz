@@ -474,19 +474,23 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .vc-col i{display:block;width:100%;max-width:46px;border-radius:4px 4px 0 0;
   background:hsl(var(--h,340) var(--bar-s) var(--bar-l));transition:height .4s cubic-bezier(.3,.8,.3,1)}
 .vc-num{font-size:11.5px;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:3px}
-.vc-x{grid-column:2;display:flex;gap:7px;padding:7px 2px 0}
-.vc-x span{flex:1;min-width:0;font-size:10.5px;color:var(--ink-2);text-align:center;line-height:1.25;
-  overflow-wrap:anywhere;hyphens:auto}
-.vchart.tilt .vc-x{align-items:flex-start;height:62px}
-.vchart.tilt .vc-x span{
-  transform:rotate(-38deg);transform-origin:top center;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;max-width:92px;text-align:right;direction:ltr;
+.vc-x{grid-column:2;display:flex;gap:7px;padding:7px 2px 0;align-items:flex-start}
+.vc-x span{flex:1;min-width:0;position:relative}
+.vc-x i{font-style:normal;display:block;font-size:10.5px;color:var(--ink-2);text-align:center;
+  line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+/* too many to sit flat: each label hangs from the middle of its own column, pivoting on that point,
+   so it can never drift away from the bar it belongs to */
+.vchart.tilt .vc-x{height:74px}
+.vchart.tilt .vc-x i{
+  position:absolute;top:2px;right:50%;transform-origin:top right;transform:rotate(-38deg);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:116px;
+  text-align:right;direction:ltr;
 }
-.rooms-panel .vchart .numbers{display:none;grid-column:1/-1}
-#dash.shownums .rooms-panel .vchart .numbers{display:table;margin-top:10px}
-#dash.shownums .rooms-panel .vchart .vc-y,
-#dash.shownums .rooms-panel .vchart .vc-plot,
-#dash.shownums .rooms-panel .vchart .vc-x{display:none}
+.vchart .numbers{display:none;grid-column:1/-1}
+#dash.shownums .vchart .numbers{display:table;margin-top:10px}
+#dash.shownums .vchart .vc-y,
+#dash.shownums .vchart .vc-plot,
+#dash.shownums .vchart .vc-x{display:none}
 .cnt-tree{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .cnt-cat{border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
 .cnt-cat > summary{display:flex;align-items:center;gap:9px;padding:11px 13px;cursor:pointer;list-style:none;font-size:14px;font-weight:600}
@@ -1318,9 +1322,13 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.7.3";
+const VERSION = "3.7.4";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.7.4", d: "22 Dec 2026", notes: [
+    "The names under the graph were sliding away from their own columns the wider the panel got, and the last one had no name at all. Each one now hangs from the middle of its own column.",
+    "The plain list of numbers was printing underneath every graph. It belongs to the Numbers view only, and it stays there now."
+  ]},
   {v: "3.7.3", d: "22 Dec 2026", notes: [
     "The Bride/Groom picker had lost its styling — the five choices were rendering as plain grey browser buttons with the words run together. Its cards are back.",
     "The chip in the header had lost its pill shape and gone square. Fixed.",
@@ -3070,7 +3078,7 @@ function columnChart(rows, hue, id){
       </div>
     </div>
     <div class="vc-x">
-      ${rows.map(r => `<span dir="auto" title="${esc(r.k)}">${esc(r.k)}</span>`).join("")}
+      ${rows.map(r => `<span title="${esc(r.k)} — ${r.v} pieces"><i dir="auto">${esc(r.k)}</i></span>`).join("")}
     </div>
     <table class="numbers dash-table">${rows.map(r =>
       `<tr><td>${esc(r.k)}</td><td>${r.v}</td></tr>`).join("")}</table>
