@@ -85,6 +85,123 @@
   --bar-s:48%;  --bar-l:56%; --tabbg-s:20%;  --tabbg-l:19%;
 }
 
+
+/* ---------- the app wears whoever is using it ----------
+   Bride keeps the blush palette, Groom turns blue, and Both of us goes
+   neutral grey so neither of you mistakes it for the other's view.
+   Only the mood tokens change; category hues stay their own colours. */
+:root[data-role="groom"]{
+  --ground:#ECF1F8; --surface:#FFFFFF; --surface-2:#F3F7FC;
+  --ink:#1B2733; --ink-2:#4E5E70; --ink-3:#808FA1;
+  --line:#DBE4EF; --line-2:#C3D2E3;
+  --accent:#2F6098; --accent-2:#1F4876; --accent-soft:#DEEAF7; --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(25,45,70,.05), 0 12px 30px -16px rgba(30,70,120,.30);
+}
+:root[data-role="both"]{
+  --ground:#EBF3F0; --surface:#FFFFFF; --surface-2:#F2F8F6;
+  --ink:#16211D; --ink-2:#4A5B55; --ink-3:#7C8C86;
+  --line:#D8E6E1; --line-2:#BFD5CE;
+  --accent:#2E7D6B; --accent-2:#1D5B4D; --accent-soft:#DCEEE8; --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(20,50,42,.05), 0 12px 30px -16px rgba(25,90,75,.28);
+}
+:root[data-role="gift"]{
+  --ground:#F8F2E8; --surface:#FFFFFF; --surface-2:#FCF7EF;
+  --ink:#2A2318; --ink-2:#63594A; --ink-3:#948A79;
+  --line:#EDE2CF; --line-2:#DECFB4;
+  --accent:#8A6A18; --accent-2:#6A5010; --accent-soft:#F6EAD2; --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(60,48,20,.05), 0 12px 30px -16px rgba(110,85,25,.26);
+}
+:root[data-role="all"]{
+  --ground:#F1F1EF; --surface:#FFFFFF; --surface-2:#F7F7F5;
+  --ink:#232523; --ink-2:#585B58; --ink-3:#8A8D89;
+  --line:#E3E4E1; --line-2:#CDCFCA;
+  --accent:#4A4E52; --accent-2:#2F3337; --accent-soft:#E7E8E7; --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(30,32,30,.05), 0 12px 30px -16px rgba(40,44,40,.26);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-role="groom"]{
+    --ground:#0F141A; --surface:#172029; --surface-2:#1E2832;
+    --ink:#E6EDF5; --ink-2:#A6B6C6; --ink-3:#7D8D9D;
+    --line:#28333F; --line-2:#394756;
+    --accent:#78B2E8; --accent-2:#A8CFF2; --accent-soft:#1B2E42; --on-accent:#0B1824;
+  }
+  :root:not([data-theme="light"])[data-role="both"]{
+    --ground:#0E1512; --surface:#16201C; --surface-2:#1D2824;
+    --ink:#E4EFEA; --ink-2:#A3B8B0; --ink-3:#7B8F87;
+    --line:#263430; --line-2:#374741;
+    --accent:#63C6AC; --accent-2:#96DCC8; --accent-soft:#16322B; --on-accent:#06201A;
+  }
+  :root:not([data-theme="light"])[data-role="gift"]{
+    --ground:#16130D; --surface:#201B13; --surface-2:#29231A;
+    --ink:#F2EBDD; --ink-2:#BFB29A; --ink-3:#938871;
+    --line:#342C20; --line-2:#463C2C;
+    --accent:#D9B35E; --accent-2:#ECCE8D; --accent-soft:#352A14; --on-accent:#1C1407;
+  }
+  :root:not([data-theme="light"])[data-role="all"]{
+    --ground:#121311; --surface:#1A1C1A; --surface-2:#222421;
+    --ink:#E9EAE7; --ink-2:#AAADA8; --ink-3:#7F827D;
+    --line:#2C2E2B; --line-2:#3D403C;
+    --accent:#B9BDB7; --accent-2:#D6D9D4; --accent-soft:#2A2D29; --on-accent:#161815;
+  }
+}
+:root[data-theme="dark"][data-role="groom"]{
+  --ground:#0F141A; --surface:#172029; --surface-2:#1E2832;
+  --ink:#E6EDF5; --ink-2:#A6B6C6; --ink-3:#7D8D9D;
+  --line:#28333F; --line-2:#394756;
+  --accent:#78B2E8; --accent-2:#A8CFF2; --accent-soft:#1B2E42; --on-accent:#0B1824;
+}
+:root[data-theme="dark"][data-role="both"]{
+  --ground:#0E1512; --surface:#16201C; --surface-2:#1D2824;
+  --ink:#E4EFEA; --ink-2:#A3B8B0; --ink-3:#7B8F87;
+  --line:#263430; --line-2:#374741;
+  --accent:#63C6AC; --accent-2:#96DCC8; --accent-soft:#16322B; --on-accent:#06201A;
+}
+:root[data-theme="dark"][data-role="gift"]{
+  --ground:#16130D; --surface:#201B13; --surface-2:#29231A;
+  --ink:#F2EBDD; --ink-2:#BFB29A; --ink-3:#938871;
+  --line:#342C20; --line-2:#463C2C;
+  --accent:#D9B35E; --accent-2:#ECCE8D; --accent-soft:#352A14; --on-accent:#1C1407;
+}
+:root[data-theme="dark"][data-role="all"]{
+  --ground:#121311; --surface:#1A1C1A; --surface-2:#222421;
+  --ink:#E9EAE7; --ink-2:#AAADA8; --ink-3:#7F827D;
+  --line:#2C2E2B; --line-2:#3D403C;
+  --accent:#B9BDB7; --accent-2:#D6D9D4; --accent-soft:#2A2D29; --on-accent:#161815;
+}
+/* the role chip wears the role's own colour, so it reads at a glance */
+.more-wrap{position:relative}
+.more-btn{cursor:pointer;font-weight:600}
+.more-btn.on{background:var(--accent-soft);color:var(--accent-2);border-color:var(--accent)}
+.more-pop{
+  position:absolute;top:calc(100% + 8px);left:0;z-index:50;min-width:230px;
+  background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);
+  padding:12px;display:flex;flex-direction:column;gap:7px;
+}
+.more-pop .lbl{margin-top:2px}
+.more-pop .seg{flex-wrap:wrap}
+.more-pop select.plain{width:100%}
+@media (max-width:640px){.more-pop{left:auto;right:0}}
+.who-chip{background:var(--accent-soft);color:var(--accent-2);border-color:transparent;font-weight:700}
+/* the Everything tab belongs to the person, not to a room, so it wears the role */
+.tab.all .bar{background:var(--accent)}
+.tab.all[aria-current="true"]{background:var(--accent-soft)}
+.who-chip:hover{border-color:var(--accent)}
+
+/* ---------- who's using this: the picker's cards ---------- */
+.who-pick{display:grid;gap:10px}
+.who-btn{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  padding:14px 16px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink);
+  transition:border-color .15s ease, background .15s ease;
+}
+.who-btn b{display:block;font-family:var(--f-display,inherit);font-size:17px;font-weight:600;line-height:1.3}
+.who-btn span{display:block;margin-top:3px;font-size:13px;color:var(--ink-2);line-height:1.4}
+.who-btn:hover{border-color:var(--accent);background:var(--surface)}
+.who-btn[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+[dir] .who-btn{text-align:start}
+
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{
@@ -145,6 +262,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- summary ---------- */
 .wrap{max-width:1180px;margin:0 auto;padding:20px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+#stats{grid-template-columns:repeat(auto-fit,minmax(170px,280px))}
 .stat{
   background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
   display:flex;flex-direction:column;gap:3px;
@@ -196,7 +314,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-2)}
-select.plain{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;font-weight:600}
+select.plain.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+select.plain,button.plain{padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);font-size:13px;font-weight:600;color:var(--ink)}
+select.plain{border-radius:999px}
 
 /* ---------- ledger ---------- */
 .group{margin-bottom:26px}
@@ -332,73 +453,199 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .panel h3{font-family:var(--f-display);font-weight:500;font-size:17px;margin:0 0 2px}
 .panel .note{font-size:12px;color:var(--ink-3);margin:0 0 14px}
 .panel.wide{grid-column:1/-1}
-.bars{display:flex;flex-direction:column;gap:9px}
-.bar-row{display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr) auto;gap:10px;align-items:center}
-.bar-row .lab{font-size:13px;color:var(--ink-2);line-height:1.3;
-  display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
-.bar-row .dot{width:7px;height:7px;border-radius:2px;flex:0 0 auto;
-  background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
-.track{background:var(--surface-2);border-radius:3px;height:14px;position:relative}
-.track i{display:block;height:14px;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
-.bar-row .val{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);white-space:nowrap;
-  font-variant-numeric:tabular-nums}
-.cols-chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
-.col-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
-.col-wrap i{display:block;width:100%;max-width:24px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
-.col-wrap span{font-size:10px;color:var(--ink-3);font-family:var(--f-mono);white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.col-wrap b{font-size:10px;font-family:var(--f-mono);color:var(--ink-2);font-weight:500}
-.dash-table{width:100%;border-collapse:collapse;font-size:13px}
-.dash-table td{padding:5px 0;border-top:1px solid var(--line)}
-.dash-table tr:first-child td{border-top:0}
-.dash-table td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.panel .numbers{display:none}
-#dash.shownums .panel .plot{display:none}
-#dash.shownums .panel .numbers{display:block}
-.gap-chips{display:flex;flex-wrap:wrap;gap:7px}
-.gap-chips span{font-size:12px;border:1px dashed var(--line-2);border-radius:999px;padding:4px 11px;color:var(--ink-2)}
-.empty-note{color:var(--ink-3);font-size:13px;margin:0}
-
-
-/* ===================== dashboard =====================
-   Every panel is one series answering "how much" — so one hue, no legend, and
-   the name and number sit beside each bar. A Numbers toggle swaps every chart
-   for its plain table, which is the accessible read of the same figures. */
-
-/* ---------- what's new ---------- */
-.log-entry{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
-.log-entry:first-child{border-top:0;padding-top:2px}
-.log-v{font-family:var(--f-mono);font-size:15px;font-weight:600;color:var(--accent-2);line-height:1.3}
-.log-v small{display:block;font-size:10px;color:var(--ink-3);font-weight:400;letter-spacing:.02em;margin-top:2px}
-.log-entry.now .log-v::after{
-  content:"now";display:inline-block;margin-top:5px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--accent-soft);color:var(--accent-2);border-radius:999px;padding:2px 7px;font-family:var(--f-ui);
+.cnt-cat > summary .rm-btn{margin-left:8px;white-space:nowrap}
+.cnt-cat > summary{flex-wrap:wrap;row-gap:6px}
+.rm-btn{
+  font-family:inherit;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-3);flex:none;
 }
-.log-entry ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:5px}
-.log-entry li{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
-.log-entry.now li{color:var(--ink)}
-
-.bk-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.bk-row:first-child{border-top:0}
-.bk-row div{flex:1;min-width:0;font-size:14px}
-.bk-row span{display:block;font-size:12px;color:var(--ink-3);font-family:var(--f-mono)}
-.who-pick{display:flex;flex-direction:column;gap:9px}
-.who-btn{
-  display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer;
-  padding:14px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface-2);
+.rm-btn:hover{border-color:var(--accent);color:var(--accent)}
+.rm-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* the column chart */
+.cnt-cat > .vchart{padding:12px 14px 14px 8px;background:var(--surface-2)}
+.vchart{display:grid;grid-template-columns:30px 1fr;grid-template-rows:170px auto;gap:0 8px;margin-top:4px}
+.vc-y{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;
+  font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-bottom:1px;line-height:1}
+.vc-plot{position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.vc-grid{height:1px;background:var(--line);width:100%}
+.vc-grid[data-base]{background:var(--ink-3);opacity:.5}
+.vc-cols{position:absolute;inset:0;display:flex;align-items:flex-end;gap:7px;padding:0 2px}
+.vc-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.vc-col i{display:block;width:100%;max-width:46px;border-radius:4px 4px 0 0;
+  background:hsl(var(--h,340) var(--bar-s) var(--bar-l));transition:height .4s cubic-bezier(.3,.8,.3,1)}
+.vc-num{font-size:11.5px;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.vc-x{grid-column:2;display:flex;gap:7px;padding:7px 2px 0}
+.vc-x span{flex:1;min-width:0;font-size:10.5px;color:var(--ink-2);text-align:center;line-height:1.25;
+  overflow-wrap:anywhere;hyphens:auto}
+.vchart.tilt .vc-x{align-items:flex-start;height:62px}
+.vchart.tilt .vc-x span{
+  transform:rotate(-38deg);transform-origin:top center;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:92px;text-align:right;direction:ltr;
 }
-.who-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
-.who-btn b{font-family:var(--f-display);font-size:19px;font-weight:500}
-.who-btn span{font-size:13px;color:var(--ink-3)}
-.who-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;cursor:pointer;
-  border:1px solid var(--line-2);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2);
+.rooms-panel .vchart .numbers{display:none;grid-column:1/-1}
+#dash.shownums .rooms-panel .vchart .numbers{display:table;margin-top:10px}
+#dash.shownums .rooms-panel .vchart .vc-y,
+#dash.shownums .rooms-panel .vchart .vc-plot,
+#dash.shownums .rooms-panel .vchart .vc-x{display:none}
+.cnt-tree{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.cnt-cat{border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+.cnt-cat > summary{display:flex;align-items:center;gap:9px;padding:11px 13px;cursor:pointer;list-style:none;font-size:14px;font-weight:600}
+.cnt-cat > summary::-webkit-details-marker{display:none}
+.cnt-cat > summary::before{content:"▸";color:var(--ink-3);font-size:11px;transition:transform .15s;flex:none}
+.cnt-cat[open] > summary::before{transform:rotate(90deg)}
+.cnt-cat > summary .dot{width:8px;height:8px;border-radius:3px;flex:none;background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.cnt-cat > summary .nm{flex:1;overflow-wrap:anywhere}
+.cnt-cat > summary .n{font-size:16px;font-variant-numeric:tabular-nums}
+.cnt-cat > summary small{color:var(--ink-3);font-size:11px;font-weight:500}
+.cnt-sub{border-top:1px solid var(--line);background:var(--surface-2)}
+.cnt-sub > summary{display:flex;align-items:center;gap:8px;padding:9px 13px 9px 30px;cursor:pointer;list-style:none;font-size:13px}
+.cnt-sub > summary::-webkit-details-marker{display:none}
+.cnt-sub > summary::before{content:"▸";color:var(--ink-3);font-size:10px;transition:transform .15s;flex:none;margin-left:-13px}
+.cnt-sub[open] > summary::before{transform:rotate(90deg)}
+.cnt-sub > summary .nm{flex:1;overflow-wrap:anywhere}
+.cnt-sub > summary .n{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}
+.cnt-names{padding:2px 13px 10px 43px;display:flex;flex-direction:column;gap:1px}
+.cnt-name{display:flex;gap:10px;align-items:baseline;font-size:12.5px;color:var(--ink-2)}
+.cnt-name span{flex:1;overflow-wrap:anywhere}
+.cnt-name b{font-variant-numeric:tabular-nums}
+.cnt-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.cnt-foot b{font-size:15px;color:var(--ink)}
+.stat.gift .v{color:var(--accent)}
+.pill.gift{background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent);border-color:color-mix(in srgb, var(--accent) 32%, transparent)}
+#dlgWard{width:min(880px,calc(100vw - 24px))}
+#dlgWard .dlg-head h2{flex:1}
+.drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px;margin-top:8px}
+.drawer{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px;cursor:pointer;
+  font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .12s}
+.drawer:hover{transform:translateY(-2px);border-color:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.dr-peek{display:flex;margin-bottom:8px;height:62px}
+.dr-peek img,.dr-peek i{width:44px;height:62px;border-radius:8px;object-fit:cover;border:2px solid var(--surface);
+  background:var(--surface-2);margin-left:-13px;display:flex;align-items:center;justify-content:center;
+  font-style:normal;font-family:var(--f-display);color:var(--ink-3);font-size:17px}
+.dr-peek img:first-child,.dr-peek i:first-child{margin-left:0}
+.dr-name{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+.dr-sub{font-size:11px;color:var(--ink-3)}
+.dr-n{font-size:11px;color:var(--ink-3);font-family:var(--f-mono);margin-top:3px}
+.dr-mk{font-size:11px;color:var(--accent);margin-top:2px}
+.cupline{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;margin-bottom:7px;cursor:pointer;
+  border:1px solid var(--line);border-radius:13px;background:var(--surface);transition:border-color .18s;
 }
-.who-chip:hover{border-color:var(--accent);color:var(--accent-2)}
-.who-sel{
-  font:inherit;font-size:11px;font-weight:700;border:1px solid var(--line-2);border-radius:999px;
-  background:var(--surface);color:var(--ink-2);padding:3px 8px;
+.cupline:hover{border-color:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.cupline .dot{width:9px;height:9px;border-radius:3px;flex:none;background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.cupline b{font-size:14px;flex:none}
+.cupline span:last-child{font-size:11.5px;color:var(--ink-3);margin-left:auto;text-align:right}
+.unread{
+  border:1px solid var(--accent);border-radius:14px;padding:13px 15px;margin:4px 0 16px;
+  background:var(--accent-soft);display:flex;flex-direction:column;gap:5px;
 }
+.unread b{font-size:13.5px;color:var(--accent-2)}
+.unread span{font-size:12px;color:var(--ink-2);line-height:1.55}
+.unread-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.unread-row .btn{font-size:12px;padding:6px 12px}
+.kindpick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.kindpick button{font-family:inherit;font-size:12px;padding:7px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.kindpick button:hover{border-color:var(--accent);color:var(--accent)}
+.ward-sum{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.ward-sum span{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:12.5px;color:var(--ink-2)}
+.ward-sum b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.shelf{margin-bottom:20px}
+.shelf h4{margin:0 0 9px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+  display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.shelf h4 b{color:var(--ink);font-size:13px;letter-spacing:0}
+.shelf h4 i{font-style:normal;text-transform:none;letter-spacing:0;font-size:11px;margin-left:auto}
+.shelf-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.wp{margin:0;width:92px;flex:none}
+.wp img,.wp.noimg > span{width:92px;height:112px;border-radius:11px;object-fit:cover;background:var(--surface-2);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:zoom-in;
+  font-family:var(--f-display);font-size:26px;color:var(--ink-3)}
+.wp figcaption{font-size:10.5px;color:var(--ink-3);margin-top:4px;line-height:1.3;overflow-wrap:anywhere}
+.wp figcaption b{color:var(--ink-2)}
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
+.combo{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface)}
+.combo-pair{display:flex;gap:8px;justify-content:center}
+.combo .btn{width:100%;justify-content:center;margin-top:9px;font-size:12px;padding:6px 10px}
+.combo .btn:disabled{opacity:.55;cursor:default}
+#dlgLooks,#dlgLook{width:min(760px,calc(100vw - 24px))}
+.looks{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.look{border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--surface)}
+.look-top{display:flex;align-items:center;gap:9px}
+.look-top b{font-size:14.5px;overflow-wrap:anywhere}
+.look-tags{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.look-tags i{font-style:normal;font-size:11px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px;color:var(--ink-3)}
+.look-strip{display:flex;gap:9px;overflow-x:auto;margin-top:11px;padding-bottom:3px}
+.look-strip figure{margin:0;width:88px;flex:none}
+.look-strip img,.look-strip figure.noimg > span{width:88px;height:106px;border-radius:11px;object-fit:cover;
+  display:flex;align-items:center;justify-content:center;background:var(--surface-2);cursor:zoom-in;
+  font-family:var(--f-display);font-size:26px;color:var(--ink-3);border:1px solid var(--line)}
+.look-strip figcaption{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.3;overflow-wrap:anywhere}
+.look-note{margin:10px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.look-missing{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}
+.lk-chosen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:26px;align-items:center}
+.lk-tag{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-2);border-radius:999px;
+  padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;display:flex;gap:6px;align-items:center}
+.lk-tag span{opacity:.6;font-size:10px}
+.lk-results{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;max-height:210px;overflow-y:auto}
+.lk-hit{width:94px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:6px;
+  font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left}
+.lk-hit:hover{border-color:var(--accent)}
+.lk-hit img,.lk-hit .ph{width:100%;height:70px;border-radius:7px;object-fit:cover;background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;font-family:var(--f-display);color:var(--ink-3)}
+.lk-hit em{font-style:normal;font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
+.lk-hit small{font-size:10px;color:var(--ink-3)}
+#lkPasteBox{width:100%;font-family:var(--f-mono);font-size:12px;line-height:1.55}
+.paste-prev{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.paste-prev > div{border:1px solid var(--line);border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.paste-prev b{font-size:13.5px}
+.paste-prev span{font-size:11.5px;color:var(--ink-3)}
+.paste-prev i{font-style:normal;color:#8A5214}
+#lkPastePreview .btn.primary{margin-top:11px;width:100%;justify-content:center}
+.mi-count{margin-left:auto;background:var(--accent);color:#fff;border-radius:999px;
+  font-size:11px;font-weight:700;padding:1px 7px;min-width:19px;text-align:center}
+.todo-group{margin-bottom:18px}
+.todo-group > h3{font-size:14px;margin:0 0 2px;display:flex;align-items:baseline;gap:8px}
+.todo-group > h3 b{font-weight:400;color:var(--ink-3);font-size:12px;font-family:var(--f-mono)}
+.todo-item{display:flex;gap:11px;align-items:flex-start;padding:10px 2px;border-top:1px solid var(--line)}
+.todo-item input{margin-top:2px;flex:none;width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.todo-item .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.todo-item .tx b{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.todo-item .tx i{font-style:normal;font-size:12.5px;color:#8A5214;overflow-wrap:anywhere}
+:root[data-theme="dark"] .todo-item .tx i,:root:not([data-theme="light"]) .todo-item .tx i{color:#E2A765}
+.todo-item .tx small{color:var(--ink-3);font-size:11.5px}
+.todo-item.is-done .tx b{text-decoration:line-through;color:var(--ink-3)}
+.todo-item.is-done .tx i{color:var(--ink-3);text-decoration:line-through}
+.todo-done > summary{cursor:pointer;font-size:13px;color:var(--ink-3);padding:8px 0;list-style:none}
+.todo-done > summary::-webkit-details-marker{display:none}
+.todo-done > summary::before{content:"▸ ";font-size:11px}
+.todo-done[open] > summary::before{content:"▾ "}
+.jobs-box{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:4px}
+.jb-head{font-size:13.5px;font-weight:600;display:flex;flex-direction:column;gap:3px}
+.jb-head span{font-weight:400;font-size:12px;color:var(--ink-3);line-height:1.45}
+.jb-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.jb-chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;
+  font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink-2);transition:all .12s}
+.jb-chip:hover{border-color:var(--ink-3)}
+.jb-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.jb-chip.add{border-style:dashed;color:var(--ink-3)}
+.jb-note{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.note.job-note{color:#8A5214}
+:root[data-theme="dark"] .note.job-note,:root:not([data-theme="light"]) .note.job-note{color:#E2A765}
+.pill.job{background:color-mix(in srgb, #B06A1C 15%, transparent);color:#8A5214;border-color:color-mix(in srgb, #B06A1C 34%, transparent)}
+:root[data-theme="dark"] .pill.job,:root:not([data-theme="light"]) .pill.job{color:#E2A765}
+.gift-box{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:4px;background:var(--surface-2)}
+.gift-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:0}
+.gift-check input{margin-top:3px;flex:none;width:17px;height:17px;accent-color:var(--accent)}
+.gift-check span{display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.gift-check i{font-style:normal;font-size:12px;color:var(--ink-3);line-height:1.45}
+.gift-more{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.menu-version .mv-line{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.menu-version .mv-state{margin-top:2px;line-height:1.35}
+.menu-version .mv-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
+.menu-version .mv-dot.ok{background:#3E9D6B}
+.menu-version .mv-dot.new{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
+.menu-version .mv-go{width:100%;margin-top:8px;justify-content:center;font-size:12.5px;padding:8px 10px}
 .menu-version{
   border-top:1px solid var(--line);margin-top:5px;padding:8px 11px 4px;
   font-size:11px;color:var(--ink-3);font-family:var(--f-mono);letter-spacing:.02em;
@@ -441,6 +688,17 @@ img.thumb{cursor:zoom-in}
 .photo-prev{cursor:zoom-in}
 
 /* ---------- toast ---------- */
+body.menu-open .update-bar{display:none}
+.update-bar{
+  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:95;
+  background:var(--surface);border:1px solid var(--accent);border-radius:16px;box-shadow:var(--shadow);
+  padding:12px 14px;display:flex;gap:12px;align-items:center;max-width:520px;margin:0 auto;
+}
+.update-bar .t{flex:1;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:1px}
+.update-bar .t b{font-size:14px}
+.update-bar .t span{color:var(--ink-3);font-family:var(--f-mono);font-size:11.5px}
+.update-bar .x{border:0;background:none;cursor:pointer;color:var(--ink-3);font-size:16px;padding:6px;border-radius:50%}
+.update-bar .x:hover{background:var(--surface-2);color:var(--ink)}
 .toast{
   position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);z-index:90;
   background:var(--ink);color:var(--ground);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;
@@ -546,8 +804,8 @@ img.thumb{cursor:zoom-in}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search items, stores, notes…" aria-label="Search everything">
       </div>
-      <button class="who-chip" id="whoChip" type="button" title="Change who's using this device"></button>
-      <button class="who-chip" id="lockChip" type="button" hidden title="Private items"></button>
+      <button class="btn who-chip" id="whoChip" type="button" title="Change who's using this device"></button>
+      <button class="btn who-chip" id="lockChip" type="button" hidden title="Private items"></button>
       <span class="mode" id="mode" title="Where your list is saved"><span class="dot"></span><span id="modeText">Connecting…</span></span>
       <div class="menu-wrap">
         <button class="btn icon" id="btnMenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
@@ -563,6 +821,18 @@ img.thumb{cursor:zoom-in}
           <button type="button" role="menuitem" data-menu="print">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>
             Print / save as PDF</button>
+          <button type="button" role="menuitem" data-menu="ward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M10 11h.01M14 11h.01"/></svg>
+            The wardrobe</button>
+          <button type="button" role="menuitem" data-menu="looks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 3l3 2 3-2 4 3-2 3h-2v10H9V9H7L5 6z"/></svg>
+            Styling</button>
+          <button type="button" role="menuitem" data-menu="todo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h10M4 12h7M4 17h12"/><path d="M17 5l2 2 4-4"/></svg>
+            Needs doing<span class="mi-count" id="todoCount" hidden></span></button>
+          <button type="button" role="menuitem" data-menu="tidy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h12M3 18h7"/><circle cx="19" cy="17" r="3"/></svg>
+            Where things sit</button>
           <button type="button" role="menuitem" data-menu="dash">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg>
             Dashboard</button>
@@ -575,7 +845,11 @@ img.thumb{cursor:zoom-in}
           <button type="button" role="menuitem" data-menu="sync">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></svg>
             Sync now</button>
-          <div class="menu-version" id="menuVersion"></div>
+          <div class="menu-version" id="menuVersion">
+            <div class="mv-line"><span id="mvNow"></span><span class="mv-dot" id="mvDot" title="Checking"></span></div>
+            <div class="mv-state" id="mvState">Checking for updates…</div>
+            <button class="btn primary mv-go" type="button" id="mvGo" hidden>Update to the new version</button>
+          </div>
         </div>
       </div>
       <button class="btn primary" id="btnAdd">
@@ -602,6 +876,12 @@ img.thumb{cursor:zoom-in}
   </div>
 </main>
 <div class="foot" id="foot"></div>
+<div class="update-bar" id="updateBar" hidden role="status">
+  <span class="t"><b id="updTitle">A new version is ready</b><span id="updSub"></span></span>
+  <button class="btn primary" type="button" id="updGo">Update now</button>
+  <button class="x" type="button" id="updLater" aria-label="Later">✕</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
@@ -666,6 +946,12 @@ img.thumb{cursor:zoom-in}
           </select>
         </div>
       </div>
+      <div class="field">
+        <label for="fRole">Kind of piece</label>
+        <select id="fRole"><option value="">— work it out from the name —</option></select>
+        <span class="hint" id="roleHint">This is what lets the wardrobe know a top from a bottom, and a whole set from half of one.</span>
+      </div>
+
       <div class="grid3">
         <div class="field">
           <label for="fStore">Brand or shop</label>
@@ -706,6 +992,38 @@ img.thumb{cursor:zoom-in}
           </select>
         </div>
       </div>
+      <div class="jobs-box">
+        <div class="jb-head">Does it need anything doing?
+          <span>Tailor, a wash, a button changed — tick what it's waiting for.</span></div>
+        <div class="jb-chips" id="jobChips"></div>
+        <div class="inline-new" id="rowNewJob" hidden>
+          <input id="inNewJob" dir="auto" placeholder="Name it — e.g. Dyeing">
+          <button class="btn" type="button" data-make="job">Create</button>
+          <button class="btn" type="button" data-cancel-new="job" aria-label="Cancel">✕</button>
+        </div>
+        <div class="field jb-note" id="jobNoteField" hidden>
+          <label for="fJobNote">What exactly needs doing?</label>
+          <textarea id="fJobNote" dir="auto" rows="2"
+            placeholder="e.g. take in at the waist · shorten 2cm · change the buttons"></textarea>
+        </div>
+      </div>
+
+      <div class="gift-box">
+        <label class="gift-check">
+          <input type="checkbox" id="fGift">
+          <span><b>A gift — I didn't pay for this</b>
+            <i>It still belongs to whoever is in <b>Bought by</b> above, and still shows in their view. The money just doesn't count as theirs.</i></span>
+        </label>
+        <div class="gift-more" id="giftMore" hidden>
+          <div class="field">
+            <label for="fGiftFrom">Who gave it?</label>
+            <input id="fGiftFrom" dir="auto" list="givers" placeholder="e.g. Mama, his aunt, my sister">
+            <datalist id="givers"></datalist>
+          </div>
+          <span class="hint">Leave the price above filled in if you know it — it will be counted as a gift's worth, not as money spent.</span>
+        </div>
+      </div>
+
       <div class="field">
         <label for="fNotes">Notes</label>
         <textarea id="fNotes" dir="auto" placeholder="Size, colour, warranty, receipt number, who gave it…"></textarea>
@@ -733,6 +1051,109 @@ img.thumb{cursor:zoom-in}
       <button class="btn primary" type="submit" id="btnSaveItem">Save item</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="dlgWard">
+  <div class="dlg-head">
+    <button class="btn icon" type="button" id="wardBack" hidden aria-label="All drawers">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="wardTitle">The wardrobe</h2>
+    <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="wardBody"></div>
+  <div class="dlg-foot">
+    <span class="spacer"></span>
+    <button class="btn primary" type="button" data-close>Done</button>
+  </div>
+</dialog>
+
+<dialog id="dlgLooks">
+  <div class="dlg-head"><h2 id="looksTitle">Styling</h2>
+    <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="looksBody"></div>
+  <div class="dlg-foot">
+    <button class="btn" type="button" id="looksCopy">Copy my wardrobe for Claude</button>
+    <button class="btn" type="button" id="looksPaste">Paste looks from Claude</button>
+    <span class="spacer"></span>
+    <button class="btn primary" type="button" id="looksNew">＋ New look</button>
+  </div>
+</dialog>
+
+<dialog id="dlgLook">
+  <form method="dialog" id="formLook">
+    <div class="dlg-head"><h2 id="lookTitle">New look</h2>
+      <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="lkName">What do you call it?</label>
+        <input id="lkName" dir="auto" required placeholder="e.g. Friday lunch · Dinner out">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="lkOcc">Occasion</label>
+          <input id="lkOcc" dir="auto" list="occasions" placeholder="e.g. Work, Dinner, Family">
+          <datalist id="occasions"></datalist>
+        </div>
+        <div class="field">
+          <label for="lkSeason">Season</label>
+          <select id="lkSeason">
+            <option value="">— any —</option>
+            <option value="Summer">Summer</option>
+            <option value="Winter">Winter</option>
+            <option value="Spring / autumn">Spring / autumn</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lkPick">What's in it?</label>
+        <input id="lkPick" dir="auto" placeholder="Search your things by name, shop or colour…">
+        <div class="lk-chosen" id="lkChosen"></div>
+        <div class="lk-results" id="lkResults"></div>
+      </div>
+      <div class="field">
+        <label for="lkNote">Note</label>
+        <textarea id="lkNote" dir="auto" rows="2" placeholder="e.g. the gold earrings, hair up"></textarea>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger" type="button" id="lkDelete" hidden>Delete</button>
+      <button class="btn" type="button" data-close>Cancel</button>
+      <span class="spacer"></span>
+      <button class="btn primary" type="submit">Save look</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgLookPaste">
+  <div class="dlg-head"><h2>Paste looks from Claude</h2>
+    <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body">
+    <p class="note">Paste what Claude wrote. Each look starts with <b>LOOK:</b> and its pieces are the lines underneath.</p>
+    <textarea id="lkPasteBox" dir="auto" rows="10" spellcheck="false"
+      placeholder="LOOK: Friday lunch | occasion: Family | season: Winter&#10;- white blouse&#10;- linen trousers&#10;note: hair up"></textarea>
+    <div id="lkPastePreview"></div>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn" type="button" data-close>Cancel</button>
+    <span class="spacer"></span>
+    <button class="btn primary" type="button" id="lkPasteGo">Read it</button>
+  </div>
+</dialog>
+
+<dialog id="dlgTodo">
+  <div class="dlg-head"><h2>Needs doing</h2>
+    <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="todoBody"></div>
+  <div class="dlg-foot">
+    <button class="btn" type="button" id="todoPrint">Print this list</button>
+    <span class="spacer"></span>
+    <button class="btn primary" type="button" data-close>Done</button>
+  </div>
+</dialog>
+
+<dialog id="dlgTidy">
+  <div class="dlg-head"><h2>Where things sit</h2><button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body"><div id="tidyBody"></div></div>
+  <div class="dlg-foot"><button class="btn primary" type="button" data-close>Done</button></div>
 </dialog>
 
 <dialog id="dlgBackups">
@@ -784,13 +1205,15 @@ img.thumb{cursor:zoom-in}
   <div class="dlg-head"><h2>Who's using this?</h2></div>
   <div class="dlg-body">
     <p style="margin:0 0 16px;color:var(--ink-2);line-height:1.5">
-      The list is the same for both of you — this just decides which categories you see first.
-      You can switch any time from the header.
+      Each one is its own view: you see what that person paid for, and the categories that belong to them.
+      Switch any time from the chip in the header.
     </p>
     <div class="who-pick">
-      <button class="who-btn" type="button" data-who="bride"><b>Bride</b><span>Her clothing and things</span></button>
-      <button class="who-btn" type="button" data-who="groom"><b>Groom</b><span>His clothing and things</span></button>
-      <button class="who-btn" type="button" data-who="all"><b>Both of us</b><span>Show every category</span></button>
+      <button class="who-btn" type="button" data-who="all"><b>Everything</b><span>The whole list, however it was paid for</span></button>
+      <button class="who-btn" type="button" data-who="bride"><b>Bride</b><span>What she bought with her own money</span></button>
+      <button class="who-btn" type="button" data-who="groom"><b>Groom</b><span>What he bought with his own money</span></button>
+      <button class="who-btn" type="button" data-who="both"><b>Both of us</b><span>Bought together, out of shared money</span></button>
+      <button class="who-btn" type="button" data-who="gift"><b>Gifts &amp; family</b><span>Given to you by someone else</span></button>
     </div>
   </div>
 </dialog>
@@ -895,9 +1318,115 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "2.2";
+const VERSION = "3.7.3";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.7.3", d: "22 Dec 2026", notes: [
+    "The Bride/Groom picker had lost its styling — the five choices were rendering as plain grey browser buttons with the words run together. Its cards are back.",
+    "The chip in the header had lost its pill shape and gone square. Fixed.",
+    "The picker now rings the view you are actually in when it opens.",
+    "If you had chosen Both of us or Gifts & family, the app forgot it on every launch and asked again. It remembers all five now.",
+    "Show graph appears on every room, not only on rooms with more than one subcategory."
+  ]},
+  {v: "3.7.2", d: "22 Dec 2026", notes: [
+    "The Bride/Groom button at the top is back to what it was. It opens the picker when YOU press it, and never by itself.",
+    "The wardrobe is in the menu in every view again, Everything included — it was being hidden outside Bride and Groom, which was not asked for."
+  ]},
+  {v: "3.7.1", d: "22 Dec 2026", notes: [
+    "The button says show graph and show numbers again. In 3.7 it had been shortened to graph and numbers to fit the row — that was not asked for."
+  ]},
+  {v: "3.7", d: "22 Dec 2026", notes: [
+    "One panel instead of two. What's in each room and How many of each were the same thing twice, so they are now What's in the wardrobe.",
+    "Every room starts shut — just its name and its total. Open the one you want.",
+    "Open it and you get its subcategories with their numbers; press graph on that room and they stand up as columns; press it again for the numbers.",
+    "Pressing graph on a shut room opens it straight into the chart, and the other rooms stay as they were."
+  ]},
+  {v: "3.6", d: "22 Dec 2026", notes: [
+    "The graph stands up. Counts run up the y axis, the subcategories run along the x axis, and each column carries its number on top.",
+    "A room shows its subcategories as a plain list with the numbers beside them. Press show graph on that room and the same figures become columns; press show numbers and they go back.",
+    "The y axis ends on a round number and its gridlines sit behind the columns.",
+    "With more than six subcategories the names along the bottom tilt so they don't run into each other."
+  ]},
+  {v: "3.5", d: "22 Dec 2026", notes: [
+    "What's in each room: a chart for every room, all of them on the page at once. Nothing to open, nothing to press.",
+    "Each one shows the room's total in the corner and a bar for every subcategory under it, with its number on the end — 36 pieces in Summer pyjamas: 16 tops, 10 shorts, 7 pants, 3 not filed.",
+    "Each room's chart wears that room's own colour, the one it has in the list and the rail.",
+    "The little graph buttons from the last version are gone."
+  ]},
+  {v: "3.4", d: "22 Dec 2026", notes: [
+    "The dashboard is back the way it was. The walk-into chart is gone.",
+    "Instead, How many of each has a small graph button on every room and every drawer. Press it and that one turns into bars with its figures on them; press it again and the numbers come back.",
+    "Open a drawer like Summer pyjamas, press graph, and you see how many tops, how many shorts, how many of each thing you called them.",
+    "Opening a room or a drawer now stays open when you press graph on something else."
+  ]},
+  {v: "3.2", d: "22 Dec 2026", notes: [
+    "The wardrobe now works out what each drawer holds from the drawer's own name — rename a drawer, split one, add one, and it follows. Nothing to set up.",
+    "The order it goes in: what you set on an entry, then what you set on a drawer, then the drawer's name, then the entry's name, then the cupboard's name.",
+    "Where a drawer's name says nothing, the wardrobe tells you so and one tap sets it — for everything in that drawer, now and later.",
+    "A cupboard can be marked 'not clothes' in Manage categories, and it stays out of the wardrobe. Linens, towels and the kitchen usually sit under Both of us anyway.",
+    "The wardrobe is each of yours: it opens in the Bride view or the Groom view, and the menu hides it elsewhere.",
+    "Each drawer now says how many looks come out of it, not just how many entries are in it."
+  ]},
+  {v: "3.1", d: "21 Dec 2026", notes: [
+    "The wardrobe, in the menu: one drawer per subcategory, so the summer pyjamas never meet the winter ones. Open a drawer and the pieces are laid out by what they are.",
+    "Each drawer says what it holds: how many are ready to wear, and how many ways the tops and bottoms can be put together.",
+    "Every pairing is shown side by side, with Save as a look to keep one.",
+    "New on the entry form: Kind of piece — a whole set, a top, a bottom, a dress, a layer, shoes, a bag, an accessory. It is guessed from the name in Arabic and English, and you can overrule it.",
+    "Claude can set them all in one go: paste PIECE: [id:…] = top lines in Paste looks from Claude."
+  ]},
+  {v: "3.0", d: "21 Dec 2026", notes: [
+    "Styling, in the menu: save looks made from things you already own, each one showing its pieces with their own photographs. Tap a photo to see it big.",
+    "Every view keeps its own looks — the bride's are hers, the groom's are his, and they never mix.",
+    "Build one by hand with ＋ New look: name it, give it an occasion and a season, then search your things and pick the pieces.",
+    "Or: Copy my wardrobe for Claude puts your list on the clipboard. Paste it to Claude on the laptop, settle on some looks together, and Paste looks from Claude reads them straight back in — it shows you what matched before anything is saved.",
+    "The app itself has no eye: it holds and shows the looks, it does not judge them."
+  ]},
+  {v: "2.9.1", d: "21 Dec 2026", notes: [
+    "The needs-doing filter moved into More, so the filter row stays as it was — two things and More."
+  ]},
+  {v: "2.9", d: "21 Dec 2026", notes: [
+    "Things that still need doing: open an entry and tick what it is waiting for — Tailor, Washing, Ironing, Dry clean, Repair, Return or exchange — then write what exactly needs doing.",
+    "You can add kinds of your own with ＋ Something else; they join the list for good and can be filtered by.",
+    "Menu → Needs doing gathers them all, grouped by kind, with each thing's note beside it. Tick one when it comes back; it keeps the date. Print the list and take it with you.",
+    "A badge on the menu shows how many are waiting, and each entry carries its own badge in the list.",
+    "A filter appears in the filter row once something is waiting, so you can pull up everything for the tailor at once."
+  ]},
+  {v: "2.8", d: "21 Dec 2026", notes: [
+    "The dashboard opens with How many of each: every room with its total pieces, opening into its subcategories, opening into the things themselves — so you can see you have 8 winter pyjamas, 4 of them pants, or 3 ballerinas and 5 flats.",
+    "It counts pieces, not entries, and it follows whichever view you are in.",
+    "New on the entry form: a gift tick — it didn't cost me anything. The thing stays yours and stays in your view, but its price is kept out of what you spent.",
+    "A Gifts received figure, and a panel showing who gave what.",
+    "Gift entries carry a small Gift badge in the list, with the giver's name."
+  ]},
+  {v: "2.7", d: "21 Dec 2026", notes: [
+    "The bottom of the menu now shows which version this device is on, whether it is up to date, and when it last checked.",
+    "If a newer version is out, that same place says so and gives you an Update button — pressing it does the hard refresh for you.",
+    "The app checks by itself: on opening, every time you open the menu, when you come back to the app, and every half hour.",
+    "A bar also appears at the bottom when an update is waiting. Press ✕ to dismiss it; the menu keeps the reminder.",
+    "After updating, this What's new list opens by itself so you can see what changed."
+  ]},
+  {v: "2.6", d: "21 Dec 2026", notes: [
+    "Menu → Where things sit: a count of how your existing entries are spread across the five views, so nothing is a mystery after the change.",
+    "If something sits in one person's own categories but is marked as paid together, it offers to move it across — with a snapshot taken first.",
+    "Nothing was moved or lost by the change in 2.5; every entry still carries the Bought by you chose."
+  ]},
+  {v: "2.5", d: "21 Dec 2026", notes: [
+    "One control instead of two: the chip at the top now decides whose purchases you are looking at — Everything, Bride, Groom, Both of us, or Gifts & family.",
+    "In the Bride view you see what she paid for and the categories that are hers; the same for the Groom. Things bought together live under Both of us.",
+    "The “Anyone” filter is gone — the chip does that job now. Each view has its own colour so you always know where you are.",
+    "The filter row is down to two: subcategory and place. Status and sorting moved behind a small More button, which goes coloured when one of them is on.",
+    "A new entry assumes it was paid for by whoever's view you are in."
+  ]},
+  {v: "2.4", d: "21 Dec 2026", notes: [
+    "The strip on the way in is down to the two numbers that matter: Pieces owned and Total spent.",
+    "Entries logged, Still to buy and With a photo moved into the dashboard, where you go when you want to study things.",
+    "Entries counts lines in the list; Pieces counts actual things. One line of “towels ×6” is 1 entry and 6 pieces."
+  ]},
+  {v: "2.3", d: "21 Dec 2026", notes: [
+    "The whole app now takes the colour of whoever is using it: blush for the Bride, blue for the Groom, quiet grey for Both of us.",
+    "So a glance at the screen tells you whose view you are in, without reading the chip.",
+    "Category colours are untouched — those still belong to the rooms."
+  ]},
   {v: "2.2", d: "20 Dec 2026", notes: [
     "Dashboard — Menu → Dashboard. What you have most of, where the money went, where things are stored, who paid, your most-used shops, month by month, what's still outstanding, and which rooms are still empty.",
     "Every chart has a Numbers button that swaps it for the plain figures.",
@@ -961,16 +1490,20 @@ const CHANGELOG = [
   ]}
 ];
 const WHOKEY = "gehaz-who";           // which of you is using this device (per-device, not shared)
-const WHOLABEL = {bride: "Bride", groom: "Groom", all: "Both of us"};
-const BUILT   = "20 Dec 2026";
+const WHOLABEL = {all: "Everything", bride: "Bride", groom: "Groom", both: "Both of us", gift: "Gifts & family"};
+const BUILT   = "21 Dec 2026";
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 
 // Seed ids are derived from the names, never random: two devices that both
 // start from the seed must agree on which category is which before merging.
+// the kinds of fixing-up a thing can be waiting for; she can add her own
+const JOB_SEED = ["Tailor", "Washing", "Ironing", "Dry clean", "Repair", "Return or exchange"];
 const slug = s => "s" + String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function seedState(){
   return {
     v:1, savedAt:0, currency:"EGP", tagline:"Everything we've bought for the new home",
+    jobs: JOB_SEED.map(n => ({id: slug("job-" + n), name: n, updatedAt: 0})),
+    looks: [],
     cats: SEED.map(([name,h,subs]) => ({
       id: slug(name), name, h, updatedAt: 0,
       who: name === "Bride's clothing" ? "bride" : name === "Groom's clothing" ? "groom" : "both",
@@ -984,7 +1517,7 @@ function seedState(){
 let S = null;                 // shared document state
 let mode = "local";           // "shared" | "local"
 let saveTimer = null, pendingSave = false;
-const ui = { cat:"all", sub:"all", place:"all", status:"all", buyer:"all", sort:"recent", q:"" };
+const ui = { cat:"all", sub:"all", place:"all", status:"all", buyer:"all", sort:"recent", q:"", job:"all" };
 let editingId = null, photoDraft = null;
 
 /* ======================= merge (so two devices reconcile) ======================= */
@@ -1033,12 +1566,18 @@ function merge(a, b){
     tagline: newer.tagline || a.tagline,
     lockHash: newer.lockHash || a.lockHash || b.lockHash,
     places: mergeLists(a.places || [], b.places || [], "id"),
+    jobs:   mergeLists(a.jobs   || [], b.jobs   || [], "id"),
+    looks:  mergeLists(a.looks  || [], b.looks  || [], "id"),
     cats: mergeLists(a.cats, b.cats, "id"),
     items: mergeItems(a.items, b.items)
   };
 }
 function normalise(st){
+  if(!Array.isArray(st.looks)) st.looks = [];
+  if(!Array.isArray(st.jobs) || !st.jobs.length)
+    st.jobs = JOB_SEED.map(n => ({id: slug("job-" + n), name: n, updatedAt: 0}));
   for(const i of st.items){
+    if(!Array.isArray(i.jobs)) i.jobs = parseJobs(i.jobs);
     if(!Array.isArray(i.cats)) i.cats = i.cat ? [i.cat] : [];
     if(!Array.isArray(i.subs)) i.subs = i.sub ? [i.sub] : [];
     i.cat = i.cats[0] || "";
@@ -1130,6 +1669,14 @@ async function req(method, path, body, extraHeaders){
   const text = await res.text();
   return text ? JSON.parse(text) : null;
 }
+/* The two gift columns are new. If this space's database hasn't had them added
+   yet, the server rejects the whole push, which would look like "nothing saves
+   any more". So: notice that answer, stop sending them, and carry on. The flag
+   is not remembered — a reload tries again, and the day the columns exist it
+   just works. */
+let serverHasGift = true;
+let serverHasJobs = true;
+let serverHasLooks = true;
 const asList = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
 // cat/sub stay as the primary pair so older copies of the app keep working
 const rowOf = i => ({
@@ -1138,6 +1685,8 @@ const rowOf = i => ({
   qty: Number(i.qty) || 0, unit: i.unit || "", status: i.status || "bought",
   store: i.store || "", price: i.price == null ? null : Number(i.price),
   bought_on: i.date || null, place: i.place || "", place_id: i.placeId || null, buyer: i.by || "both",
+  ...(serverHasGift ? {gift: !!i.gift, gift_from: i.giftFrom || ""} : {}),
+  ...(serverHasJobs ? {jobs: JSON.stringify(jobList(i)), job_note: i.jobNote || "", role: i.role || ""} : {}),
   notes: i.notes || "", photo: hasRealPhoto(i.photo) ? i.photo : null, del: !!i.del,
   created_at: i.createdAt || Date.now(), updated_at: i.updatedAt || Date.now()
 });
@@ -1148,10 +1697,12 @@ const itemOf = r => ({
   hidden: !!r.hidden,
   status: r.status, store: r.store, price: r.price == null ? null : Number(r.price),
   date: r.bought_on || "", place: r.place, placeId: r.place_id || "", by: r.buyer, notes: r.notes,
+  gift: !!r.gift, giftFrom: r.gift_from || "",
+  jobs: parseJobs(r.jobs), jobNote: r.job_note || "", role: r.role || "",
   photo: r.photo || null, del: !!r.del,
   createdAt: Number(r.created_at) || 0, updatedAt: Number(r.updated_at) || 0
 });
-const metaSig = () => JSON.stringify([S.cats, S.places || [], S.currency, S.tagline, S.lockHash || ""]);
+const metaSig = () => JSON.stringify([S.cats, S.places || [], S.jobs || [], S.looks || [], S.currency, S.tagline, S.lockHash || ""]);
 
 function setSaveState(s){          // "saving" | "saved" | "idle"
   const el = document.getElementById("mode"), t = document.getElementById("modeText");
@@ -1223,7 +1774,8 @@ async function push(){
     const sig = metaSig();
     if(syncedOnce && sig !== lastMetaSig){
       await req("POST", "/rest/v1/gehaz_meta",
-        [{space: DB.space, cats: S.cats, places: S.places || [], currency: S.currency, tagline: S.tagline,
+        [{space: DB.space, cats: S.cats, places: S.places || [], ...(serverHasJobs ? {jobs: S.jobs || []} : {}), ...(serverHasLooks ? {looks: S.looks || []} : {}),
+          currency: S.currency, tagline: S.tagline,
           lock_hash: S.lockHash || null, updated_at: Date.now()}],
         {"Prefer": "resolution=merge-duplicates,return=minimal"});
       lastMetaSig = sig;
@@ -1235,6 +1787,24 @@ async function push(){
     setSaveState("saved");
     flashSaved();
   }catch(err){
+    if(serverHasLooks && /look/i.test(String(err && err.message))){
+      serverHasLooks = false;
+      push._busy = false;
+      toast("Saving without the looks — the database needs one more column.");
+      return push();
+    }
+    if(serverHasJobs && /job/i.test(String(err && err.message))){
+      serverHasJobs = false;
+      push._busy = false;
+      toast("Saving without the to-do details — the database needs its new columns.");
+      return push();
+    }
+    if(serverHasGift && /gift/i.test(String(err && err.message))){
+      serverHasGift = false;
+      push._busy = false;
+      toast("Saving without the gift details — the database needs its two new columns.");
+      return push();                      // straight away, with the rest of the entry
+    }
     setOnline(false);
     setSaveState("idle");
     clearTimeout(saveTimer);
@@ -1272,6 +1842,8 @@ async function pull(quiet){
       if(m.tagline)  S.tagline  = m.tagline;
       if(m.lock_hash) S.lockHash = m.lock_hash;
       if(Array.isArray(m.places)) S.places = mergeLists(S.places || [], m.places, "id");
+      if(Array.isArray(m.jobs))   S.jobs   = mergeLists(S.jobs   || [], m.jobs,   "id");
+      if(Array.isArray(m.looks))  S.looks  = mergeLists(S.looks  || [], m.looks,  "id");
       lastMetaSig = metaSig();
       changed = true;
     }
@@ -1300,12 +1872,121 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 const liveItems = () => S.items.filter(i => !i.del);
 const liveCats  = () => S.cats.filter(c => !c.del);
 // the categories this person sees: shared ones plus their own
-const myCats = () => liveCats().filter(c => who === "all" || !c.who || c.who === "both" || c.who === who);
+const personal = () => who === "bride" || who === "groom";      // the two views with their own categories
+const dressCats = () => myCats().filter(c => !c.noStyle);
+const myCats = () => liveCats().filter(c => !personal() || !c.who || c.who === "both" || c.who === who);
+
+/* ===================== what kind of piece is it =====================
+   A drawer of summer pyjamas is not a flat list: some entries came as a set
+   and are already an outfit, and some are a top or a bottom that only becomes
+   one next to something else. That distinction is the whole trick, so each
+   entry carries a role. It is guessed from the name — in both languages, since
+   she writes in both — and can be corrected by hand or set in bulk by Claude. */
+const ROLES = {
+  set:    "A whole set",
+  top:    "Top half",
+  bottom: "Bottom half",
+  dress:  "One piece / dress",
+  layer:  "Layer on top",
+  shoes:  "Shoes",
+  bag:    "Bag",
+  extra:  "Accessory",
+  other:  "Something else"
+};
+/* Plurals matter more than anything here, because a drawer is almost always
+   named in the plural — "Summer pyjama tops", "Jeans", "Shoes". Every English
+   word carries an optional s, and the Arabic sits beside it. */
+const ROLE_WORDS = [
+  ["set",    /(\bsets?\b|\bpair of pyjamas\b|\btwo[- ]pieces?\b|طقم|اطقم|أطقم|تيم|بيجامة كاملة)/i],
+  ["dress",  /(\bdress(es)?\b|\bgowns?\b|\bjumpsuits?\b|\babayas?\b|\bkaftans?\b|\brobes?\b|\bnighti?e?s?\b|\bnightgowns?\b|فستان|فساتين|روب|عباية|عبايات|قفطان|جلابية|قميص نوم)/i],
+  ["layer",  /(\bjackets?\b|\bblazers?\b|\bcoats?\b|\bcardigans?\b|\bkimonos?\b|\bvests?\b|جاكيت|جواكيت|بليزر|كارديجان|معطف|معاطف|كيمونو)/i],
+  ["top",    /(\btops?\b|\btees?\b|\bt-?shirts?\b|\bshirts?\b|\bblouses?\b|\bcamisoles?\b|\bcamis?\b|\bcrops?\b|\bsweaters?\b|\bjumpers?\b|\bpullovers?\b|\bhoodies?\b|\bknits?\b|\bknitwear\b|بلوزة|بلوزه|بلوزات|تيشيرت|تيشيرتات|قميص|قمصان|توب|بادي|سويت شيرت|بلوفر|بلوفرات)/i],
+  ["bottom", /(\bpants?\b|\btrousers?\b|\bshorts?\b|\bskirts?\b|\bjeans?\b|\bleggings?\b|\bculottes?\b|\bbottoms?\b|بنطلون|بناطيل|شورت|شورتات|جيب|جيبة|تنورة|تنانير|ليجن)/i],
+  ["shoes",  /(\bshoes?\b|\bheels?\b|\bflats?\b|\bballerinas?\b|\bsandals?\b|\bboots?\b|\bslippers?\b|\bsneakers?\b|\btrainers?\b|\bloafers?\b|\bmules?\b|حذاء|احذية|جزمة|جزم|كعب|كعوب|صندل|صنادل|شبشب|شباشب|باليرينا)/i],
+  ["bag",    /(\bbags?\b|\bclutch(es)?\b|\bhandbags?\b|\bbackpacks?\b|\btotes?\b|شنطة|شنطه|شنط|حقيبة|حقائب|كلتش)/i],
+  ["extra",  /(\bearrings?\b|\bnecklaces?\b|\bbracelets?\b|\brings?\b|\bscar(f|ves)\b|\bbelts?\b|\bwatch(es)?\b|\bsunglasses\b|\bhijabs?\b|\bjewell?ery\b|حلق|سلسلة|سلاسل|اسورة|أساور|خاتم|خواتم|ايشارب|طرحة|طرح|حزام|احزمة|ساعة|ساعات|نضارة|مجوهرات)/i]
+];
+function guessRole(name){
+  const n = String(name || "");
+  for(const [role, re] of ROLE_WORDS) if(re.test(n)) return role;
+  return "";
+}
+/* The categories are never fixed — she renames a drawer, splits one, throws one
+   away — so the kind is worked out from the words on the screen every time
+   rather than stored anywhere. First one that answers wins:
+     1. what she set by hand on the entry
+     2. the drawer's own name   (a drawer called "pyjama shorts" holds bottoms)
+     3. the entry's name        (for a mixed drawer, where the entry knows better)
+     4. the cupboard's name     (last resort)                                    */
+function subOf(i){
+  for(const sid of asList(i.subs)){
+    for(const c of liveCats()){
+      const hit = (c.subs || []).find(x => x.id === sid);
+      if(hit) return hit;
+    }
+  }
+  return null;
+}
+const subNameOf = i => (subOf(i) || {}).name || "";
+function catNameOf(i){
+  const c = catById(asList(i.cats)[0]);
+  return c ? c.name : "";
+}
+function roleOf(i){
+  if(i.role) return i.role;                       // she said so on the entry
+  const sub = subOf(i);
+  if(sub && sub.kind) return sub.kind;            // she said so on the drawer
+  return guessRole(subNameOf(i)) || guessRole(i.name) || guessRole(catNameOf(i)) || "other";
+}
+/* why a piece is the kind it is, for the little explanation in Sections */
+function roleSource(i){
+  if(i.role) return "set by hand";
+  const sub = subOf(i);
+  if(sub && sub.kind) return "set on the drawer";
+  if(guessRole(subNameOf(i))) return "from the drawer's name";
+  if(guessRole(i.name))       return "from its own name";
+  if(guessRole(catNameOf(i))) return "from the cupboard's name";
+  return "couldn't tell";
+}
+/* a drawer reads as one kind when its own name says so */
+const drawerKind = subName => guessRole(subName || "");
+
+/* A thing can be waiting on more than one job — to the tailor and then a wash —
+   so each one is kept separately, with its own done mark, and the note says in
+   her own words what is actually to be done. */
+function parseJobs(v){
+  if(Array.isArray(v)) return v.filter(j => j && j.t);
+  if(!v) return [];
+  try{ const a = JSON.parse(v); return Array.isArray(a) ? a.filter(j => j && j.t) : []; }
+  catch(e){ return []; }
+}
+const jobList  = i => parseJobs(i && i.jobs);
+const liveJobs = () => (S.jobs || []).filter(j => !j.del);
+const jobById  = id => (S.jobs || []).find(j => j.id === id);
+const jobName  = id => { const j = jobById(id); return j ? j.name : "Something"; };
+const openJobs = i => jobList(i).filter(j => !j.done);
+const doneJobs = i => jobList(i).filter(j => j.done);
+const needsAnything = i => openJobs(i).length > 0;
+
+/* A look belongs to one view. The bride's looks are hers; the groom's are his;
+   nothing crosses over, the same way the categories don't. */
+const liveLooks  = () => (S.looks || []).filter(l => !l.del);
+const looksHere  = () => liveLooks().filter(l => (l.who || "both") === (who === "all" ? "both" : who))
+                                    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+const lookPieces = l => (l.items || []).map(id => S.items.find(x => x.id === id && !x.del)).filter(Boolean);
+
 const livePlaces = () => (S.places || []).filter(p => !p.del);
 const placeById  = id => (S.places || []).find(p => p.id === id);
 const placeName  = i => { const p = placeById(i.placeId); return p ? p.name : ""; };
-const catIsMine = id => { const c = catById(id); return !c || who === "all" || !c.who || c.who === "both" || c.who === who; };
-const itemIsMine = i => !asList(i.cats).length || asList(i.cats).some(catIsMine);
+const catIsMine = id => { const c = catById(id); return !c || !personal() || !c.who || c.who === "both" || c.who === who; };
+// whose money paid for it — the chip at the top is the only control for this
+function paidByMe(i){
+  const by = i.by || "both";
+  if(who === "all")  return true;
+  if(who === "gift") return by === "gift" || by === "family";
+  return by === who;                                     // bride / groom / both
+}
+const itemIsMine = i => paidByMe(i) && (!asList(i.cats).length || asList(i.cats).some(catIsMine));
 const itemInCat  = (i, id) => asList(i.cats).includes(id);
 const itemInSub  = (i, id) => asList(i.subs).includes(id);
 const catById   = id => S.cats.find(c => c.id === id);
@@ -1338,6 +2019,734 @@ function askConfirm(title, body, okLabel){
     document.querySelector("#dlgConfirm [data-close]").focus();
   });
 }
+
+
+/* ===================== where things sit =====================
+   After the views changed meaning, this shows exactly how the existing
+   entries are spread, and offers the one correction that is usually wanted:
+   something sitting in a person's own category but marked as paid jointly. */
+function tidyGroups(){
+  const all = liveItems().filter(i => !(i.hidden && locked));
+  const byOf = i => i.by || "both";
+  const catsWho = i => asList(i.cats).map(id => (catById(id) || {}).who || "both");
+  return {
+    all,
+    buckets: {
+      bride: all.filter(i => byOf(i) === "bride"),
+      groom: all.filter(i => byOf(i) === "groom"),
+      both:  all.filter(i => byOf(i) === "both"),
+      gift:  all.filter(i => byOf(i) === "gift" || byOf(i) === "family")
+    },
+    // in her categories but marked joint — almost certainly hers
+    brideStray: all.filter(i => byOf(i) === "both" && catsWho(i).includes("bride")),
+    groomStray: all.filter(i => byOf(i) === "both" && catsWho(i).includes("groom"))
+  };
+}
+/* ===================== the wardrobe =====================
+   Opening a drawer rather than reading a list. One drawer per subcategory, so
+   the summer pyjamas never meet the winter ones, and inside it the pieces are
+   laid out by what they are. The arithmetic at the bottom is the question she
+   actually asks: how many pyjamas do I have? Sets are owned outright; tops and
+   bottoms multiply into ways of putting one together. The two are counted
+   separately, because they are not the same kind of thing. */
+
+function drawers(){
+  const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked) && (i.status || "bought") !== "todo");
+  const out = [];
+  const ok = new Set(dressCats().map(c => c.id));
+  for(const c of dressCats()){
+    for(const sub of (c.subs || [])){
+      const inSub = mine.filter(i => asList(i.subs).includes(sub.id) && asList(i.cats).includes(c.id));
+      if(!inSub.length) continue;
+      out.push({id: sub.id, name: sub.name, cat: c.name, h: c.h || 340, items: inSub,
+                kind: sub.kind || drawerKind(sub.name)});
+    }
+  }
+  const loose = mine.filter(i => !asList(i.subs).length && asList(i.cats).some(id => ok.has(id)));
+  if(loose.length) out.push({id: "__loose", name: "Not in a drawer", cat: "", h: 340, items: loose, kind: ""});
+  return out.sort((a, b) => b.items.length - a.items.length);
+}
+
+/* She may keep the pyjama tops in one drawer and the shorts in another — that is
+   her business, and it must still pair. So the boundary is the cupboard, not the
+   drawer: everything in Sleepwear can meet everything else in Sleepwear, and
+   nothing in it can meet a pair of jeans, because jeans live in another cupboard.
+   Seasons still have to agree. */
+function seasonOf(i){
+  const t = (subNameOf(i) + " " + (i.name || "") + " " + catNameOf(i)).toLowerCase();
+  if(/\bwinter\b|شتو|شتا/.test(t)) return "winter";
+  if(/\bsummer\b|صيف/.test(t))      return "summer";
+  return "both";
+}
+const seasonsAgree = (a, b) => {
+  const x = seasonOf(a), y = seasonOf(b);
+  return x === "both" || y === "both" || x === y;
+};
+function cupboards(){
+  const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked) && (i.status || "bought") !== "todo");
+  return dressCats().map(c => {
+    const items = mine.filter(i => asList(i.cats).includes(c.id));
+    const tops = items.filter(i => roleOf(i) === "top");
+    const bots = items.filter(i => roleOf(i) === "bottom");
+    const ways = [];
+    for(const t of tops) for(const b of bots) if(seasonsAgree(t, b)) ways.push([t, b]);
+    const whole = items.filter(i => ["set","dress"].includes(roleOf(i)));
+    return {id: c.id, name: c.name, h: c.h || 340, items, tops, bots, ways, whole};
+  }).filter(c => c.items.length);
+}
+
+function drawerParts(items){
+  const by = r => items.filter(i => roleOf(i) === r);
+  const sets = [...by("set"), ...by("dress")];
+  const tops = by("top"), bottoms = by("bottom");
+  const rest = items.filter(i => !["set","dress","top","bottom"].includes(roleOf(i)));
+  const setPieces = sets.reduce((n, i) => n + (Number(i.qty) || 1), 0);
+  return {sets, tops, bottoms, rest, setPieces, ways: tops.length * bottoms.length};
+}
+
+function piecePhoto(i, big){
+  return `<figure class="wp${hasRealPhoto(i.photo) ? "" : " noimg"}" title="${esc(i.name)}">
+    ${hasRealPhoto(i.photo)
+      ? `<img src="${i.photo}" alt="" loading="lazy" data-look-photo="${i.id}">`
+      : `<span>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</span>`}
+    <figcaption dir="auto">${esc(i.name)}${(Number(i.qty) || 1) > 1 ? ` <b>×${Number(i.qty)}</b>` : ""}</figcaption>
+  </figure>`;
+}
+
+function shelf(title, list, note){
+  if(!list.length) return "";
+  const why = [...new Set(list.map(roleSource))];
+  return `<div class="shelf">
+    <h4>${esc(title)} <b>${list.length}</b><i>${esc(note || why.join(" · "))}</i></h4>
+    <div class="shelf-row">${list.map(i => piecePhoto(i)).join("")}</div>
+  </div>`;
+}
+
+let openDrawer = null, openCupboard = null;
+const COMBO_SHOW = 24;
+
+function renderWardrobe(){
+  const body = document.getElementById("wardBody");
+  const all = drawers();
+
+  if(!openDrawer && !openCupboard){
+    document.getElementById("wardTitle").textContent =
+      `The wardrobe · ${who === "all" ? "everything" : WHOLABEL[who]}`;
+    document.getElementById("wardBack").hidden = true;
+    const unread = all.filter(d => d.id !== "__loose" && !d.kind
+      && d.items.some(i => !i.role && !guessRole(i.name)));
+    body.innerHTML = all.length
+      ? `<p class="note">Every drawer is one of your own subcategories, read as it is right now — rename one
+         and this follows. Open a drawer to see what's in it and what it makes.</p>
+         ${unread.length ? `<div class="unread">
+            <b>${unread.length} drawer${unread.length === 1 ? "" : "s"} I couldn't read.</b>
+            <span>I work out what a drawer holds from its name. These ones didn't say, so nothing in them
+            can be paired up yet — one tap each.</span>
+            <div class="unread-row">${unread.map(d => `
+              <button class="btn" type="button" data-setkind="${esc(d.id)}">${esc(d.name)}</button>`).join("")}</div>
+         </div>` : ""}
+         ${cupboards().filter(c => c.ways.length || c.whole.length).map(c => `
+            <div class="cupline" data-cup="${c.id}" style="--h:${c.h}">
+              <span class="dot"></span>
+              <b>${esc(c.name)}</b>
+              <span>${c.ways.length ? `${c.ways.length} look${c.ways.length === 1 ? "" : "s"} across its drawers` : ""}${
+                c.ways.length && c.whole.length ? " · " : ""}${
+                c.whole.length ? `${c.whole.length} ready to wear` : ""}</span>
+            </div>`).join("")}
+         <div class="drawers">${all.map(d => {
+            const p = drawerParts(d.items);
+            const cup = cupboards().find(c => c.name === d.cat);
+            const peek = d.items.slice(0, 4);
+            return `<button class="drawer" type="button" style="--h:${d.h}" data-drawer="${esc(d.id)}">
+              <span class="dr-peek">${peek.map(i => hasRealPhoto(i.photo)
+                ? `<img src="${i.photo}" alt="" loading="lazy">`
+                : `<i>${esc((i.name||"?").trim().charAt(0).toUpperCase())}</i>`).join("")}</span>
+              <span class="dr-name" dir="auto">${esc(d.name)}</span>
+              <span class="dr-sub">${esc(d.cat)}</span>
+              <span class="dr-n">${d.items.length} entr${d.items.length === 1 ? "y" : "ies"}</span>
+              <span class="dr-mk">${
+                p.ways ? `${p.ways} look${p.ways === 1 ? "" : "s"} inside it`
+                : p.setPieces ? `${p.setPieces} ready to wear`
+                : cup && cup.ways.length ? `pairs up inside ${esc(cup.name)}`
+                : "nothing to pair with yet"}</span>
+            </button>`;
+          }).join("")}</div>`
+      : `<p class="note">Nothing to hang up yet.</p>
+         <p class="empty-note">Once entries sit in subcategories, each one becomes a drawer here.</p>`;
+    return;
+  }
+
+  if(openCupboard){
+    const c = cupboards().find(x => x.id === openCupboard);
+    if(!c){ openCupboard = null; return renderWardrobe(); }
+    document.getElementById("wardTitle").textContent = c.name;
+    document.getElementById("wardBack").hidden = false;
+    renderWardrobe._combos = c.ways;
+    body.innerHTML = `
+      <div class="ward-sum">
+        ${c.whole.length ? `<span><b>${c.whole.length}</b> ready to wear</span>` : ""}
+        ${c.ways.length ? `<span><b>${c.tops.length}</b> tops × <b>${c.bots.length}</b> bottoms = <b>${c.ways.length}</b> looks</span>` : ""}
+        <span><b>${c.items.length}</b> pieces in all</span>
+      </div>
+      <p class="note">Everything in this cupboard can meet everything else in it, whichever drawer it
+      sits in — and nothing outside it. Summer and winter are kept apart.</p>
+      ${shelf("Ready to wear", c.whole, "bought as one thing")}
+      ${shelf("Tops", c.tops)}
+      ${shelf("Bottoms", c.bots)}
+      ${c.ways.length ? `
+        <div class="shelf">
+          <h4>Put together <b>${c.ways.length}</b>${c.ways.length > COMBO_SHOW ? `<i>showing the first ${COMBO_SHOW}</i>` : ""}</h4>
+          <div class="combos">${c.ways.slice(0, COMBO_SHOW).map(([t, bm], n) => `
+            <div class="combo">
+              <div class="combo-pair">${piecePhoto(t)}${piecePhoto(bm)}</div>
+              <button class="btn" type="button" data-combo="${n}">Save as a look</button>
+            </div>`).join("")}</div>
+        </div>` : ""}`;
+    return;
+  }
+
+  const d = all.find(x => x.id === openDrawer);
+  if(!d){ openDrawer = null; return renderWardrobe(); }
+  const p = drawerParts(d.items);
+  document.getElementById("wardTitle").textContent = d.name;
+  document.getElementById("wardBack").hidden = false;
+
+  const combos = [];
+  for(const t of p.tops) for(const bm of p.bottoms) combos.push([t, bm]);
+
+  body.innerHTML = `
+    <div class="ward-sum">
+      ${p.setPieces ? `<span><b>${p.setPieces}</b> ready to wear</span>` : ""}
+      ${p.ways ? `<span><b>${p.tops.length}</b> tops × <b>${p.bottoms.length}</b> bottoms = <b>${p.ways}</b> ways</span>` : ""}
+      ${!p.setPieces && !p.ways ? `<span>${d.items.length} pieces</span>` : ""}
+    </div>
+    ${shelf("Ready to wear", p.sets, "bought as one thing")}
+    ${shelf("Tops", p.tops)}
+    ${shelf("Bottoms", p.bottoms)}
+    ${shelf("Everything else in this drawer", p.rest)}
+    ${combos.length ? `
+      <div class="shelf">
+        <h4>Put together <b>${combos.length}</b>${combos.length > COMBO_SHOW ? `<i>showing the first ${COMBO_SHOW}</i>` : ""}</h4>
+        <div class="combos">${combos.slice(0, COMBO_SHOW).map(([t, bm], n) => `
+          <div class="combo">
+            <div class="combo-pair">${piecePhoto(t)}${piecePhoto(bm)}</div>
+            <button class="btn" type="button" data-combo="${n}">Save as a look</button>
+          </div>`).join("")}</div>
+      </div>` : ""}
+    ${p.tops.length && !p.bottoms.length ? `<p class="empty-note">All tops and no bottoms in this drawer — nothing to pair them with yet.</p>` : ""}
+    ${!p.tops.length && p.bottoms.length ? `<p class="empty-note">All bottoms and no tops in this drawer yet.</p>` : ""}
+    ${!p.tops.length && !p.bottoms.length && !p.sets.length ? `<p class="empty-note">Nothing here is marked as a top, a bottom or a whole set, so there is nothing to pair. Open an entry and set <b>Kind of piece</b> — or let Claude set them all at once from Styling.</p>` : ""}`;
+  renderWardrobe._combos = combos;
+}
+
+function openWardrobe(){
+  openDrawer = null;
+  renderWardrobe();
+  document.getElementById("dlgWard").showModal();
+}
+
+/* When a drawer's name doesn't say what it holds, she says it once. It is kept
+   on the subcategory, so every entry in it — and every entry added to it later —
+   inherits without being touched. */
+function setDrawerKind(subId){
+  let sub = null, cat = null;
+  for(const c of liveCats()){
+    const hit = (c.subs || []).find(x => x.id === subId);
+    if(hit){ sub = hit; cat = c; break; }
+  }
+  if(!sub) return;
+  const body = document.getElementById("wardBody");
+  body.insertAdjacentHTML("afterbegin", `
+    <div class="unread" id="kindBox">
+      <b>What's in “${esc(sub.name)}”?</b>
+      <span>Whatever you pick is given to everything in this drawer, now and later.
+      An entry you've set by hand keeps its own.</span>
+      <div class="kindpick">
+        ${["top","bottom","set","dress","layer","shoes","bag","extra"].map(k =>
+          `<button type="button" data-kind="${subId}|${k}">${esc(ROLES[k])}</button>`).join("")}
+        <button type="button" data-kind="${subId}|mixed">It's mixed — leave it to each entry</button>
+      </div>
+    </div>`);
+  body.scrollTop = 0;
+}
+
+document.getElementById("wardBody").addEventListener("click", e => {
+  const sk = e.target.closest("[data-setkind]");
+  if(sk){ setDrawerKind(sk.dataset.setkind); return; }
+  const kp = e.target.closest("[data-kind]");
+  if(kp){
+    const [subId, kind] = kp.dataset.kind.split("|");
+    for(const c of liveCats()){
+      const hit = (c.subs || []).find(x => x.id === subId);
+      if(hit){
+        if(kind === "mixed") delete hit.kind; else hit.kind = kind;
+        c.updatedAt = Date.now();
+        scheduleSave();
+        break;
+      }
+    }
+    render(); renderWardrobe();
+    toast(kind === "mixed" ? "Left to each entry." : `Everything in there is now ${ROLES[kind].toLowerCase()}.`);
+    return;
+  }
+  const cl = e.target.closest("[data-cup]");
+  if(cl){ openCupboard = cl.dataset.cup; openDrawer = null; renderWardrobe();
+          document.getElementById("wardBody").scrollTop = 0; return; }
+  const dr = e.target.closest("[data-drawer]");
+  if(dr){ openDrawer = dr.dataset.drawer; openCupboard = null; renderWardrobe();
+          document.getElementById("wardBody").scrollTop = 0; return; }
+  const cb = e.target.closest("[data-combo]");
+  if(cb){
+    const pair = (renderWardrobe._combos || [])[Number(cb.dataset.combo)];
+    if(!pair) return;
+    S.looks = (S.looks || []).concat([{
+      id: uid(), who: who === "all" ? "both" : who,
+      name: `${pair[0].name} + ${pair[1].name}`, occasion: "", season: "",
+      items: [pair[0].id, pair[1].id], note: "", updatedAt: Date.now()
+    }]);
+    scheduleSave();
+    cb.textContent = "Saved ✓";
+    cb.disabled = true;
+    toast("Saved to Styling.");
+    return;
+  }
+  const ph = e.target.closest("[data-look-photo]");
+  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(i.photo, i.name); }
+});
+document.getElementById("wardBack").addEventListener("click", () => {
+  openDrawer = null; openCupboard = null; renderWardrobe();
+});
+
+/* ===================== styling =====================
+   The app has no eye and no taste: it cannot look at a photograph and say the
+   blouse goes with the trousers. What it can do is hold the looks that were
+   decided elsewhere — by her, or by Claude on the laptop with the list in
+   front of it — and show them back with the pieces' own photographs. So there
+   are two doors in: build one by hand, or paste a set that Claude wrote. */
+
+function lookCard(l){
+  const pcs = lookPieces(l);
+  const missing = (l.items || []).length - pcs.length;
+  return `<div class="look" data-look="${l.id}">
+    <div class="look-top">
+      <b dir="auto">${esc(l.name)}</b>
+      <span class="look-tags">${[l.occasion, l.season].filter(Boolean).map(t => `<i>${esc(t)}</i>`).join("")}</span>
+      <button class="btn icon" type="button" data-look-edit="${l.id}" aria-label="Edit ${esc(l.name)}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3z"/></svg></button>
+    </div>
+    <div class="look-strip">
+      ${pcs.map(i => `<figure${hasRealPhoto(i.photo) ? "" : ' class="noimg"'}>
+          ${hasRealPhoto(i.photo)
+            ? `<img src="${i.photo}" alt="" loading="lazy" data-look-photo="${i.id}">`
+            : `<span>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</span>`}
+          <figcaption dir="auto">${esc(i.name)}</figcaption>
+        </figure>`).join("")}
+      ${pcs.length ? "" : `<p class="empty-note">Nothing picked yet.</p>`}
+    </div>
+    ${missing > 0 ? `<p class="look-missing">${missing} piece${missing === 1 ? " is" : "s are"} no longer in the list.</p>` : ""}
+    ${l.note ? `<p class="look-note" dir="auto">${esc(l.note)}</p>` : ""}
+  </div>`;
+}
+
+function openLooks(){
+  const mine = looksHere();
+  const label = who === "all" ? "both of you" : WHOLABEL[who].toLowerCase();
+  document.getElementById("looksTitle").textContent =
+    who === "all" || who === "both" ? "Styling · both of you" : `Styling · ${WHOLABEL[who]}`;
+  document.getElementById("looksBody").innerHTML = mine.length
+    ? `<p class="note">${mine.length} look${mine.length === 1 ? "" : "s"} saved for ${esc(label)}. Each view keeps its own.</p>
+       <div class="looks">${mine.map(lookCard).join("")}</div>`
+    : `<p class="note">No looks saved for ${esc(label)} yet.</p>
+       <p class="empty-note">Build one with ＋ New look — or copy your wardrobe, bring it to Claude on the laptop, and paste back what the two of you settle on. Claude can read the list and suggest combinations; it can't see the clothes, so the photographs are for you.</p>`;
+  document.getElementById("dlgLooks").showModal();
+}
+
+/* ---------- one look ---------- */
+let lookDraft = null;
+
+function paintLookPicker(){
+  const chosen = document.getElementById("lkChosen");
+  const pcs = (lookDraft.items || []).map(id => S.items.find(x => x.id === id)).filter(Boolean);
+  chosen.innerHTML = pcs.length
+    ? pcs.map(i => `<button class="lk-tag" type="button" data-unpick="${i.id}">
+        ${esc(i.name)}<span aria-hidden="true">✕</span></button>`).join("")
+    : `<span class="hint">Nothing picked yet — search below.</span>`;
+
+  const q = document.getElementById("lkPick").value.trim().toLowerCase();
+  const pool = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked) && !(lookDraft.items || []).includes(i.id));
+  const hits = (q
+    ? pool.filter(i => [i.name, i.store, i.notes, ...asList(i.cats).map(c => (catById(c) || {}).name || "")]
+        .join(" ").toLowerCase().includes(q))
+    : pool.slice(0, 12));
+  document.getElementById("lkResults").innerHTML = hits.length
+    ? hits.slice(0, 40).map(i => `<button class="lk-hit" type="button" data-pick="${i.id}">
+        ${hasRealPhoto(i.photo) ? `<img src="${i.photo}" alt="">` : `<span class="ph">${esc((i.name||"?").charAt(0).toUpperCase())}</span>`}
+        <em dir="auto">${esc(i.name)}</em>
+        <small>${esc(asList(i.cats).map(c => (catById(c) || {}).name).filter(Boolean)[0] || "")}</small>
+      </button>`).join("")
+    : `<p class="empty-note">${q ? "Nothing matches that." : "Nothing in this view yet."}</p>`;
+}
+
+function openLook(id){
+  const l = id ? liveLooks().find(x => x.id === id) : null;
+  lookDraft = l ? {...l, items: [...(l.items || [])]}
+                : {id: uid(), who: who === "all" ? "both" : who, name: "", occasion: "", season: "", items: [], note: ""};
+  document.getElementById("lookTitle").textContent = l ? "Edit look" : "New look";
+  document.getElementById("lkName").value = lookDraft.name || "";
+  document.getElementById("lkOcc").value = lookDraft.occasion || "";
+  document.getElementById("lkSeason").value = lookDraft.season || "";
+  document.getElementById("lkNote").value = lookDraft.note || "";
+  document.getElementById("lkPick").value = "";
+  document.getElementById("lkDelete").hidden = !l;
+  document.getElementById("occasions").innerHTML =
+    [...new Set(liveLooks().map(x => x.occasion).filter(Boolean))].map(o => `<option value="${esc(o)}"></option>`).join("");
+  paintLookPicker();
+  document.getElementById("dlgLook").showModal();
+}
+
+function saveLook(){
+  const name = document.getElementById("lkName").value.trim();
+  if(!name){ document.getElementById("lkName").focus(); return; }
+  const l = {...lookDraft, name,
+    occasion: document.getElementById("lkOcc").value.trim(),
+    season: document.getElementById("lkSeason").value,
+    note: document.getElementById("lkNote").value.trim(),
+    updatedAt: Date.now()};
+  const at = (S.looks || []).findIndex(x => x.id === l.id);
+  if(at >= 0) S.looks[at] = l; else S.looks = (S.looks || []).concat([l]);
+  scheduleSave();
+  document.getElementById("dlgLook").close();
+  openLooks();
+  toast(`“${name}” saved.`);
+}
+
+document.getElementById("looksNew").addEventListener("click", () => openLook(null));
+document.getElementById("formLook").addEventListener("submit", e => { e.preventDefault(); saveLook(); });
+document.getElementById("lkPick").addEventListener("input", paintLookPicker);
+document.getElementById("dlgLook").addEventListener("click", e => {
+  const pick = e.target.closest("[data-pick]");
+  if(pick){ lookDraft.items = (lookDraft.items || []).concat([pick.dataset.pick]);
+            document.getElementById("lkPick").value = ""; paintLookPicker(); return; }
+  const un = e.target.closest("[data-unpick]");
+  if(un){ lookDraft.items = (lookDraft.items || []).filter(x => x !== un.dataset.unpick); paintLookPicker(); }
+});
+document.getElementById("lkDelete").addEventListener("click", () => {
+  askConfirm(`Delete “${lookDraft.name}”?`,
+    "Only the look goes — every piece in it stays in your list.").then(ok => {
+      if(!ok) return;
+      const at = (S.looks || []).findIndex(x => x.id === lookDraft.id);
+      if(at >= 0){ S.looks[at] = {...S.looks[at], del: true, updatedAt: Date.now()}; scheduleSave(); }
+      document.getElementById("dlgLook").close();
+      openLooks();
+      toast("Look deleted.");
+    });
+});
+document.getElementById("looksBody").addEventListener("click", e => {
+  const ed = e.target.closest("[data-look-edit]");
+  if(ed){ openLook(ed.dataset.lookEdit); return; }
+  const ph = e.target.closest("[data-look-photo]");
+  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(i.photo, i.name); }
+});
+
+/* ---------- the two doors to Claude ---------- */
+function wardrobeText(){
+  const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked) && (i.status || "bought") !== "todo");
+  const byCat = new Map();
+  for(const i of mine){
+    const c = (catById(asList(i.cats)[0]) || {}).name || "Uncategorised";
+    if(!byCat.has(c)) byCat.set(c, []);
+    byCat.get(c).push(i);
+  }
+  const head = `My wardrobe — ${who === "all" ? "everything" : WHOLABEL[who]} view — ${mine.length} entries\n` +
+    `Each line: name [id:…] (subcategory · shop · notes)\n` +
+    `A "?" after the kind means it was guessed from the name and may be wrong.\n\n` +
+    `Write back either or both of these:\n\n` +
+    `PIECE: [id:…] = set | top | bottom | dress | layer | shoes | bag | extra\n\n` +
+    `LOOK: <name> | occasion: <…> | season: <…>\n- [id:…] <name>\n- [id:…] <name>\nnote: <…>\n`;
+  const body = [...byCat.entries()].map(([c, list]) => `\n## ${c}\n` + list.map(i => {
+    const sub = asList(i.subs).map(sid => {
+      for(const cc of liveCats()){ const h = (cc.subs || []).find(x => x.id === sid); if(h) return h.name; }
+      return "";
+    }).filter(Boolean).join(", ");
+    const kind = i.role ? ROLES[i.role] : (guessRole(i.name) ? ROLES[guessRole(i.name)] + "?" : "kind unknown");
+    const bits = [sub, kind, i.store, i.notes].filter(Boolean).join(" · ");
+    return `- ${i.name} [id:${i.id}]${bits ? " (" + bits + ")" : ""}`;
+  }).join("\n")).join("\n");
+  return head + body;
+}
+
+document.getElementById("looksCopy").addEventListener("click", async () => {
+  const text = wardrobeText();
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Copied. Paste it to Claude on the laptop.");
+  }catch(err){
+    const box = document.getElementById("lkPasteBox");
+    box.value = text;
+    document.getElementById("lkPastePreview").innerHTML =
+      `<p class="note">Couldn't reach the clipboard — select all of this and copy it by hand.</p>`;
+    document.getElementById("dlgLookPaste").showModal();
+    box.select();
+  }
+});
+
+document.getElementById("looksPaste").addEventListener("click", () => {
+  document.getElementById("lkPasteBox").value = "";
+  document.getElementById("lkPastePreview").innerHTML = "";
+  document.getElementById("dlgLookPaste").showModal();
+  setTimeout(() => document.getElementById("lkPasteBox").focus(), 30);
+});
+
+/* Forgiving on purpose: an id is used when it's there, a name otherwise, and
+   anything that matches nothing is named in the preview rather than dropped
+   quietly. Nothing is saved until the preview has been read. */
+function parseLooks(text){
+  const pool = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked));
+  const byName = new Map();
+  for(const i of pool) byName.set((i.name || "").trim().toLowerCase(), i);
+  const looks = [];
+  const roles = [];                 // PIECE: [id:…] = top
+  let cur = null;
+  for(const raw of String(text).split(/\r?\n/)){
+    const line = raw.trim();
+    if(!line) continue;
+    const pc = line.match(/^PIECE\s*:\s*(.+?)\s*=\s*([a-z]+)\s*$/i);
+    if(pc){
+      const want = pc[2].toLowerCase();
+      if(ROLES[want]){
+        const idm = pc[1].match(/\[id:\s*([^\]]+)\]/i);
+        let hit = idm ? pool.find(i => i.id === idm[1].trim()) : null;
+        if(!hit){
+          const bare = pc[1].replace(/\[id:[^\]]*\]/ig, "").trim().toLowerCase();
+          hit = byName.get(bare) || pool.find(i => (i.name || "").toLowerCase().includes(bare) && bare.length > 2);
+        }
+        if(hit) roles.push({id: hit.id, name: hit.name, role: want});
+        else    roles.push({miss: pc[1].trim()});
+      }
+      continue;
+    }
+    const head = line.match(/^LOOK\s*:\s*(.+)$/i);
+    if(head){
+      const parts = head[1].split("|").map(x => x.trim());
+      cur = {name: parts[0], occasion: "", season: "", items: [], misses: [], note: ""};
+      for(const p of parts.slice(1)){
+        const m = p.match(/^(occasion|season)\s*:\s*(.*)$/i);
+        if(m) cur[m[1].toLowerCase()] = m[2].trim();
+      }
+      looks.push(cur);
+      continue;
+    }
+    if(!cur) continue;
+    const note = line.match(/^note\s*:\s*(.*)$/i);
+    if(note){ cur.note = note[1].trim(); continue; }
+    const row = line.replace(/^[-*•\d.)\s]+/, "").trim();
+    if(!row) continue;
+    const idm = row.match(/\[id:\s*([^\]]+)\]/i);
+    let hit = null;
+    if(idm) hit = pool.find(i => i.id === idm[1].trim());
+    if(!hit){
+      const bare = row.replace(/\[id:[^\]]*\]/ig, "").trim().toLowerCase();
+      hit = byName.get(bare) || pool.find(i => (i.name || "").toLowerCase().includes(bare) && bare.length > 2);
+    }
+    if(hit) cur.items.push(hit.id); else cur.misses.push(row);
+  }
+  return {looks: looks.filter(l => l.name), roles};
+}
+
+document.getElementById("lkPasteGo").addEventListener("click", () => {
+  const {looks, roles} = parseLooks(document.getElementById("lkPasteBox").value);
+  const prev = document.getElementById("lkPastePreview");
+  const good = roles.filter(r => !r.miss), lost = roles.filter(r => r.miss);
+  if(!looks.length && !roles.length){
+    prev.innerHTML = `<p class="empty-note">Nothing read. A look starts with <b>LOOK:</b>; a kind of piece looks like <b>PIECE: [id:…] = top</b>.</p>`;
+    return;
+  }
+  const bits = [];
+  if(good.length) bits.push(`set the kind of ${good.length} piece${good.length === 1 ? "" : "s"}`);
+  if(looks.length) bits.push(`save ${looks.length} look${looks.length === 1 ? "" : "s"}`);
+  prev.innerHTML = `<div class="paste-prev">
+    ${good.length ? `<div><b>${good.length} piece${good.length === 1 ? "" : "s"} to label</b>
+      <span>${good.slice(0, 8).map(r => esc(r.name) + " → " + esc(ROLES[r.role].toLowerCase())).join(" · ")}${
+        good.length > 8 ? ` · and ${good.length - 8} more` : ""}</span></div>` : ""}
+    ${lost.length ? `<div><b>Not found</b><span><i>${lost.map(r => esc(r.miss)).join(", ")}</i></span></div>` : ""}
+    ${looks.map(l => `<div>
+      <b dir="auto">${esc(l.name)}</b>
+      <span>${l.items.length} piece${l.items.length === 1 ? "" : "s"} matched${
+        l.misses.length ? ` · <i>not found: ${l.misses.map(esc).join(", ")}</i>` : ""}</span>
+    </div>`).join("")}
+  </div>
+  <button class="btn primary" type="button" id="lkPasteSave">${esc(bits.join(", and ").replace(/^./, c => c.toUpperCase()))}</button>`;
+  document.getElementById("lkPasteSave").addEventListener("click", () => {
+    const now = Date.now();
+    for(const r of good){
+      const it = S.items.find(x => x.id === r.id);
+      if(it){ it.role = r.role; it.updatedAt = Date.now(); }
+    }
+    if(looks.length) S.looks = (S.looks || []).concat(looks.map((l, n) => ({
+      id: uid(), who: who === "all" ? "both" : who, name: l.name, occasion: l.occasion,
+      season: l.season, items: l.items, note: l.note, updatedAt: now + n
+    })));
+    scheduleSave();
+    render();
+    document.getElementById("dlgLookPaste").close();
+    if(looks.length) openLooks(); else openWardrobe();
+    toast(`${bits.join(", ")}. Done.`);
+  });
+});
+
+/* ---------- the worklist ----------
+   Grouped by the kind of job rather than by room, because this is the list you
+   carry to the tailor. Ticking something off keeps it, with the date, so she
+   can see later that it was actually done — and untick it if it wasn't. */
+function todoGroups(){
+  const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked));
+  const open = new Map(), done = new Map();
+  for(const i of mine){
+    for(const j of jobList(i)){
+      const into = j.done ? done : open;
+      if(!into.has(j.t)) into.set(j.t, []);
+      into.get(j.t).push(i);
+    }
+  }
+  return {open, done, total: [...open.values()].reduce((n, a) => n + a.length, 0)};
+}
+
+function paintTodoCount(){
+  const el = document.getElementById("todoCount");
+  if(!el) return;
+  const n = todoGroups().total;
+  el.textContent = n;
+  el.hidden = !n;
+}
+
+function todoRow(i, t, isDone){
+  const when = isDone && (jobList(i).find(j => j.t === t) || {}).doneAt;
+  return `<label class="todo-item ${isDone ? "is-done" : ""}">
+    <input type="checkbox" ${isDone ? "checked" : ""} data-tick="${i.id}" data-job="${t}">
+    <span class="tx">
+      <b dir="auto">${esc(i.name)}</b>
+      ${i.jobNote ? `<i dir="auto">${esc(i.jobNote)}</i>` : ""}
+      <small>${esc(asList(i.cats).map(c => (catById(c) || {}).name).filter(Boolean).join(" · ") || "—")}${
+        when ? " · done " + new Date(when).toLocaleDateString(undefined, {day: "numeric", month: "short"}) : ""}</small>
+    </span>
+  </label>`;
+}
+
+/* Just the numbers, so ticking something doesn't rearrange what you're reading. */
+function refreshTodoCounts(){
+  paintTodoCount();
+  const body = document.getElementById("todoBody");
+  for(const g of body.querySelectorAll(".todo-group")){
+    const left = [...g.querySelectorAll(".todo-item")].filter(r => !r.classList.contains("is-done")).length;
+    const tag = g.querySelector("h3 b");
+    if(tag) tag.textContent = left ? `${left} thing${left === 1 ? "" : "s"} left` : "all done";
+  }
+  const sum = body.querySelector(".todo-done summary");
+  if(sum){
+    const n = todoGroups().done;
+    sum.textContent = `Already done · ${[...n.values()].reduce((a, b) => a + b.length, 0)}`;
+  }
+}
+
+function openTodo(){
+  const {open, done, total} = todoGroups();
+  const order = liveJobs().map(j => j.id).filter(id => open.has(id));
+  for(const id of open.keys()) if(!order.includes(id)) order.push(id);
+
+  const groups = order.map(id => `
+    <div class="todo-group">
+      <h3>${esc(jobName(id))} <b>${open.get(id).length} thing${open.get(id).length === 1 ? "" : "s"} left</b></h3>
+      ${open.get(id).map(i => todoRow(i, id, false)).join("")}
+    </div>`).join("");
+
+  const doneOrder = [...done.keys()];
+  const doneBlock = doneOrder.length ? `
+    <details class="todo-done">
+      <summary>Already done · ${doneOrder.reduce((n, id) => n + done.get(id).length, 0)}</summary>
+      ${doneOrder.map(id => `
+        <div class="todo-group">
+          <h3>${esc(jobName(id))}</h3>
+          ${done.get(id).map(i => todoRow(i, id, true)).join("")}
+        </div>`).join("")}
+    </details>` : "";
+
+  document.getElementById("todoBody").innerHTML = total || doneOrder.length
+    ? `<p class="note">${total ? `${total} thing${total === 1 ? " is" : "s are"} waiting, in ${WHOLABEL[who].toLowerCase()}${who === "all" ? "" : "'s view"}. Tick one when it's back — it moves into Already done next time you open this.` : "Nothing waiting."}</p>
+       ${groups}${doneBlock}`
+    : `<p class="note">Nothing needs doing.</p>
+       <p class="empty-note">Open any entry and tick what it's waiting for — tailor, a wash, a button changed — then write what exactly needs doing. They all gather here.</p>`;
+  document.getElementById("dlgTodo").showModal();
+}
+
+document.getElementById("todoBody").addEventListener("change", e => {
+  const box = e.target.closest("[data-tick]");
+  if(!box) return;
+  const it = S.items.find(x => x.id === box.dataset.tick);
+  if(!it) return;
+  it.jobs = jobList(it).map(j => j.t === box.dataset.job
+    ? {...j, done: box.checked, doneAt: box.checked ? Date.now() : 0} : j);
+  it.updatedAt = Date.now();
+  scheduleSave();
+  render();
+  // Deliberately NOT re-rendering this list: a row that jumps to another group
+  // the moment it is ticked puts the next one under your finger. It settles
+  // into Already done the next time the list is opened.
+  const row = box.closest(".todo-item");
+  if(row) row.classList.toggle("is-done", box.checked);
+  refreshTodoCounts();
+  toast(box.checked ? `“${it.name}” ticked off.` : `“${it.name}” back on the list.`);
+});
+document.getElementById("todoPrint").addEventListener("click", () => {
+  document.getElementById("dlgTodo").close();
+  setTimeout(() => window.print(), 120);
+});
+
+function openTidy(){
+  const g = tidyGroups();
+  const row = (label, n, note) => `<div class="bk-row"><div><b>${esc(label)}</b>
+    <span>${n} ${n === 1 ? "entry" : "entries"}${note ? " · " + esc(note) : ""}</span></div></div>`;
+  const fix = (who, list) => !list.length ? "" : `
+    <div class="tidy-fix">
+      <p><b>${list.length} ${list.length === 1 ? "entry sits" : "entries sit"} in ${who === "bride" ? "the Bride's" : "the Groom's"} own categories
+      but ${list.length === 1 ? "is" : "are"} marked as paid together</b>, so ${list.length === 1 ? "it shows" : "they show"} under
+      Both of us rather than ${who === "bride" ? "Bride" : "Groom"}.</p>
+      <p class="tidy-eg">${esc(list.slice(0, 4).map(i => i.name).join(" · "))}${list.length > 4 ? " · …" : ""}</p>
+      <button class="btn primary" type="button" data-tidy="${who}">Move ${list.length === 1 ? "it" : "them"} to ${who === "bride" ? "Bride" : "Groom"}</button>
+    </div>`;
+  document.getElementById("tidyBody").innerHTML = `
+    <p style="margin:0 0 14px;color:var(--ink-2);line-height:1.5">
+      Nothing has been moved or lost — every entry still carries whatever you chose in <b>Bought by</b>.
+      This is just where each one shows up now.</p>
+    ${row("Bride", g.buckets.bride.length)}
+    ${row("Groom", g.buckets.groom.length)}
+    ${row("Both of us", g.buckets.both.length)}
+    ${row("Gifts & family", g.buckets.gift.length)}
+    ${row("Everything", g.all.length, "all of the above together")}
+    ${fix("bride", g.brideStray)}
+    ${fix("groom", g.groomStray)}
+    ${(!g.brideStray.length && !g.groomStray.length)
+      ? `<p style="margin-top:16px;color:var(--ink-3);font-size:13px">Nothing looks out of place.</p>` : ""}`;
+  document.getElementById("dlgTidy").showModal();
+}
+document.getElementById("tidyBody").addEventListener("click", async e => {
+  const b = e.target.closest("[data-tidy]");
+  if(!b) return;
+  const target = b.dataset.tidy;
+  const list = target === "bride" ? tidyGroups().brideStray : tidyGroups().groomStray;
+  if(!list.length) return;
+  const ok = await askConfirm(
+    `Move ${list.length} ${list.length === 1 ? "entry" : "entries"} to ${target === "bride" ? "Bride" : "Groom"}?`,
+    `Their <b>Bought by</b> changes from Both of us to ${target === "bride" ? "Bride" : "Groom"}, so they show in that view. ` +
+    `A snapshot is taken first, and you can change any of them back by editing the entry.`,
+    "Move them");
+  if(!ok) return;
+  await makeBackup(true);
+  const now = Date.now();
+  list.forEach((i, n) => { i.by = target; i.updatedAt = now + n; });
+  scheduleSave();
+  toast(`Moved ${list.length} to ${target === "bride" ? "Bride" : "Groom"}.`);
+  openTidy();
+});
 
 /* ---------- daily backups ----------
    A dated snapshot of the whole list, kept server-side. This is the safety net
@@ -1493,6 +2902,68 @@ document.getElementById("lockGo").addEventListener("click", submitLock);
     if(e.key === "Enter"){ e.preventDefault(); submitLock(); }
   }));
 
+/* ===================== keeping every device current =====================
+   The home-screen icon is a bookmark, not an install, so a device only sees a
+   new version when its browser bothers to fetch the page again. This asks the
+   server directly — with a cache-buster, so the answer is never a stale copy —
+   and offers the update instead of waiting to be noticed. */
+let newVersionWaiting = null;
+let lastChecked = null;
+function paintVersionBox(){
+  const dot = document.getElementById("mvDot");
+  const state = document.getElementById("mvState");
+  const go = document.getElementById("mvGo");
+  if(newVersionWaiting){
+    dot.className = "mv-dot new";
+    state.innerHTML = `<b>Version ${esc(newVersionWaiting)} is out.</b> This device is still on ${esc(VERSION)}.`;
+    go.hidden = false;
+    go.textContent = `Update to ${newVersionWaiting}`;
+    return;
+  }
+  dot.className = "mv-dot" + (lastChecked ? " ok" : "");
+  state.textContent = lastChecked
+    ? `Up to date · checked ${lastChecked}`
+    : "Checking for updates…";
+  go.hidden = true;
+}
+async function checkForUpdate(){
+  try{
+    const url = location.pathname + "?cb=" + Date.now();
+    const res = await fetch(url, {cache: "no-store"});
+    if(!res.ok) return;
+    const text = await res.text();
+    const m = text.match(/const VERSION = "([\d.]+)"/);
+    if(!m) return;
+    const served = m[1];
+    lastChecked = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+    if(served === VERSION){ newVersionWaiting = null; paintVersionBox(); return; }   // already on it
+    if(newVersionWaiting === served) return;             // already offered
+    let skipped = null;
+    try{ skipped = localStorage.getItem("gehaz-skip-version"); }catch(e){}
+    if(skipped === served){ newVersionWaiting = served; paintVersionBox(); return; }  // bar dismissed, menu still says so
+    newVersionWaiting = served;
+    paintVersionBox();
+    document.getElementById("updSub").textContent = `you're on ${VERSION} · ${served} is out`;
+    document.getElementById("updateBar").hidden = false;
+  }catch(err){ /* offline or blocked — just try again later */ }
+}
+document.getElementById("updGo").addEventListener("click", () => {
+  try{ localStorage.removeItem("gehaz-skip-version"); }catch(e){}
+  // a fresh query string guarantees the browser fetches rather than reuses
+  location.replace(location.pathname + "?v=" + encodeURIComponent(newVersionWaiting || Date.now()));
+});
+document.getElementById("mvGo").addEventListener("click", () => document.getElementById("updGo").click());
+document.getElementById("updLater").addEventListener("click", () => {
+  try{ localStorage.setItem("gehaz-skip-version", newVersionWaiting || ""); }catch(e){}
+  document.getElementById("updateBar").hidden = true;
+  toast("Fine — the menu will still say an update is waiting.");
+});
+function startUpdateWatch(){
+  setTimeout(checkForUpdate, 6000);                      // once the app has settled
+  setInterval(() => { if(!document.hidden) checkForUpdate(); }, 30 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) checkForUpdate(); });
+}
+
 /* ---------- what's new ---------- */
 var dashOn = false;   // hoisted: render() can run before this line
 const dashItems = () => liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked));
@@ -1518,23 +2989,155 @@ function barPanel(title, note, rows, fmt, cls){
   </div>`;
 }
 
+/* ---------- how many of each thing ----------
+   Three levels, each one folded until asked for: room → subcategory → the
+   names themselves, counted in pieces rather than entries, because "how many
+   ballerinas" is a question about shoes, not about lines in a list.
+   An entry filed under two rooms is counted under both, same as the rail. */
+function countsTree(have){
+  const tree = [];
+  for(const c of myCats()){
+    const inCat = have.filter(i => asList(i.cats).includes(c.id));
+    if(!inCat.length) continue;
+    const subIds = new Set();
+    for(const i of inCat) for(const sid of asList(i.subs)) subIds.add(sid);
+
+    const subs = [];
+    for(const sub of (c.subs || [])){
+      if(!subIds.has(sub.id)) continue;
+      const inSub = inCat.filter(i => asList(i.subs).includes(sub.id));
+      subs.push({name: sub.name, pcs: inSub.reduce((n, i) => n + pieces(i), 0), names: rollNames(inSub)});
+    }
+    const loose = inCat.filter(i => !asList(i.subs).some(sid => (c.subs || []).some(x => x.id === sid)));
+    if(loose.length) subs.push({name: "Not in a subcategory", pcs: loose.reduce((n, i) => n + pieces(i), 0),
+                                names: rollNames(loose), loose: true});
+
+    subs.sort((a, b) => (a.loose ? 1 : b.loose ? -1 : 0) || b.pcs - a.pcs);
+    tree.push({id: c.id, name: c.name, h: c.h || 340,
+               pcs: inCat.reduce((n, i) => n + pieces(i), 0), entries: inCat.length, subs});
+  }
+  return tree.sort((a, b) => b.pcs - a.pcs);
+}
+
+/* Entries written the same way are one line. "Ballerina" and "ballerina  " are
+   the same shoe; anything more clever would start guessing. */
+function rollNames(list){
+  const map = new Map();
+  for(const i of list){
+    const key = (i.name || "—").trim().toLowerCase().replace(/\s+/g, " ");
+    const cur = map.get(key) || {k: (i.name || "—").trim(), v: 0};
+    cur.v += pieces(i);
+    map.set(key, cur);
+  }
+  return [...map.values()].sort((a, b) => b.v - a.v);
+}
+
+/* A graph only when it's asked for. The numbers stay the way they were; a small
+   "graph" on a room or a drawer turns that one thing — and only that one thing —
+   into bars, with its own figures written on them. One hue, because it is one
+   room's worth of magnitudes, and it is the hue that room wears everywhere. */
+const opened  = new Set();   // which rooms and drawers are folded open, kept across redraws
+
+/* ===================== a room, and its graph =====================
+   A room shows its subcategories as a plain list with the numbers beside them.
+   Press "show graph" and the same figures stand up as columns: counts up the
+   y axis, the subcategories along the x axis, the number on top of each
+   column. One hue per chart, because it is one room's worth of magnitudes,
+   and it is the hue that room already wears in the list and the rail. */
+const charted = new Set();
+
+function columnChart(rows, hue, id){
+  const max = Math.max(...rows.map(r => r.v), 1);
+  /* a round number to end the axis on, so the ticks read 0 · 5 · 10 · 15 */
+  const step = max <= 5 ? 1 : max <= 12 ? 2 : max <= 30 ? 5 : max <= 60 ? 10 : max <= 150 ? 25 : 50;
+  const top = Math.ceil(max / step) * step;
+  const ticks = [];
+  for(let v = 0; v <= top; v += step) ticks.push(v);
+  const tall = rows.length > 6;
+
+  return `<div class="vchart ${tall ? "tilt" : ""}" style="--h:${hue}">
+    <div class="vc-y" aria-hidden="true">
+      ${ticks.slice().reverse().map(v => `<span>${v}</span>`).join("")}
+    </div>
+    <div class="vc-plot">
+      ${ticks.slice().reverse().map(v => `<div class="vc-grid"${v === 0 ? ' data-base="1"' : ""}></div>`).join("")}
+      <div class="vc-cols">
+        ${rows.map(r => `
+          <div class="vc-col" title="${esc(r.k)} — ${r.v} pieces">
+            <b class="vc-num num">${r.v}</b>
+            <i style="height:${Math.max(1, (r.v / top) * 100)}%"></i>
+          </div>`).join("")}
+      </div>
+    </div>
+    <div class="vc-x">
+      ${rows.map(r => `<span dir="auto" title="${esc(r.k)}">${esc(r.k)}</span>`).join("")}
+    </div>
+    <table class="numbers dash-table">${rows.map(r =>
+      `<tr><td>${esc(r.k)}</td><td>${r.v}</td></tr>`).join("")}</table>
+  </div>`;
+}
+
+function countsPanel(have){
+  const tree = countsTree(have);
+  if(!tree.length) return `<div class="panel wide"><h3>What's in the wardrobe</h3>
+    <p class="note">Nothing counted yet.</p></div>`;
+  const total = tree.reduce((n, t) => n + t.pcs, 0);
+
+  const body = tree.map(t => {
+    const open = opened.has("c:" + t.id);
+    const chart = charted.has(t.id);
+    const rows = t.subs.map(sub => ({k: sub.name, v: sub.pcs}));
+    return `
+    <details class="cnt-cat"${open ? " open" : ""} style="--h:${t.h}" data-node="c:${esc(t.id)}">
+      <summary title="${t.entries} entr${t.entries === 1 ? "y" : "ies"} · ${t.pcs} pieces">
+        <i class="dot"></i><span class="nm">${esc(t.name)}</span>
+        ${rows.length
+          ? `<button class="rm-btn${chart ? " on" : ""}" type="button" data-chart="${esc(t.id)}"
+              aria-pressed="${chart}">${chart ? "show numbers" : "show graph"}</button>` : ""}
+        <span class="n num">${t.pcs}</span><small>pcs</small>
+      </summary>
+      ${chart && rows.length
+        ? columnChart(rows, t.h, t.id)
+        : t.subs.map(sub => `
+          <details class="cnt-sub" data-node="s:${esc(t.id)}|${esc(sub.name)}"${
+            opened.has("s:" + t.id + "|" + sub.name) ? " open" : ""}>
+            <summary><span class="nm">${esc(sub.name)}</span><span class="n num">${sub.pcs}</span></summary>
+            <div class="cnt-names">${sub.names.map(n =>
+              `<div class="cnt-name"><span dir="auto">${esc(n.k)}</span><b class="num">${n.v}</b></div>`).join("")}</div>
+          </details>`).join("")}
+    </details>`;
+  }).join("");
+
+  return `<div class="panel wide">
+    <h3>What's in the wardrobe</h3>
+    <p class="note">Open a room to see its subcategories and how many pieces are in each — then
+      <b>graph</b> to stand them up as columns, or open a subcategory to see the things themselves.</p>
+    <div class="cnt-tree">${body}</div>
+    <div class="cnt-foot"><span>Everything in this view</span><b class="num">${total} pcs</b></div>
+  </div>`;
+}
+
 function renderDash(){
   const box = document.getElementById("dash");
   const items = dashItems();
   const cur = S.currency || "";
   const have = items.filter(owned);
   const todo = items.filter(i => !owned(i));
-  const spent = have.reduce((n, i) => n + lineTotal(i), 0);
+  const paidFor = have.filter(i => !i.gift);          // gifts are theirs, but not their money
+  const gifts   = have.filter(i => i.gift);
+  const spent = paidFor.reduce((n, i) => n + lineTotal(i), 0);
+  const giftWorth = gifts.reduce((n, i) => n + lineTotal(i), 0);
+  const giftPieces = gifts.reduce((n, i) => n + pieces(i), 0);
   const est = todo.reduce((n, i) => n + lineTotal(i), 0);
   const totalPieces = have.reduce((n, i) => n + pieces(i), 0);
-  const avg = have.length ? spent / have.length : 0;
+  const avg = paidFor.length ? spent / paidFor.length : 0;
 
   const money2 = v => money(Math.round(v));
   const count = v => String(v);
 
   // spend per room
   const byCat = {};
-  for(const i of have) for(const cid of new Set(asList(i.cats))) byCat[cid] = (byCat[cid] || 0) + lineTotal(i);
+  for(const i of paidFor) for(const cid of new Set(asList(i.cats))) byCat[cid] = (byCat[cid] || 0) + lineTotal(i);
   const catRows = Object.entries(byCat).map(([id, v]) => {
     const c = catById(id);
     return {k: c ? c.name : "Uncategorised", v, h: c ? (c.h || 340) : 340,
@@ -1563,19 +3166,19 @@ function renderDash(){
 
   // who paid
   const byBuyer = {};
-  for(const i of have) byBuyer[i.by || "both"] = (byBuyer[i.by || "both"] || 0) + lineTotal(i);
+  for(const i of paidFor) byBuyer[i.by || "both"] = (byBuyer[i.by || "both"] || 0) + lineTotal(i);
   const buyerRows = Object.entries(byBuyer).map(([k, v]) => ({k: BUYER[k] || k, v}))
     .filter(r => r.v > 0).sort((a, b) => b.v - a.v);
 
   // shops
   const byShop = {};
-  for(const i of have) if((i.store || "").trim()) byShop[i.store.trim()] = (byShop[i.store.trim()] || 0) + lineTotal(i);
+  for(const i of paidFor) if((i.store || "").trim()) byShop[i.store.trim()] = (byShop[i.store.trim()] || 0) + lineTotal(i);
   const shopRows = Object.entries(byShop).map(([k, v]) => ({k, v}))
     .filter(r => r.v > 0).sort((a, b) => b.v - a.v).slice(0, 8);
 
   // month by month
   const byMonth = {};
-  for(const i of have) if(i.date) byMonth[String(i.date).slice(0, 7)] = (byMonth[String(i.date).slice(0, 7)] || 0) + lineTotal(i);
+  for(const i of paidFor) if(i.date) byMonth[String(i.date).slice(0, 7)] = (byMonth[String(i.date).slice(0, 7)] || 0) + lineTotal(i);
   const months = Object.keys(byMonth).sort().slice(-12);
   const mMax = Math.max(...months.map(m => byMonth[m]), 1);
   const monthPlot = months.length ? `
@@ -1590,6 +3193,14 @@ function renderDash(){
     <table class="numbers dash-table">${months.map(m =>
       `<tr><td>${esc(new Date(m + "-01").toLocaleDateString(undefined, {month: "long", year: "numeric"}))}</td>
        <td>${money2(byMonth[m])} ${esc(cur)}</td></tr>`).join("")}</table>` : `<p class="empty-note">No dates recorded yet.</p>`;
+
+  // who the gifts came from
+  const byGiver = {};
+  for(const i of gifts){
+    const g = (i.giftFrom || "").trim() || "Not said";
+    byGiver[g] = (byGiver[g] || 0) + pieces(i);
+  }
+  const giverRows = Object.entries(byGiver).map(([k, v]) => ({k, v})).sort((a, b) => b.v - a.v).slice(0, 10);
 
   // rooms still untouched, and what is left to buy
   const emptyCats = myCats().filter(c => !have.some(i => asList(i.cats).includes(c.id)));
@@ -1613,9 +3224,12 @@ function renderDash(){
       <div class="stat"><span class="lbl">Pieces owned</span><span class="v">${totalPieces}</span></div>
       <div class="stat"><span class="lbl">Entries</span><span class="v">${have.length}</span></div>
       <div class="stat"><span class="lbl">Average entry</span><span class="v">${money2(avg) || "0"}<small>${esc(cur)}</small></span></div>
+      ${gifts.length ? `<div class="stat gift"><span class="lbl">Gifts received</span><span class="v">${giftPieces}<small>${giftWorth ? "worth " + money2(giftWorth) + " " + cur : "pieces"}</small></span></div>` : ""}
       <div class="stat want"><span class="lbl">Still to buy</span><span class="v">${todo.length}<small>${est ? "≈ " + money2(est) + " " + cur : ""}</small></span></div>
+      <div class="stat"><span class="lbl">With a photo</span><span class="v">${have.filter(i => hasRealPhoto(i.photo)).length}<small>of ${have.length}</small></span></div>
     </section>
     <div class="panels">
+      ${countsPanel(have)}
       ${barPanel("What you have most of", "Pieces counted per subcategory, biggest first.", subRows, count)}
       ${barPanel("Where the money went", "Total spent per room.", catRows, v => money2(v) + " " + cur)}
       ${barPanel("Where things are", noPlace ? `By place. ${noPlace} entr${noPlace === 1 ? "y has" : "ies have"} no place recorded.` : "Pieces stored in each place.", placeRows, count)}
@@ -1625,6 +3239,7 @@ function renderDash(){
         <h3>Month by month</h3><p class="note">What you spent, by the date on each entry.</p>
         ${monthPlot}
       </div>
+      ${gifts.length ? barPanel("Gifts, and who gave them", "Pieces that came as gifts — their worth is kept out of the spending figures.", giverRows, count) : ""}
       ${barPanel("Still to buy", "Outstanding entries per room.", todoRows, count)}
       <div class="panel">
         <h3>Nothing bought yet</h3>
@@ -1635,6 +3250,28 @@ function renderDash(){
       </div>
     </div>`;
   document.getElementById("dashBack").addEventListener("click", () => showDash(false));
+  if(!box.dataset.wiredCharts){        // renderDash runs again on every toggle, so wire this once
+    box.dataset.wiredCharts = "1";
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-chart]");
+      if(b){
+        e.preventDefault();             // the press must not fold the block it sits in
+        const id = b.dataset.chart;
+        charted.has(id) ? charted.delete(id) : charted.add(id);
+        opened.add("c:" + id);          // pressing graph opens the room it belongs to
+        renderDash();
+        return;
+      }
+      /* remember what's folded open, so pressing graph doesn't shut everything else */
+      const sum = e.target.closest("summary");
+      if(sum){
+        const d = sum.parentElement;
+        const id = d && d.dataset.node;
+        if(id) d.open ? opened.delete(id) : opened.add(id);
+      }
+    });
+  }
+
   document.getElementById("dashNums").addEventListener("click", e => {
     box.classList.toggle("shownums");
     e.target.textContent = box.classList.contains("shownums") ? "Charts" : "Numbers";
@@ -1650,7 +3287,10 @@ function showDash(on){
 }
 
 function openLog(){
-  document.getElementById("logBody").innerHTML = CHANGELOG.map(e => `
+  const waiting = newVersionWaiting && newVersionWaiting !== VERSION
+    ? `<div class="tidy-fix"><p><b>Version ${esc(newVersionWaiting)} is on the server</b> and this device is still on ${esc(VERSION)}.</p>
+       <button class="btn primary" type="button" onclick="document.getElementById('updGo').click()">Update now</button></div>` : "";
+  document.getElementById("logBody").innerHTML = waiting + CHANGELOG.map(e => `
     <div class="log-entry ${e.v === VERSION ? "now" : ""}">
       <div class="log-v">${e.v}<small>${esc(e.d)}</small></div>
       <ul>${e.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
@@ -1670,6 +3310,7 @@ let who = "all";
 try{ who = localStorage.getItem(WHOKEY) || ""; }catch(e){ who = ""; }
 function setWho(v, announce){
   who = v;
+  document.documentElement.dataset.role = v;
   try{ localStorage.setItem(WHOKEY, v); }catch(e){}
   ui.cat = "all"; ui.sub = "all";
   const chip = document.getElementById("whoChip");
@@ -1677,7 +3318,13 @@ function setWho(v, announce){
   if(S) render();
   if(announce) toast(v === "all" ? "Showing every category." : `Showing the categories for the ${WHOLABEL[v].toLowerCase()}.`);
 }
-document.getElementById("whoChip").addEventListener("click", () => document.getElementById("dlgWho").showModal());
+function openWho(){
+  const d = document.getElementById("dlgWho");
+  d.querySelectorAll("[data-who]").forEach(b =>
+    b.setAttribute("aria-current", String(b.dataset.who === who)));   // ring the one you're in
+  d.showModal();
+}
+document.getElementById("whoChip").addEventListener("click", openWho);
 document.getElementById("dlgWho").addEventListener("click", e => {
   const b = e.target.closest("[data-who]");
   if(!b) return;
@@ -1691,6 +3338,8 @@ function toggleMenu(on){
   const show = on === undefined ? menuEl.hidden : on;
   menuEl.hidden = !show;
   menuBtn.setAttribute("aria-expanded", String(show));
+  document.body.classList.toggle("menu-open", show);   // the bar would sit on top of the menu's own button
+  if(show && typeof checkForUpdate === "function") checkForUpdate();   // ask the server while they're looking
 }
 menuBtn.addEventListener("click", e => { e.stopPropagation(); toggleMenu(); });
 document.addEventListener("click", e => {
@@ -1706,6 +3355,10 @@ menuEl.addEventListener("click", e => {
   if(what === "log")     openLog();
   if(what === "backups") openBackups();
   if(what === "dash")    showDash(true);
+  if(what === "tidy")    openTidy();
+  if(what === "todo")    openTodo();
+  if(what === "looks")   openLooks();
+  if(what === "ward")    openWardrobe();
   if(what === "print")  setTimeout(() => window.print(), 120);
   if(what === "sync"){
     if(!dbReady()){ toast("This copy isn't connected to your shared list."); return; }
@@ -1745,7 +3398,8 @@ function visibleItems(){
     if(ui.place === "__none"){ if(i.placeId || i.place) return false; }
     else if(ui.place !== "all" && i.placeId !== ui.place) return false;
     if(ui.status !== "all" && (i.status || "bought") !== ui.status) return false;
-    if(ui.buyer !== "all" && (i.by || "both") !== ui.buyer) return false;
+    if(ui.job === "__any"){ if(!needsAnything(i)) return false; }
+    else if(ui.job !== "all" && !openJobs(i).some(j => j.t === ui.job)) return false;
     if(!q) return true;
     const names = [];
     for(const cid of asList(i.cats)){
@@ -1771,19 +3425,16 @@ function sortItems(list){
 }
 
 function renderStats(){
+  // Only the two numbers worth seeing on the way in. Everything else — how many
+  // lines, what is still to buy, how many have a photo — lives in the dashboard.
   const items = visibleItems();
   const bought = items.filter(i => (i.status||"bought") !== "todo");
   const pieces = bought.reduce((n,i) => n + (Number(i.qty)||0), 0);
   const spent  = bought.reduce((n,i) => n + (Number(i.price)||0) * (Number(i.qty)||1), 0);
-  const todo   = items.filter(i => i.status === "todo").length;
-  const withPhoto = items.filter(i => hasRealPhoto(i.photo)).length;
   const cur = S.currency || "";
   document.getElementById("stats").innerHTML = `
-    <div class="stat"><span class="lbl">Entries logged</span><span class="v">${items.length}</span></div>
     <div class="stat"><span class="lbl">Pieces owned</span><span class="v">${pieces}</span></div>
-    <div class="stat"><span class="lbl">Total spent</span><span class="v">${money(spent) || "0"}<small>${esc(cur)}</small></span></div>
-    <div class="stat want"><span class="lbl">Still to buy</span><span class="v">${todo}</span></div>
-    <div class="stat"><span class="lbl">With a photo</span><span class="v">${withPhoto}<small>of ${items.length}</small></span></div>`;
+    <div class="stat"><span class="lbl">Total spent</span><span class="v">${money(spent) || "0"}<small>${esc(cur)}</small></span></div>`;
 }
 
 function renderRail(){
@@ -1804,7 +3455,7 @@ function renderRail(){
     </button>`).join("");
   document.getElementById("rail").innerHTML = `
     <div class="rail-head"><span class="lbl">Rooms · pieces</span><span class="ct num" style="font-size:12px;color:var(--ink-3)">${total}</span></div>
-    <button class="tab" style="--h:340" data-cat="all" aria-current="${ui.cat==='all'}">
+    <button class="tab all" data-cat="all" aria-current="${ui.cat==='all'}">
       <span class="bar"></span><span class="nm">Everything</span><span class="ct">${total}</span>
     </button>
     ${tabs}
@@ -1831,13 +3482,31 @@ function placeFilterOptions(){
   return livePlaces().filter(p => used.has(p.id))
     .map(p => `<option value="${p.id}" ${ui.place === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("");
 }
+/* The needs filter only appears once something is actually waiting to be done,
+   so the row doesn't grow a control that says "nothing" most of the time. */
+function jobFilterSelect(){
+  const waiting = new Set();
+  for(const i of liveItems()){
+    if(i.hidden && locked) continue;
+    if(!itemIsMine(i)) continue;
+    for(const j of openJobs(i)) waiting.add(j.t);
+  }
+  if(!waiting.size && ui.job === "all") return "";
+  const opts = liveJobs().filter(j => waiting.has(j.id))
+    .map(j => `<option value="${j.id}" ${ui.job === j.id ? "selected" : ""}>${esc(j.name)}</option>`).join("");
+  return `<select class="plain wide ${ui.job !== "all" ? "on" : ""}" id="fJobFilter" aria-label="Needs doing">
+    <option value="all">Any condition</option>
+    <option value="__any" ${ui.job === "__any" ? "selected" : ""}>Needs something doing</option>
+    ${opts}
+  </select>`;
+}
+
 function renderFilters(){
+  // Two controls stay out in the open — the two you reach for. Status and
+  // sorting sit behind More, and More goes coloured when either is in use.
   const f = document.getElementById("filters");
+  const extrasOn = ui.status !== "all" || ui.sort !== "recent" || ui.job !== "all";
   f.innerHTML = `
-    <div class="seg" role="group" aria-label="Status">
-      ${[["all","All"],["bought","Bought"],["ordered","Ordered"],["todo","Still to buy"]]
-        .map(([k,l]) => `<button data-f="status" data-v="${k}" aria-pressed="${ui.status===k}">${l}</button>`).join("")}
-    </div>
     <select class="plain" id="fSubFilter" aria-label="Subcategory">
       <option value="all">All subcategories</option>
       <option value="__none" ${ui.sub==="__none"?"selected":""}>Without a subcategory</option>
@@ -1848,14 +3517,23 @@ function renderFilters(){
       <option value="__none" ${ui.place==="__none"?"selected":""}>Nowhere recorded</option>
       ${placeFilterOptions()}
     </select>
-    <select class="plain" id="fBuyer" aria-label="Bought by">
-      <option value="all">Anyone</option>
-      ${Object.entries(BUYER).map(([k,l]) => `<option value="${k}" ${ui.buyer===k?"selected":""}>${l}</option>`).join("")}
-    </select>
-    <select class="plain" id="fSort" aria-label="Sort by">
-      ${[["recent","Newest first"],["date","By date bought"],["name","A–Z"],["price","Most expensive"]]
-        .map(([k,l]) => `<option value="${k}" ${ui.sort===k?"selected":""}>${l}</option>`).join("")}
-    </select>`;
+    <div class="more-wrap">
+      <button class="plain more-btn ${extrasOn ? "on" : ""}" type="button" id="btnMore"
+        aria-expanded="false">More${extrasOn ? " ·" : ""}</button>
+      <div class="more-pop" id="morePop" hidden>
+        <span class="lbl">Show</span>
+        <div class="seg" role="group" aria-label="Status">
+          ${[["all","All"],["bought","Bought"],["ordered","Ordered"],["todo","Still to buy"]]
+            .map(([k,l]) => `<button data-f="status" data-v="${k}" aria-pressed="${ui.status===k}">${l}</button>`).join("")}
+        </div>
+        ${jobFilterSelect() ? `<span class="lbl">Needs doing</span>${jobFilterSelect()}` : ""}
+        <span class="lbl">Order</span>
+        <select class="plain" id="fSort" aria-label="Sort by">
+          ${[["recent","Newest first"],["date","By date bought"],["name","A–Z"],["price","Most expensive"]]
+            .map(([k,l]) => `<option value="${k}" ${ui.sort===k?"selected":""}>${l}</option>`).join("")}
+        </select>
+      </div>
+    </div>`;
 }
 
 function itemRow(i){
@@ -1889,14 +3567,17 @@ function itemRow(i){
         ${subNames.map(n => `<span class="chip">${esc(n)}</span>`).join("")}
         ${extraCats.map(n => `<span class="chip alsoin">also in ${esc(n)}</span>`).join("")}
         ${i.hidden ? `<span class="pill hid">Private</span>` : ""}
+        ${openJobs(i).map(j => `<span class="pill job">${esc(jobName(j.t))}</span>`).join("")}
+        ${i.gift ? `<span class="pill gift">Gift${i.giftFrom ? " · " + esc(i.giftFrom) : ""}</span>` : ""}
         <span class="pill ${st}">${STATUS[st]}</span>
         ${meta ? `<span>${meta}</span>` : ""}
       </div>
+      ${needsAnything(i) && i.jobNote ? `<div class="note job-note" dir="auto">${esc(i.jobNote)}</div>` : ""}
       ${i.notes ? `<div class="note" dir="auto">${esc(i.notes)}</div>` : ""}
     </div>
     <div class="right">
       <span class="qty">${qty}<small> ${esc(i.unit||"pcs")}</small></span>
-      <span class="price"${st==="todo"?' style="opacity:.65"':""}>${line ? money(line) : "—"}${line ? `<em>${st==="todo"?"est. ":""}${esc(S.currency||"")}</em>` : ""}</span>
+      <span class="price"${st==="todo"?' style="opacity:.65"':""}>${line ? money(line) : "—"}${line ? `<em>${i.gift ? "gift · " : st==="todo" ? "est. " : ""}${esc(S.currency||"")}</em>` : ""}</span>
       <span class="acts">
         <button data-edit="${i.id}" title="Edit" aria-label="Edit ${esc(i.name)}">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3z"/></svg></button>
@@ -1978,12 +3659,22 @@ function render(){
   if(dashOn) try{ renderDash(); }catch(e){}
   try{ paintLockChip(); }catch(e){}
   renderStats(); renderRail(); renderFilters(); renderList(); renderFoot(); refreshDatalists();
+  try{ paintTodoCount(); }catch(e){}
 }
+document.getElementById("fRole").addEventListener("change", paintRoleHint);
+document.getElementById("fName").addEventListener("input", paintRoleHint);
+document.getElementById("fGift").addEventListener("change", e => {
+  document.getElementById("giftMore").hidden = !e.target.checked;
+  if(e.target.checked) document.getElementById("fGiftFrom").focus();
+});
+
 function refreshDatalists(){
   const stores = [...new Set(liveItems().map(i => i.store).filter(Boolean))].slice(0,80);
   const places = [...new Set(liveItems().map(i => i.place).filter(Boolean))].slice(0,80);
   document.getElementById("stores").innerHTML = stores.map(s => `<option value="${esc(s)}"></option>`).join("");
   document.getElementById("places").innerHTML = places.map(s => `<option value="${esc(s)}"></option>`).join("");
+  const givers = [...new Set(liveItems().map(i => i.giftFrom).filter(Boolean))].slice(0,60);
+  document.getElementById("givers").innerHTML = givers.map(s => `<option value="${esc(s)}"></option>`).join("");
 }
 
 /* ======================= item dialog ======================= */
@@ -2006,10 +3697,36 @@ function fillSubSelect(subId){
     + `<option value="${NEW}">＋ New subcategory…</option>`;
   lastSub = ss.value;
 }
-const ROWID = {cat: "rowNewCat", sub: "rowNewSub", place: "rowNewPlace"};
-const INPID = {cat: "inNewCat",  sub: "inNewSub",  place: "inNewPlace"};
+const ROWID = {cat: "rowNewCat", sub: "rowNewSub", place: "rowNewPlace", job: "rowNewJob"};
+const INPID = {cat: "inNewCat",  sub: "inNewSub",  place: "inNewPlace",  job: "inNewJob"};
 const SELID = {cat: "fCat",      sub: "fSub",      place: "fPlaceSel"};
 let lastPlace = "";
+let jobDraft = [];            // what the open dialog has ticked, before saving
+
+function fillRoleSelect(value){
+  const sel = document.getElementById("fRole");
+  sel.innerHTML = `<option value="">— work it out from the name —</option>` +
+    Object.entries(ROLES).map(([k, l]) => `<option value="${k}" ${k === value ? "selected" : ""}>${l}</option>`).join("");
+  paintRoleHint();
+}
+function paintRoleHint(){
+  const hint = document.getElementById("roleHint");
+  const chosen = document.getElementById("fRole").value;
+  if(chosen){ hint.textContent = "Set by hand."; return; }
+  const guess = guessRole(document.getElementById("fName").value);
+  hint.textContent = guess
+    ? `From the name, this looks like: ${ROLES[guess].toLowerCase()}. Pick one above to overrule it.`
+    : "This is what lets the wardrobe know a top from a bottom, and a whole set from half of one.";
+}
+
+function paintJobChips(){
+  const on = new Set(jobDraft.map(j => j.t));
+  document.getElementById("jobChips").innerHTML =
+    liveJobs().map(j => `<button class="jb-chip" type="button" data-job="${j.id}"
+        aria-pressed="${on.has(j.id)}">${esc(j.name)}</button>`).join("") +
+    `<button class="jb-chip add" type="button" data-job="${NEW}">＋ Something else</button>`;
+  document.getElementById("jobNoteField").hidden = !jobDraft.length;
+}
 function showNewRow(kind, on){
   document.getElementById(ROWID[kind]).hidden = !on;
   const input = document.getElementById(INPID[kind]);
@@ -2017,6 +3734,7 @@ function showNewRow(kind, on){
 }
 function cancelNew(kind){
   showNewRow(kind, false);
+  if(kind === "job") return;
   const sel = document.getElementById(SELID[kind]);
   sel.value = kind === "cat" ? lastCat : kind === "sub" ? lastSub : lastPlace;
   if(kind === "cat") fillSubSelect(lastSub);
@@ -2035,6 +3753,12 @@ function createCategory(name){
   scheduleSave();
   return cat;
 }
+function createJob(name){
+  const job = {id: uid(), name, updatedAt: Date.now()};
+  S.jobs = (S.jobs || []).concat([job]);
+  scheduleSave();
+  return job;
+}
 function createPlace(name){
   const place = {id: uid(), name, updatedAt: Date.now()};
   S.places = (S.places || []).concat([place]);
@@ -2042,6 +3766,17 @@ function createPlace(name){
   return place;
 }
 function makeNew(kind){
+  if(kind === "job"){
+    const name = document.getElementById("inNewJob").value.trim();
+    if(!name){ document.getElementById("inNewJob").focus(); return; }
+    const existing = liveJobs().find(j => j.name.toLowerCase() === name.toLowerCase());
+    const job = existing || createJob(name);
+    showNewRow("job", false);
+    jobDraft = jobDraft.filter(j => j.t !== job.id).concat([{t: job.id, done: false}]);
+    paintJobChips();
+    toast(existing ? `“${name}” is already on the list — ticked it.` : `“${name}” added, and ticked.`);
+    return;
+  }
   if(kind === "place"){
     const name = document.getElementById("inNewPlace").value.trim();
     if(!name){ document.getElementById("inNewPlace").focus(); return; }
@@ -2133,7 +3868,15 @@ function openItem(id){
   document.getElementById("fPlace").value = it ? it.place || "" : "";
   showNewRow("place", false);
   fillPlaceSelect(it ? it.placeId || "" : "");
-  document.getElementById("fBy").value    = it ? it.by || "both" : "both";
+  fillRoleSelect(it ? it.role || "" : "");
+  jobDraft = it ? jobList(it).map(j => ({...j})) : [];
+  showNewRow("job", false);
+  paintJobChips();
+  document.getElementById("fJobNote").value = it ? it.jobNote || "" : "";
+  document.getElementById("fGift").checked = !!(it && it.gift);
+  document.getElementById("fGiftFrom").value = it ? it.giftFrom || "" : "";
+  document.getElementById("giftMore").hidden = !(it && it.gift);
+  document.getElementById("fBy").value    = it ? it.by || "both" : (who === "gift" ? "gift" : who === "all" ? "both" : who);
   document.getElementById("fNotes").value = it ? it.notes || "" : "";
   photoDraft = it ? (it.photo || null) : null;
   paintPhoto();
@@ -2171,6 +3914,11 @@ function readForm(){
     place: document.getElementById("fPlace").value.trim(),
     placeId: (v => v === NEW ? lastPlace : v)(document.getElementById("fPlaceSel").value),
     by: document.getElementById("fBy").value,
+    role: document.getElementById("fRole").value,
+    jobs: jobDraft.map(j => ({...j})),
+    jobNote: jobDraft.length ? document.getElementById("fJobNote").value.trim() : "",
+    gift: document.getElementById("fGift").checked,
+    giftFrom: document.getElementById("fGift").checked ? document.getElementById("fGiftFrom").value.trim() : "",
     notes: document.getElementById("fNotes").value.trim(),
     photo: photoDraft
   };
@@ -2195,8 +3943,14 @@ function saveItem(keepOpen){
     document.getElementById("fName").value = "";
     document.getElementById("fNotes").value = "";
     document.getElementById("fPrice").value = "";
+    fillRoleSelect("");
+    jobDraft = []; paintJobChips();
+    document.getElementById("fJobNote").value = "";
+    document.getElementById("fGift").checked = false;
+    document.getElementById("fGiftFrom").value = "";
+    document.getElementById("giftMore").hidden = true;
     photoDraft = null; paintPhoto();
-    showNewRow("cat", false); showNewRow("sub", false); showNewRow("place", false);
+    showNewRow("cat", false); showNewRow("sub", false); showNewRow("place", false); showNewRow("job", false);
     document.getElementById("fName").focus();
     toast("Saved. Next one…");
     return false;
@@ -2287,6 +4041,9 @@ function renderCats(openId){
           ${[["both","Both"],["bride","Bride only"],["groom","Groom only"]].map(([k,l]) =>
             `<option value="${k}" ${(c.who || "both") === k ? "selected" : ""}>${l}</option>`).join("")}
         </select>
+        <label class="nostyle" title="Leave this cupboard out of the lookbook — linens, towels, kitchen">
+          <input type="checkbox" data-nostyle="${c.id}" ${c.noStyle ? "checked" : ""}>
+          <span>not clothes</span></label>
         <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
         <button class="kill" type="button" data-del-cat="${c.id}">Delete</button>
       </summary>
@@ -2356,6 +4113,13 @@ document.addEventListener("click", e => {
   if(t.matches("img.thumb")){                       // tap a photo to see it big
     const row = t.closest(".row");
     openPhoto(t.src, row ? (row.querySelector(".nm") || {}).textContent : "");
+    return;
+  }
+  if(t.matches("[data-nostyle]")){
+    const c = catById(t.dataset.nostyle), want = t.checked;
+    e.preventDefault();                 // a tick inside the header must not fold the block
+    if(c){ c.noStyle = want; c.updatedAt = Date.now(); scheduleSave(); }
+    setTimeout(() => { t.checked = want; }, 0);   // preventDefault would otherwise undo the tick
     return;
   }
   if(t.matches(".cat-name") || t.matches(".who-sel")){   // controls in the header must not fold it shut
@@ -2442,11 +4206,21 @@ document.addEventListener("click", e => {
   }
 });
 document.getElementById("q").addEventListener("input", e => { ui.q = e.target.value; renderStats(); renderList(); });
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest("#btnMore");
+  const pop = document.getElementById("morePop");
+  if(btn){ e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", String(!pop.hidden)); return; }
+  if(pop && !pop.hidden && !pop.contains(e.target)) pop.hidden = true;
+});
+document.addEventListener("click", e => {
+  const pop = document.getElementById("morePop");
+  if(pop && !pop.hidden && !pop.contains(e.target) && !e.target.closest("#btnMore")) pop.hidden = true;
+});
 document.getElementById("filters").addEventListener("change", e => {
-  if(e.target.id === "fBuyer")     ui.buyer = e.target.value;
   if(e.target.id === "fSort")      ui.sort  = e.target.value;
   if(e.target.id === "fSubFilter") ui.sub   = e.target.value;
   if(e.target.id === "fPlaceFilter") ui.place = e.target.value;
+  if(e.target.id === "fJobFilter")   ui.job   = e.target.value;
   render();
 });
 document.getElementById("fCat").addEventListener("change", e => {
@@ -2457,6 +4231,17 @@ document.getElementById("fSub").addEventListener("change", e => {
   if(e.target.value === NEW){ showNewRow("sub", true); return; }
   showNewRow("sub", false); lastSub = e.target.value;
 });
+document.getElementById("jobChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-job]");
+  if(!b) return;
+  const id = b.dataset.job;
+  if(id === NEW){ showNewRow("job", true); return; }
+  jobDraft = jobDraft.some(j => j.t === id)
+    ? jobDraft.filter(j => j.t !== id)                       // untick: the job goes, note stays
+    : jobDraft.concat([{t: id, done: false}]);
+  paintJobChips();
+  if(jobDraft.length === 1) setTimeout(() => document.getElementById("fJobNote").focus(), 30);
+});
 document.getElementById("fPlaceSel").addEventListener("change", e => {
   if(e.target.value === NEW){ showNewRow("place", true); return; }
   showNewRow("place", false); lastPlace = e.target.value;
@@ -2465,9 +4250,9 @@ document.getElementById("dlgItem").addEventListener("click", e => {
   const mk = e.target.closest("[data-make]"); if(mk){ makeNew(mk.dataset.make); return; }
   const cx = e.target.closest("[data-cancel-new]"); if(cx){ cancelNew(cx.dataset.cancelNew); }
 });
-["inNewCat","inNewSub","inNewPlace"].forEach(id => {
+["inNewCat","inNewSub","inNewPlace","inNewJob"].forEach(id => {
   document.getElementById(id).addEventListener("keydown", e => {
-    const kind = id === "inNewCat" ? "cat" : id === "inNewSub" ? "sub" : "place";
+    const kind = id === "inNewCat" ? "cat" : id === "inNewSub" ? "sub" : id === "inNewPlace" ? "place" : "job";
     if(e.key === "Enter"){ e.preventDefault(); makeNew(kind); }
     if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); cancelNew(kind); }
   });
@@ -2661,7 +4446,8 @@ function roundRect(x, l, t, w, h, r){
 function appIcon(size){
   const c = document.createElement("canvas"); c.width = c.height = size;
   const x = c.getContext("2d"), k = size/180;
-  x.fillStyle = "#AE3F66"; x.fillRect(0,0,size,size);
+  const roleInk = (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "#AE3F66").trim();
+  x.fillStyle = roleInk; x.fillRect(0,0,size,size);
   // a folded stack of linens
   const bars = [[38,54,92,24,"#FDF4F7"],[30,88,120,24,"#F8DCE6"],[44,122,92,24,"#EDB6CB"]];
   for(const [bx,by,bw,bh,col] of bars){
@@ -2724,14 +4510,16 @@ const localState = readLocal();
 S = localState && localState.cats ? prune(localState) : seedState();
 render();
 setMode("checking");
-document.getElementById("menuVersion").textContent = `Version ${VERSION} · ${BUILT}`;
-if(who === "bride" || who === "groom" || who === "all"){
+document.getElementById("mvNow").textContent = `Version ${VERSION} · ${BUILT}`;
+startUpdateWatch();
+paintVersionBox();
+if(who && WHOLABEL[who]){                     // any view they chose, "Both of us" and "Gifts & family" included
   setWho(who, false);
   checkVersionSeen();                         // greet returning users with what changed
 }else{
   setWho("all", false);                       // sensible until they choose
   try{ localStorage.setItem(SEENKEY, VERSION); }catch(e){}
-  document.getElementById("dlgWho").showModal();
+  openWho();
 }
 try{ setupIosApp(); }catch(err){}
 
