@@ -813,7 +813,14 @@ body.menu-open .update-bar{display:none}
 /* ---------- category manager ---------- */
 .sec-title{font-family:var(--f-display);font-weight:500;font-size:19px;margin:24px 0 4px;
   padding-top:18px;border-top:1px solid var(--line)}
-.place-line{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.place-line{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap;row-gap:6px}
+.place-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+@media (max-width:620px){
+  .place-line input{flex:1 1 100%}
+  .place-tools{margin-left:0;flex:1 1 100%}
+  .place-tools .who-sel,.place-tools .kill{font-size:11px;padding:4px 8px}
+  .place-line .ct{margin-left:auto;font-size:10.5px}
+}
 .place-line input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);
   border:1px solid var(--line);border-radius:999px;padding:7px 14px}
 .place-line input:focus{border-color:var(--accent);outline:none}
@@ -1498,9 +1505,15 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.10";
+const VERSION = "3.11";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.11", d: "25 Dec 2026", notes: [
+    "Places belong to someone now, the same way cupboards already did. Each one in Manage categories has Shared · Bride only · Groom only beside it.",
+    "So in the Groom's view he sees his own places and the shared ones, and none of the Bride's — and the same the other way round. The wider views still show every place.",
+    "A place you add while in the Bride's or the Groom's view starts out theirs. Anywhere else it starts Shared. The menu beside it changes that at any time.",
+    "Nothing was reassigned: every place you already had stays Shared until you say otherwise, so nothing disappeared from either view today."
+  ]},
   {v: "3.10", d: "25 Dec 2026", notes: [
     "Put your cupboards in the order you want them. Manage categories now has a ▲▼ beside each one — press and it moves, and everything follows: the rail down the side, the list itself, the dashboard and every menu that offers categories.",
     "The drawers inside a cupboard move the same way, with their own ▲▼.",
@@ -2361,8 +2374,15 @@ const looksHere  = () => liveLooks().filter(l => (l.who || "both") === (who === 
                                     .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 const lookPieces = l => (l.items || []).map(id => S.items.find(x => x.id === id && !x.del)).filter(Boolean);
 
-const livePlaces = () => (S.places || []).filter(p => !p.del);
-const placeById  = id => (S.places || []).find(p => p.id === id);
+/* A place belongs to whoever keeps things there. The same rule the cupboards
+   already follow: in the Bride's view she sees hers and the shared ones, in the
+   Groom's view his and the shared ones, and the wider views show them all.
+   allPlaces is what names are looked up in, so a hidden place still reads
+   properly on an entry that sits in it. */
+const allPlaces  = () => (S.places || []).filter(p => !p.del);
+const livePlaces = () => allPlaces().filter(p =>
+  !personal() || !p.who || p.who === "both" || p.who === who);
+const placeById  = id => (S.places || []).find(p => p.id === id);   // every place, hidden ones included
 const placeName  = i => { const p = placeById(i.placeId); return p ? p.name : ""; };
 const catIsMine = id => { const c = catById(id); return !c || !personal() || !c.who || c.who === "both" || c.who === who; };
 // whose money paid for it — the chip at the top is the only control for this
@@ -4265,7 +4285,9 @@ function createJob(name){
   return job;
 }
 function createPlace(name){
-  const place = {id: uid(), name, updatedAt: Date.now()};
+  // made while in the Bride's or the Groom's view, it starts out theirs;
+  // made anywhere else it is shared. Either way the menu beside it can change that.
+  const place = {id: uid(), name, who: personal() ? who : "both", updatedAt: Date.now()};
   S.places = (S.places || []).concat([place]);
   scheduleSave();
   return place;
@@ -4551,12 +4573,19 @@ const subCount = (cid, sid) => liveItems().filter(i => i.cat === cid && i.sub ==
 const placeCount = id => liveItems().filter(i => i.placeId === id).length;
 function renderPlaces(){
   const box = document.getElementById("placeManage");
-  box.innerHTML = livePlaces().map(p => {
+  box.innerHTML = allPlaces().map(p => {       // manage them all, whichever view you are in
     const n = placeCount(p.id);
     return `<div class="place-line">
       <input value="${esc(p.name)}" dir="auto" data-rn-place="${p.id}" aria-label="Place name">
-      <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
-      <button class="kill" type="button" data-del-place="${p.id}">Delete</button>
+      <div class="place-tools">
+        <select class="who-sel" data-who-place="${p.id}" aria-label="Whose place this is"
+          title="Whose place this is">
+          ${[["both","Shared"],["bride","Bride only"],["groom","Groom only"]].map(([k, l]) =>
+            `<option value="${k}" ${(p.who || "both") === k ? "selected" : ""}>${l}</option>`).join("")}
+        </select>
+        <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
+        <button class="kill" type="button" data-del-place="${p.id}">Delete</button>
+      </div>
     </div>`;
   }).join("") || `<p style="color:var(--ink-3);font-size:13px">No places yet — add one above.</p>`;
 }
@@ -4879,7 +4908,7 @@ document.getElementById("btnAddCat").addEventListener("click", () => {
 document.getElementById("btnAddPlace").addEventListener("click", () => {
   const el = document.getElementById("newPlace"), name = el.value.trim();
   if(!name) return;
-  if(livePlaces().some(p => p.name.toLowerCase() === name.toLowerCase())){
+  if(allPlaces().some(p => p.name.toLowerCase() === name.toLowerCase())){
     toast(`“${name}” already exists.`); el.select(); return;
   }
   createPlace(name);
@@ -4892,6 +4921,11 @@ document.getElementById("newPlace").addEventListener("keydown", e => {
 });
 document.getElementById("placeManage").addEventListener("change", e => {
   const t = e.target;
+  if(t.dataset.whoPlace){
+    const p = placeById(t.dataset.whoPlace);
+    if(p){ p.who = t.value; p.updatedAt = Date.now(); scheduleSave(); render(); }
+    return;
+  }
   if(!t.dataset.rnPlace) return;
   const p = placeById(t.dataset.rnPlace), name = t.value.trim();
   if(!p) return;
