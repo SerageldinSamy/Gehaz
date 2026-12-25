@@ -642,7 +642,7 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .combo-pair{display:flex;gap:8px;justify-content:center}
 .combo .btn{width:100%;justify-content:center;margin-top:9px;font-size:12px;padding:6px 10px}
 .combo .btn:disabled{opacity:.55;cursor:default}
-#dlgLooks,#dlgLook{width:min(760px,calc(100vw - 24px))}
+#dlgWard,#dlgLook{width:min(760px,calc(100vw - 24px))}
 .looks{display:flex;flex-direction:column;gap:14px;margin-top:6px}
 .look{border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--surface)}
 .look-top{display:flex;align-items:center;gap:9px}
@@ -856,6 +856,28 @@ body.picking .row .acts{display:none}
 .group-head .guests{font-size:11px;padding:1px 7px;border-radius:999px;
   background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3);white-space:nowrap}
 /* the ones that belong to the other view, folded out of the way */
+.ward-looks{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ward-looks h3,.ward-h{font-family:var(--f-display);font-size:19px;margin:0 0 4px;font-weight:600}
+.ward-looks h3 b{font-family:var(--f-mono);font-size:13px;color:var(--accent-2);
+  background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-left:6px;font-weight:700}
+.ward-h{margin-top:4px}
+.combo .btn.saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+.combo .combo-name{display:block;font-size:11.5px;color:var(--ink-2);margin:5px 0 6px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.saved-shelf h4 i{font-style:normal;font-size:10.5px;color:var(--accent-2);
+  background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-left:7px}
+.look-top .kill{margin-left:6px}
+.grip{
+  flex:none;cursor:grab;touch-action:none;color:var(--ink-3);font-size:15px;line-height:1;
+  padding:6px 3px;letter-spacing:-1px;user-select:none;-webkit-user-select:none;
+}
+.grip:hover{color:var(--accent-2)}
+body.dragging-row .grip{cursor:grabbing}
+.dragging{opacity:.92;box-shadow:0 12px 30px rgba(0,0,0,.4);position:relative;z-index:30;
+  transition:none;pointer-events:none}
+body.dragging-row{user-select:none;-webkit-user-select:none;cursor:grabbing}
+body.dragging-row *{cursor:grabbing!important}
+.drop-line{height:3px;border-radius:3px;background:var(--accent);margin:5px 0;opacity:.8}
 .other-box{margin-top:12px;border:1px dashed var(--line-2);border-radius:14px;padding:4px 10px 10px}
 .other-box > summary{cursor:pointer;list-style:none;padding:8px 2px;font-size:12.5px;
   font-weight:600;color:var(--ink-3)}
@@ -1007,10 +1029,7 @@ body.picking .row .acts{display:none}
             Print / save as PDF</button>
           <button type="button" role="menuitem" data-menu="ward">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M10 11h.01M14 11h.01"/></svg>
-            The wardrobe</button>
-          <button type="button" role="menuitem" data-menu="looks">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 3l3 2 3-2 4 3-2 3h-2v10H9V9H7L5 6z"/></svg>
-            Styling</button>
+            The wardrobe &amp; looks</button>
           <button type="button" role="menuitem" data-menu="todo">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h10M4 12h7M4 17h12"/><path d="M17 5l2 2 4-4"/></svg>
             Needs doing<span class="mi-count" id="todoCount" hidden></span></button>
@@ -1258,20 +1277,11 @@ body.picking .row .acts{display:none}
     <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
   <div class="dlg-body" id="wardBody"></div>
   <div class="dlg-foot">
-    <span class="spacer"></span>
-    <button class="btn primary" type="button" data-close>Done</button>
-  </div>
-</dialog>
-
-<dialog id="dlgLooks">
-  <div class="dlg-head"><h2 id="looksTitle">Styling</h2>
-    <button class="btn icon" type="button" data-close aria-label="Close">✕</button></div>
-  <div class="dlg-body" id="looksBody"></div>
-  <div class="dlg-foot">
     <button class="btn" type="button" id="looksCopy">Copy my wardrobe for Claude</button>
     <button class="btn" type="button" id="looksPaste">Paste looks from Claude</button>
     <span class="spacer"></span>
     <button class="btn primary" type="button" id="looksNew">＋ New look</button>
+    <button class="btn" type="button" data-close>Done</button>
   </div>
 </dialog>
 
@@ -1437,6 +1447,7 @@ body.picking .row .acts{display:none}
     <p class="hint" style="color:var(--ink-3);font-size:12px;margin:2px 0 14px">
       Tap a name to rename it. Open a category to edit its subcategories.
       Deleting never deletes your items — they just lose that label.
+      To reorder, use ▲▼ — or hold the ⠿ beside one and drag it.
     </p>
     <div id="catManage"></div>
 
@@ -1444,6 +1455,7 @@ body.picking .row .acts{display:none}
     <p class="hint" style="color:var(--ink-3);font-size:12px;margin:0 0 10px">
       Boxes, shelves, wherever things live. You pick one from a list when adding an item, then filter by it.
       A place marked Bride only or Groom only shows in that view alone.
+      Use ▲▼ to move one, or hold the ⠿ and drag it.
     </p>
     <button class="btn" type="button" id="btnSortPlaces" style="margin:0 0 11px">
       Work out whose each place is
@@ -1519,9 +1531,22 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.12.1";
+const VERSION = "3.14";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.14", d: "25 Dec 2026", notes: [
+    "Styling and the wardrobe are one screen. The menu entry is now The wardrobe & looks, and your saved looks sit at the top of it, above the drawers. ＋ New look, Copy my wardrobe and Paste looks are along the bottom where they always were.",
+    "Every saved look has a Delete on it now — two presses, like everything else that removes something — instead of having to open it first.",
+    "A suggestion you have already kept says Saved ✓ instead of offering itself again, and pressing it takes it back out.",
+    "Open a cupboard or a drawer and the looks you made from what is in it appear as their own shelf, Looks you saved · ready to wear, beside the sets you bought as one thing.",
+    "Cupboards were going missing from the wardrobe. Two reasons, both fixed: one that cannot pair anything yet — all trousers and no tops, say — was hidden entirely instead of being listed with the reason; and anything filed straight into a cupboard with no subcategory was swept into one shared Not in a drawer pile, so a cupboard like Pant, where nothing has a subcategory, never appeared. Each cupboard now has its own."
+  ]},
+  {v: "3.13", d: "25 Dec 2026", notes: [
+    "Places can be put in your own order now, the same as cupboards — ▲▼ beside each one, and the order travels with the place so the other phone sees it too.",
+    "And both lists can be dragged: hold the ⠿ beside a cupboard or a place for a moment, it lifts, you drag it where you want and let go. A line shows where it will land.",
+    "There is a grip rather than the whole row because the row is mostly a name box — a long press on that selects text instead. A hold that turns into a scroll is still just a scroll.",
+    "The arrows are still there for moving something one step, or if a hold is awkward."
+  ]},
   {v: "3.12.1", d: "25 Dec 2026", notes: [
     "Manage categories follows the view you are in. In the Groom's view it lists his cupboards and the shared ones — not the Bride's. Places the same.",
     "The others are not hidden from you: they sit folded at the bottom under a line saying how many there are, so nothing ever looks deleted. Open it and you can still change any of them.",
@@ -2427,13 +2452,51 @@ const liveLooks  = () => (S.looks || []).filter(l => !l.del);
 const looksHere  = () => liveLooks().filter(l => (l.who || "both") === (who === "all" ? "both" : who))
                                     .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 const lookPieces = l => (l.items || []).map(id => S.items.find(x => x.id === id && !x.del)).filter(Boolean);
+/* A suggestion she has already kept shouldn't be offered again as if it were
+   new — and pressing it a second time is how she takes it back out. */
+function lookForPair(a, b){
+  const want = [a, b].sort().join("|");
+  return looksHere().find(l => (l.items || []).slice().sort().join("|") === want) || null;
+}
+function removeLook(id){
+  const l = (S.looks || []).find(x => x.id === id);
+  if(!l) return false;
+  l.del = true; l.updatedAt = Date.now();
+  scheduleSave();
+  return true;
+}
 
 /* A place belongs to whoever keeps things there. The same rule the cupboards
    already follow: in the Bride's view she sees hers and the shared ones, in the
    Groom's view his and the shared ones, and the wider views show them all.
    allPlaces is what names are looked up in, so a hidden place still reads
    properly on an entry that sits in it. */
-const allPlaces  = () => (S.places || []).filter(p => !p.del);
+const allPlaces  = () => (S.places || []).filter(p => !p.del)
+  .map((p, i) => ({p, k: typeof p.ord === "number" ? p.ord : 1000 + i}))
+  .sort((a, b) => a.k - b.k)
+  .map(x => x.p);
+function ensurePlaceOrds(){
+  const now = Date.now();
+  allPlaces().forEach((p, i) => { if(typeof p.ord !== "number"){ p.ord = i; p.updatedAt = now; } });
+}
+function nextPlaceOrd(){
+  const keys = (S.places || []).filter(p => !p.del)
+    .map((p, i) => typeof p.ord === "number" ? p.ord : 1000 + i);
+  return keys.length ? Math.max(...keys) + 1 : 0;
+}
+/* Same as the cupboards: a place moves among the ones you can see. */
+function movePlace(id, by){
+  ensurePlaceOrds();
+  const list = livePlaces();
+  const at = list.findIndex(p => p.id === id);
+  const to = at + by;
+  if(at < 0 || to < 0 || to >= list.length) return false;
+  const a = list[at], b = list[to], keep = a.ord;
+  a.ord = b.ord; b.ord = keep;
+  a.updatedAt = b.updatedAt = Date.now();
+  scheduleSave();
+  return true;
+}
 const livePlaces = () => allPlaces().filter(p =>
   !personal() || !p.who || p.who === "both" || p.who === who);
 const placeById  = id => (S.places || []).find(p => p.id === id);   // every place, hidden ones included
@@ -2528,8 +2591,16 @@ function drawers(){
                 kind: sub.kind || drawerKind(sub.name)});
     }
   }
-  const loose = mine.filter(i => !asList(i.subs).length && asList(i.cats).some(id => ok.has(id)));
-  if(loose.length) out.push({id: "__loose", name: "Not in a drawer", cat: "", h: 340, items: loose, kind: ""});
+  // Things filed straight into a cupboard with no subcategory used to be swept
+  // into one shared "Not in a drawer" pile, so a cupboard like Pant — where
+  // nothing has a subcategory — never appeared at all. Each gets its own now.
+  for(const c of dressCats()){
+    const loose = mine.filter(i => asList(i.cats).includes(c.id) &&
+      !asList(i.subs).some(sid => (c.subs || []).some(x => x.id === sid)));
+    if(!loose.length) continue;
+    out.push({id: "__loose:" + c.id, name: (c.subs || []).length ? "Not in a drawer" : c.name,
+              cat: c.name, h: c.h || 340, items: loose, kind: drawerKind(c.name)});
+  }
   return out.sort((a, b) => b.items.length - a.items.length);
 }
 
@@ -2597,12 +2668,13 @@ function renderWardrobe(){
 
   if(!openDrawer && !openCupboard){
     document.getElementById("wardTitle").textContent =
-      `The wardrobe · ${who === "all" ? "everything" : WHOLABEL[who]}`;
+      `Wardrobe & looks · ${who === "all" ? "everything" : WHOLABEL[who]}`;
     document.getElementById("wardBack").hidden = true;
     const unread = all.filter(d => d.id !== "__loose" && !d.kind
       && d.items.some(i => !i.role && !guessRole(i.name)));
-    body.innerHTML = all.length
-      ? `<p class="note">Every drawer is one of your own subcategories, read as it is right now — rename one
+    body.innerHTML = looksBlock() + (all.length
+      ? `<h3 class="ward-h">The wardrobe</h3>
+         <p class="note">Every drawer is one of your own subcategories, read as it is right now — rename one
          and this follows. Open a drawer to see what's in it and what it makes.</p>
          ${unread.length ? `<div class="unread">
             <b>${unread.length} drawer${unread.length === 1 ? "" : "s"} I couldn't read.</b>
@@ -2611,13 +2683,19 @@ function renderWardrobe(){
             <div class="unread-row">${unread.map(d => `
               <button class="btn" type="button" data-setkind="${esc(d.id)}">${esc(d.name)}</button>`).join("")}</div>
          </div>` : ""}
-         ${cupboards().filter(c => c.ways.length || c.whole.length).map(c => `
+         ${cupboards().filter(c => c.items.length).map(c => `
             <div class="cupline" data-cup="${c.id}" style="--h:${c.h}">
               <span class="dot"></span>
               <b>${esc(c.name)}</b>
-              <span>${c.ways.length ? `${c.ways.length} look${c.ways.length === 1 ? "" : "s"} across its drawers` : ""}${
-                c.ways.length && c.whole.length ? " · " : ""}${
-                c.whole.length ? `${c.whole.length} ready to wear` : ""}</span>
+              <span>${[
+                c.ways.length ? `${c.ways.length} look${c.ways.length === 1 ? "" : "s"} across its drawers` : "",
+                c.whole.length ? `${c.whole.length} ready to wear` : "",
+                (!c.ways.length && !c.whole.length)
+                  ? `${c.items.length} piece${c.items.length === 1 ? "" : "s"} · ${
+                      c.tops.length && !c.bots.length ? "no bottoms in here to pair them with"
+                      : c.bots.length && !c.tops.length ? "no tops in here to pair them with"
+                      : "nothing to pair up yet"}` : ""
+              ].filter(Boolean).join(" · ")}</span>
             </div>`).join("")}
          <div class="drawers">${all.map(d => {
             const p = drawerParts(d.items);
@@ -2637,8 +2715,8 @@ function renderWardrobe(){
                 : "nothing to pair with yet"}</span>
             </button>`;
           }).join("")}</div>`
-      : `<p class="note">Nothing to hang up yet.</p>
-         <p class="empty-note">Once entries sit in subcategories, each one becomes a drawer here.</p>`;
+      : `<h3 class="ward-h">The wardrobe</h3>
+         <p class="empty-note">Nothing to hang up yet — once entries sit in subcategories, each one becomes a drawer here.</p>`);
     return;
   }
 
@@ -2656,6 +2734,7 @@ function renderWardrobe(){
       </div>
       <p class="note">Everything in this cupboard can meet everything else in it, whichever drawer it
       sits in — and nothing outside it. Summer and winter are kept apart.</p>
+      ${savedShelf(c.items)}
       ${shelf("Ready to wear", c.whole, "bought as one thing")}
       ${shelf("Tops", c.tops)}
       ${shelf("Bottoms", c.bots)}
@@ -2665,7 +2744,9 @@ function renderWardrobe(){
           <div class="combos">${c.ways.slice(0, COMBO_SHOW).map(([t, bm], n) => `
             <div class="combo">
               <div class="combo-pair">${piecePhoto(t)}${piecePhoto(bm)}</div>
-              <button class="btn" type="button" data-combo="${n}">Save as a look</button>
+              ${(sv => `<button class="btn${sv ? " saved" : ""}" type="button" data-combo="${n}"
+                 title="${sv ? "Saved — press to take it out again" : "Keep this one"}">${
+                 sv ? "Saved ✓" : "Save as a look"}</button>`)(lookForPair(t.id, bm.id))}
             </div>`).join("")}</div>
         </div>` : ""}`;
     return;
@@ -2689,6 +2770,7 @@ function renderWardrobe(){
     ${shelf("Ready to wear", p.sets, "bought as one thing")}
     ${shelf("Tops", p.tops)}
     ${shelf("Bottoms", p.bottoms)}
+    ${savedShelf(d.items)}
     ${shelf("Everything else in this drawer", p.rest)}
     ${combos.length ? `
       <div class="shelf">
@@ -2696,7 +2778,9 @@ function renderWardrobe(){
         <div class="combos">${combos.slice(0, COMBO_SHOW).map(([t, bm], n) => `
           <div class="combo">
             <div class="combo-pair">${piecePhoto(t)}${piecePhoto(bm)}</div>
-            <button class="btn" type="button" data-combo="${n}">Save as a look</button>
+            ${(sv => `<button class="btn${sv ? " saved" : ""}" type="button" data-combo="${n}"
+               title="${sv ? "Saved — press to take it out again" : "Keep this one"}">${
+               sv ? "Saved ✓" : "Save as a look"}</button>`)(lookForPair(t.id, bm.id))}
           </div>`).join("")}</div>
       </div>` : ""}
     ${p.tops.length && !p.bottoms.length ? `<p class="empty-note">All tops and no bottoms in this drawer — nothing to pair them with yet.</p>` : ""}
@@ -2761,19 +2845,31 @@ document.getElementById("wardBody").addEventListener("click", e => {
   const dr = e.target.closest("[data-drawer]");
   if(dr){ openDrawer = dr.dataset.drawer; openCupboard = null; renderWardrobe();
           document.getElementById("wardBody").scrollTop = 0; return; }
+  const us = e.target.closest("[data-unsave]");
+  if(us){
+    const l = (S.looks || []).find(x => x.id === us.dataset.unsave);
+    if(l){ removeLook(l.id); renderWardrobe(); toast(`“${l.name}” taken out.`); }
+    return;
+  }
   const cb = e.target.closest("[data-combo]");
   if(cb){
     const pair = (renderWardrobe._combos || [])[Number(cb.dataset.combo)];
     if(!pair) return;
+    const already = lookForPair(pair[0].id, pair[1].id);
+    if(already){                                  // she pressed a saved one: take it out
+      removeLook(already.id);
+      renderWardrobe();
+      toast("Taken out of your saved looks.");
+      return;
+    }
     S.looks = (S.looks || []).concat([{
       id: uid(), who: who === "all" ? "both" : who,
       name: `${pair[0].name} + ${pair[1].name}`, occasion: "", season: "",
       items: [pair[0].id, pair[1].id], note: "", updatedAt: Date.now()
     }]);
     scheduleSave();
-    cb.textContent = "Saved ✓";
-    cb.disabled = true;
-    toast("Saved to Styling.");
+    renderWardrobe();
+    toast("Saved — it's in Styling, and on the Ready to wear shelf.");
     return;
   }
   const ph = e.target.closest("[data-look-photo]");
@@ -2790,6 +2886,25 @@ document.getElementById("wardBack").addEventListener("click", () => {
    front of it — and show them back with the pieces' own photographs. So there
    are two doors in: build one by hand, or paste a set that Claude wrote. */
 
+/* Looks she has kept, made from things on this shelf — ready to wear in the
+   same sense a bought set is, just put together by her instead of a shop. */
+function savedShelf(pool){
+  const ids = new Set((pool || []).map(i => i.id));
+  const mine = looksHere().filter(l => (l.items || []).length && (l.items || []).every(id => ids.has(id)));
+  if(!mine.length) return "";
+  return `<div class="shelf saved-shelf">
+    <h4>Looks you saved <b>${mine.length}</b><i>ready to wear</i></h4>
+    <div class="combos">${mine.map(l => {
+      const pcs = lookPieces(l);
+      return `<div class="combo">
+        <div class="combo-pair">${pcs.map(piecePhoto).join("")}</div>
+        <span class="combo-name" dir="auto">${esc(l.name)}</span>
+        <button class="btn saved" type="button" data-unsave="${l.id}"
+          title="Take this one out">Saved ✓</button>
+      </div>`;
+    }).join("")}</div>
+  </div>`;
+}
 function lookCard(l){
   const pcs = lookPieces(l);
   const missing = (l.items || []).length - pcs.length;
@@ -2799,6 +2914,7 @@ function lookCard(l){
       <span class="look-tags">${[l.occasion, l.season].filter(Boolean).map(t => `<i>${esc(t)}</i>`).join("")}</span>
       <button class="btn icon" type="button" data-look-edit="${l.id}" aria-label="Edit ${esc(l.name)}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3z"/></svg></button>
+      <button class="kill" type="button" data-look-del="${l.id}">Delete</button>
     </div>
     <div class="look-strip">
       ${pcs.map(i => `<figure${hasRealPhoto(i.photo) ? "" : ' class="noimg"'}>
@@ -2814,18 +2930,21 @@ function lookCard(l){
   </div>`;
 }
 
-function openLooks(){
+/* Styling used to be its own screen. It is the same subject as the wardrobe —
+   what you own and what it makes — so it lives at the top of it now. */
+function looksBlock(){
   const mine = looksHere();
   const label = who === "all" ? "both of you" : WHOLABEL[who].toLowerCase();
-  document.getElementById("looksTitle").textContent =
-    who === "all" || who === "both" ? "Styling · both of you" : `Styling · ${WHOLABEL[who]}`;
-  document.getElementById("looksBody").innerHTML = mine.length
-    ? `<p class="note">${mine.length} look${mine.length === 1 ? "" : "s"} saved for ${esc(label)}. Each view keeps its own.</p>
-       <div class="looks">${mine.map(lookCard).join("")}</div>`
-    : `<p class="note">No looks saved for ${esc(label)} yet.</p>
-       <p class="empty-note">Build one with ＋ New look — or copy your wardrobe, bring it to Claude on the laptop, and paste back what the two of you settle on. Claude can read the list and suggest combinations; it can't see the clothes, so the photographs are for you.</p>`;
-  document.getElementById("dlgLooks").showModal();
+  return `<div class="ward-looks">
+    <h3>Your looks${mine.length ? ` <b>${mine.length}</b>` : ""}</h3>
+    ${mine.length
+      ? `<p class="note">Saved for ${esc(label)} — each view keeps its own.</p>
+         <div class="looks">${mine.map(lookCard).join("")}</div>`
+      : `<p class="empty-note">No looks saved yet. Put one together from the shelves below and press
+         Save as a look — or build one by hand with ＋ New look at the bottom.</p>`}
+  </div>`;
 }
+const openLooks = () => openWardrobe();
 
 /* ---------- one look ---------- */
 let lookDraft = null;
@@ -2907,7 +3026,17 @@ document.getElementById("lkDelete").addEventListener("click", () => {
       toast("Look deleted.");
     });
 });
-document.getElementById("looksBody").addEventListener("click", e => {
+document.getElementById("wardBody").addEventListener("click", e => {
+  const dl = e.target.closest("[data-look-del]");
+  if(dl){
+    const l = (S.looks || []).find(x => x.id === dl.dataset.lookDel);
+    if(!l) return;
+    if(!arm(dl, "Really?")) return;        // a second press, so nothing goes by accident
+    removeLook(l.id);
+    renderWardrobe();
+    toast(`“${l.name}” deleted.`);
+    return;
+  }
   const ed = e.target.closest("[data-look-edit]");
   if(ed){ openLook(ed.dataset.lookEdit); return; }
   const ph = e.target.closest("[data-look-photo]");
@@ -3055,7 +3184,7 @@ document.getElementById("lkPasteGo").addEventListener("click", () => {
     scheduleSave();
     render();
     document.getElementById("dlgLookPaste").close();
-    if(looks.length) openLooks(); else openWardrobe();
+    openWardrobe();
     toast(`${bits.join(", ")}. Done.`);
   });
 });
@@ -3843,7 +3972,7 @@ menuEl.addEventListener("click", e => {
   if(what === "dash")    showDash(true);
   if(what === "tidy")    openTidy();
   if(what === "todo")    openTodo();
-  if(what === "looks")   openLooks();
+  if(what === "looks")   openWardrobe();
   if(what === "ward")    openWardrobe();
   if(what === "print")  setTimeout(() => window.print(), 120);
   if(what === "sync"){
@@ -4360,7 +4489,8 @@ function createJob(name){
 function createPlace(name){
   // made while in the Bride's or the Groom's view, it starts out theirs;
   // made anywhere else it is shared. Either way the menu beside it can change that.
-  const place = {id: uid(), name, who: personal() ? who : "both", updatedAt: Date.now()};
+  const place = {id: uid(), name, who: personal() ? who : "both",
+                 ord: nextPlaceOrd(), updatedAt: Date.now()};
   S.places = (S.places || []).concat([place]);
   scheduleSave();
   return place;
@@ -4646,9 +4776,17 @@ const subCount = (cid, sid) => liveItems().filter(i => i.cat === cid && i.sub ==
 const placeCount = id => liveItems().filter(i => i.placeId === id).length;
 function renderPlaces(){
   const box = document.getElementById("placeManage");
-  const placeCard = p => {
+  const list = livePlaces(), lastP = list.length - 1;
+  const placeCard = (p, pi) => {
     const n = placeCount(p.id);
-    return `<div class="place-line">
+    return `<div class="place-line" data-pid="${p.id}">
+      <span class="grip" data-grip title="Hold and drag to move this place" aria-hidden="true">⠿</span>
+      <span class="moves">
+        <button type="button" data-place-up="${p.id}" ${pi <= 0 ? "disabled" : ""}
+          aria-label="Move ${esc(p.name)} up">▲</button>
+        <button type="button" data-place-dn="${p.id}" ${(pi === lastP || pi < 0) ? "disabled" : ""}
+          aria-label="Move ${esc(p.name)} down">▼</button>
+      </span>
       <input value="${esc(p.name)}" dir="auto" data-rn-place="${p.id}" aria-label="Place name">
       <div class="place-tools">
         <select class="who-sel" data-who-place="${p.id}" aria-label="Whose place this is"
@@ -4663,12 +4801,99 @@ function renderPlaces(){
   };
   const rest = otherPlaces();
   box.innerHTML =
-    (livePlaces().map(placeCard).join("") ||
+    (list.map(placeCard).join("") ||
       `<p style="color:var(--ink-3);font-size:13px">No places in this view — add one above.</p>`) +
     (rest.length ? `<details class="other-box">
       <summary>${rest.length} place${rest.length === 1 ? "" : "s"} belonging to someone else — tap to see them</summary>
-      ${rest.map(placeCard).join("")}
+      ${rest.map(p => placeCard(p, -1)).join("")}
     </details>` : "");
+  ensurePlaceOrds();
+  makeSortable(box, ".place-line",
+    rows => orderFromRows(rows, "pid", id => placeById(id)));
+}
+/* ===================== press and hold to drag =====================
+   The arrows are precise but slow when something has to travel a long way.
+   Hold a row for a moment and it lifts; drag it where you want and let go.
+   Works with a finger or a mouse, and the arrows still do the same job. */
+function makeSortable(box, rowSel, onDrop){
+  if(!box || box.dataset.sortable) return;
+  box.dataset.sortable = "1";
+  let row = null, timer = null, startY = 0, dragging = false, ph = null, justDragged = 0;
+
+  const rowsIn = () => [...box.children].filter(el => el.matches(rowSel));
+  const cleanup = () => {
+    clearTimeout(timer); timer = null;
+    document.removeEventListener("pointermove", onMove);
+    document.removeEventListener("pointerup", onUp);
+    document.removeEventListener("pointercancel", cleanup);
+    if(row){ row.classList.remove("dragging"); row.style.transform = ""; }
+    if(ph){ ph.remove(); ph = null; }
+    document.body.classList.remove("dragging-row");
+    row = null; dragging = false;
+  };
+  const lift = () => {
+    if(!row) return;
+    dragging = true;
+    document.body.classList.add("dragging-row");
+    row.classList.add("dragging");
+    if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
+    ph = document.createElement("div");
+    ph.className = "drop-line";
+    row.after(ph);
+  };
+  function onMove(e){
+    if(!row) return;
+    if(!dragging){
+      if(Math.abs(e.clientY - startY) > 9) cleanup();     // a scroll, not a hold
+      return;
+    }
+    e.preventDefault();
+    row.style.transform = `translateY(${e.clientY - startY}px)`;
+    for(const other of rowsIn()){
+      if(other === row) continue;
+      const r = other.getBoundingClientRect();
+      if(e.clientY > r.top && e.clientY < r.bottom){
+        other[e.clientY > r.top + r.height / 2 ? "after" : "before"](ph);
+        break;
+      }
+    }
+  }
+  function onUp(){
+    if(dragging && ph && row){
+      ph.replaceWith(row);
+      ph = null;
+      justDragged = Date.now();
+      onDrop(rowsIn());
+    }
+    cleanup();
+  }
+  box.addEventListener("pointerdown", e => {
+    if(e.button != null && e.button !== 0) return;
+    const grip = e.target.closest("[data-grip]");
+    if(!grip && e.target.closest("input, select, textarea, button, a, .moves")) return;
+    const r = e.target.closest(rowSel);
+    if(!r || r.parentElement !== box) return;
+    row = r; startY = e.clientY; dragging = false;
+    // everything from here goes to the document, so letting go anywhere still ends it
+    document.addEventListener("pointermove", onMove, {passive: false});
+    document.addEventListener("pointerup", onUp);
+    document.addEventListener("pointercancel", cleanup);
+    clearTimeout(timer);
+    timer = setTimeout(lift, 380);
+  });
+  // a drag must not also count as a tap on whatever was underneath
+  box.addEventListener("click", e => {
+    if(Date.now() - justDragged < 350){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  box.addEventListener("contextmenu", e => { if(dragging) e.preventDefault(); });
+}
+/* Whatever order the rows ended up in on screen is the order she wants. */
+function orderFromRows(rows, attr, pick){
+  const now = Date.now();
+  const list = rows.map(el => pick(el.dataset[attr])).filter(Boolean);
+  const slots = list.map(x => x.ord).filter(n => typeof n === "number").sort((a, b) => a - b);
+  list.forEach((x, i) => { const want = slots[i]; if(x.ord !== want){ x.ord = want; x.updatedAt = now; } });
+  scheduleSave();
 }
 function renderCats(openId){
   const open = openId || [...document.querySelectorAll(".cat-block[open]")].map(d => d.dataset.cid)[0];
@@ -4692,6 +4917,7 @@ function renderCats(openId){
     }).join("");
     return `<details class="cat-block" style="--h:${c.h || 340}" data-cid="${c.id}" ${c.id === open ? "open" : ""}>
       <summary>
+        <span class="grip" data-grip title="Hold and drag to move this cupboard" aria-hidden="true">⠿</span>
         <span class="moves">
           <button type="button" data-cat-up="${c.id}" ${ci <= 0 ? "disabled" : ""}
             aria-label="Move ${esc(c.name)} up">▲</button>
@@ -4730,6 +4956,9 @@ function renderCats(openId){
       <p class="hint">These are not in ${WHO[who] || "this view"}'s list. Nothing is lost: change the menu beside one to Shared and it comes back.</p>
       ${rest.map((c, i) => catCard(c, -1)).join("")}
     </details>` : "");
+  ensureCatOrds();
+  makeSortable(document.getElementById("catManage"), ".cat-block",
+    rows => orderFromRows(rows, "cid", id => catById(id)));
 }
 // a delete button has to be pressed twice, so nothing disappears by accident
 function arm(btn, label){
@@ -4806,10 +5035,15 @@ document.addEventListener("click", e => {
               row ? (row.querySelector(".nm") || {}).textContent : "");
     return;
   }
-  const up = t.closest("[data-cat-up],[data-cat-dn],[data-sub-up],[data-sub-dn]");
+  const up = t.closest("[data-cat-up],[data-cat-dn],[data-sub-up],[data-sub-dn],[data-place-up],[data-place-dn]");
   if(up){
     e.preventDefault(); e.stopPropagation();          // never fold the block it sits in
     const d = up.dataset;
+    if(d.placeUp || d.placeDn){
+      movePlace(d.placeUp || d.placeDn, d.placeUp ? -1 : 1);
+      renderPlaces();
+      return;
+    }
     if(d.catUp || d.catDn) moveCat(d.catUp || d.catDn, d.catUp ? -1 : 1);
     else {
       const [cid, sid] = (d.subUp || d.subDn).split("|");
