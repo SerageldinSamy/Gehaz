@@ -854,6 +854,17 @@ body.picking .row .acts{display:none}
 /* the name is what she is looking for, so it keeps the first line to itself and
    the controls drop underneath when the screen is narrow */
 .cat-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+/* arrows for putting the cupboards, and the drawers inside them, in her order */
+.moves{display:flex;flex-direction:column;gap:2px;flex:none}
+.moves button{
+  width:24px;height:17px;padding:0;line-height:1;font-size:8px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+  display:grid;place-items:center;
+}
+.moves button:first-child{border-radius:7px 7px 2px 2px}
+.moves button:last-child{border-radius:2px 2px 7px 7px;margin-top:-1px}
+.moves button:hover:not(:disabled){background:var(--accent-soft);color:var(--accent-2);border-color:var(--accent)}
+.moves button:disabled{opacity:.3;cursor:default}
 .who-sel{
   font:inherit;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;
   background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:5px 9px;
@@ -898,7 +909,7 @@ body.picking .row .acts{display:none}
 .kill[data-armed="1"]{background:var(--crit);border-color:var(--crit);color:#fff}
 .cat-body{padding:2px 12px 12px 36px;display:flex;flex-direction:column;gap:6px}
 .sub-line{display:flex;align-items:center;gap:6px}
-.sub-line input{
+.sub-line input{flex:1;min-width:0;
   flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--surface);
   border:1px solid var(--line);border-radius:999px;padding:5px 12px;
 }
@@ -1487,9 +1498,17 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.9.1";
+const VERSION = "3.10";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.10", d: "25 Dec 2026", notes: [
+    "Put your cupboards in the order you want them. Manage categories now has a ▲▼ beside each one — press and it moves, and everything follows: the rail down the side, the list itself, the dashboard and every menu that offers categories.",
+    "The drawers inside a cupboard move the same way, with their own ▲▼.",
+    "The order is saved with the cupboard itself, so it reaches the other phone too rather than depending on which device synced first."
+  ]},
+  {v: "3.9.2", d: "25 Dec 2026", notes: [
+    "Took What you have most of off the dashboard. It counted each drawer on its own and showed only the drawer's name, so Basic tops, PJ Basic Tops and TOPS were three separate lines, and names that exist in two cupboards — pants, pj, jackets — gave two identical-looking lines. The numbers were right but what they meant wasn't, so the panel is gone rather than left to mislead."
+  ]},
   {v: "3.9.1", d: "25 Dec 2026", notes: [
     "The dashboard was showing everything twice — once as a bar and once as a plain table underneath. The styling for the bar panels had gone missing, so the bars had no bars and the Numbers table was never hidden.",
     "All of it is back: the bars, the month columns, the Numbers view behind its own button, and the same for the backups list, the tidy tool and this What's new page.",
@@ -2202,7 +2221,42 @@ function flashSaved(){
 /* ======================= helpers ======================= */
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const liveItems = () => S.items.filter(i => !i.del);
-const liveCats  = () => S.cats.filter(c => !c.del);
+/* The order she puts her cupboards in is hers, so it travels with them rather
+   than depending on which device's list happened to be merged first. Each one
+   carries an `ord`; anything made before this feature falls back to where it
+   already sits, so nothing jumps about the first time. */
+const liveCats = () => S.cats
+  .filter(c => !c.del)
+  .map((c, i) => ({c, k: typeof c.ord === "number" ? c.ord : 1000 + i}))
+  .sort((a, b) => a.k - b.k)
+  .map(x => x.c);
+/* Writing the numbers back down from 0 keeps them tidy and leaves no gaps. */
+function renumberCats(){
+  const now = Date.now();
+  liveCats().forEach((c, i) => { if(c.ord !== i){ c.ord = i; c.updatedAt = now; } });
+}
+function moveCat(id, by){
+  const list = liveCats();
+  const at = list.findIndex(c => c.id === id);
+  const to = at + by;
+  if(at < 0 || to < 0 || to >= list.length) return false;
+  list.splice(to, 0, list.splice(at, 1)[0]);
+  const now = Date.now();
+  list.forEach((c, i) => { if(c.ord !== i){ c.ord = i; c.updatedAt = now; } });
+  scheduleSave();
+  return true;
+}
+function moveSub(cid, sid, by){
+  const c = catById(cid);
+  if(!c || !Array.isArray(c.subs)) return false;
+  const at = c.subs.findIndex(x => x.id === sid);
+  const to = at + by;
+  if(at < 0 || to < 0 || to >= c.subs.length) return false;
+  c.subs.splice(to, 0, c.subs.splice(at, 1)[0]);
+  c.updatedAt = Date.now();
+  scheduleSave();
+  return true;
+}
 // the categories this person sees: shared ones plus their own
 const personal = () => who === "bride" || who === "groom";      // the two views with their own categories
 const dressCats = () => myCats().filter(c => !c.noStyle);
@@ -3503,16 +3557,10 @@ function renderDash(){
             tip: `${c ? c.name : "Uncategorised"} — ${money2(v)} ${cur}`};
   }).filter(r => r.v > 0).sort((a, b) => b.v - a.v);
 
-  // what there is a lot of — pieces per subcategory
-  const bySub = {};
-  for(const i of have) for(const sid of new Set(asList(i.subs))) bySub[sid] = (bySub[sid] || 0) + pieces(i);
-  const subRows = Object.entries(bySub).map(([sid, v]) => {
-    for(const c of liveCats()){
-      const hit = (c.subs || []).find(x => x.id === sid);
-      if(hit) return {k: hit.name, v, h: c.h || 340, tip: `${hit.name} — ${v} pieces, in ${c.name}`};
-    }
-    return null;
-  }).filter(Boolean).sort((a, b) => b.v - a.v).slice(0, 10);
+  /* "What you have most of" used to sit here. It counted each drawer on its own
+     and printed only the drawer's name, which said nothing about the cupboard
+     it came from — so it was taken out rather than left to mislead. The real
+     breakdown is in "What's in the wardrobe" above, room by room. */
 
   // where things live
   const byPlace = {};
@@ -3589,7 +3637,6 @@ function renderDash(){
     </section>
     <div class="panels">
       ${countsPanel(have)}
-      ${barPanel("What you have most of", "Pieces counted per subcategory, biggest first.", subRows, count)}
       ${moneyPanel("Where the money went", "Per room — and everything you have spent, at the bottom.", catRows, v => money2(v) + " " + cur, spent)}
       ${barPanel("Where things are", noPlace ? `By place. ${noPlace} entr${noPlace === 1 ? "y has" : "ies have"} no place recorded.` : "Pieces stored in each place.", placeRows, count)}
       ${moneyPanel("Who paid", "Spend by whoever bought it.", buyerRows, v => money2(v) + " " + cur, spent)}
@@ -4515,11 +4562,19 @@ function renderPlaces(){
 }
 function renderCats(openId){
   const open = openId || [...document.querySelectorAll(".cat-block[open]")].map(d => d.dataset.cid)[0];
-  document.getElementById("catManage").innerHTML = liveCats().map(c => {
+  const all = liveCats(), last = all.length - 1;
+  document.getElementById("catManage").innerHTML = all.map((c, ci) => {
     const n = catCount(c.id);
-    const subs = (c.subs || []).map(s => {
+    const lastSub = (c.subs || []).length - 1;
+    const subs = (c.subs || []).map((s, si) => {
       const sn = subCount(c.id, s.id);
       return `<div class="sub-line">
+        <span class="moves">
+          <button type="button" data-sub-up="${c.id}|${s.id}" ${si === 0 ? "disabled" : ""}
+            aria-label="Move ${esc(s.name)} up">▲</button>
+          <button type="button" data-sub-dn="${c.id}|${s.id}" ${si === lastSub ? "disabled" : ""}
+            aria-label="Move ${esc(s.name)} down">▼</button>
+        </span>
         <input value="${esc(s.name)}" dir="auto" data-rn-sub="${c.id}|${s.id}" aria-label="Subcategory name">
         <button class="x" type="button" data-del-sub="${c.id}|${s.id}"
           title="${sn ? sn + " item(s) use this" : "Remove"}" aria-label="Remove ${esc(s.name)}">✕</button>
@@ -4527,6 +4582,12 @@ function renderCats(openId){
     }).join("");
     return `<details class="cat-block" style="--h:${c.h || 340}" data-cid="${c.id}" ${c.id === open ? "open" : ""}>
       <summary>
+        <span class="moves">
+          <button type="button" data-cat-up="${c.id}" ${ci === 0 ? "disabled" : ""}
+            aria-label="Move ${esc(c.name)} up">▲</button>
+          <button type="button" data-cat-dn="${c.id}" ${ci === last ? "disabled" : ""}
+            aria-label="Move ${esc(c.name)} down">▼</button>
+        </span>
         <span class="bar"></span>
         <input class="cat-name" value="${esc(c.name)}" dir="auto" data-rn-cat="${c.id}" aria-label="Category name">
         <span class="ct">${n} item${n === 1 ? "" : "s"}</span>
@@ -4623,6 +4684,19 @@ document.addEventListener("click", e => {
     const it  = t.dataset.lookPhoto ? S.items.find(x => x.id === t.dataset.lookPhoto) : null;
     openPhoto(it ? photosOf(it) : t.src, 0,
               row ? (row.querySelector(".nm") || {}).textContent : "");
+    return;
+  }
+  const up = t.closest("[data-cat-up],[data-cat-dn],[data-sub-up],[data-sub-dn]");
+  if(up){
+    e.preventDefault(); e.stopPropagation();          // never fold the block it sits in
+    const d = up.dataset;
+    if(d.catUp || d.catDn) moveCat(d.catUp || d.catDn, d.catUp ? -1 : 1);
+    else {
+      const [cid, sid] = (d.subUp || d.subDn).split("|");
+      moveSub(cid, sid, d.subUp ? -1 : 1);
+    }
+    const keep = up.closest(".cat-block");
+    renderCats(keep ? keep.dataset.cid : null);
     return;
   }
   if(t.matches("[data-nostyle]")){
