@@ -690,6 +690,33 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .lightbox .x:hover{background:rgba(255,255,255,.28)}
 img.thumb{cursor:zoom-in}
 .photo-prev{cursor:zoom-in}
+/* ---------- several photos on one entry ---------- */
+.ph-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.ph-strip:empty{display:none}
+.ph-cell{position:relative;width:76px;height:76px;flex:none}
+.ph-cell img{width:100%;height:100%;object-fit:cover;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface-2);cursor:zoom-in;display:block}
+.ph-cell .ph-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;
+  font-size:13px;line-height:1;display:grid;place-items:center;padding:0;box-shadow:var(--shadow)}
+.ph-cell .ph-x:hover{color:var(--danger,#c0392b);border-color:currentColor}
+.ph-cell .ph-cover{position:absolute;left:4px;bottom:4px;font-size:9px;font-weight:700;letter-spacing:.04em;
+  padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.ph-cell .ph-make{position:absolute;left:4px;bottom:4px;font-size:9px;font-weight:600;
+  padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;border:0;cursor:pointer}
+.ph-cell:not(:hover) .ph-make{opacity:0;pointer-events:none}
+/* a phone has no hover, so on a touch screen it is simply always there */
+@media (hover:none){ .ph-cell:not(:hover) .ph-make{opacity:1;pointer-events:auto} }
+.thumb-wrap{position:relative;flex:none}
+.thumb-wrap .more{position:absolute;right:3px;bottom:3px;font-size:9.5px;font-weight:700;
+  padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;padding-bottom:4px}
+.lb-nav:hover{background:rgba(255,255,255,.26)}
+.lb-nav.prev{left:14px}
+.lb-nav.next{right:14px}
+@media (max-width:560px){ .lb-nav{width:40px;height:40px;font-size:24px} .lb-nav.prev{left:6px} .lb-nav.next{right:6px} }
 
 /* ---------- toast ---------- */
 body.menu-open .update-bar{display:none}
@@ -869,6 +896,7 @@ body.menu-open .update-bar{display:none}
     <strong>Can't reach your shared list right now.</strong>
     Keep adding — everything is held on this device and sent automatically as soon as the connection comes back.
   </div>
+  <div class="warn-strip" id="colWarn" hidden></div>
   <section id="dash" aria-label="Dashboard"></section>
   <section class="stats" id="stats" aria-label="Summary"></section>
   <div class="cols">
@@ -890,7 +918,9 @@ body.menu-open .update-bar{display:none}
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
   <button class="x" type="button" id="lbClose" aria-label="Close photo">✕</button>
+  <button class="lb-nav prev" type="button" id="lbPrev" aria-label="Previous photo" hidden>‹</button>
   <img id="lbImg" alt="">
+  <button class="lb-nav next" type="button" id="lbNext" aria-label="Next photo" hidden>›</button>
   <div class="cap" id="lbCap"></div>
 </div>
 
@@ -1037,15 +1067,12 @@ body.menu-open .update-bar{display:none}
         <span><b>Keep this private</b><br>Hidden from the list until the code is entered.</span>
       </label>
       <div class="field">
-        <label>Photo</label>
-        <div class="photo-row">
-          <img class="photo-prev" id="fPhotoPrev" alt="" hidden>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input id="fPhoto" type="file" accept="image/*" hidden>
-            <button class="btn" type="button" id="btnPhoto">Choose photo</button>
-            <button class="btn" type="button" id="btnPhotoClear" hidden>Remove</button>
-            <span class="hint" id="photoSize">Compressed automatically so the list stays fast.</span>
-          </div>
+        <label>Photos</label>
+        <div class="ph-strip" id="fPhotos"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="fPhoto" type="file" accept="image/*" multiple hidden>
+          <button class="btn" type="button" id="btnPhoto">Add photos</button>
+          <span class="hint" id="photoSize">Pick as many as you like, up to 8. Each one is shrunk so the list stays fast.</span>
         </div>
       </div>
     </div>
@@ -1322,9 +1349,22 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.7.4";
+const VERSION = "3.8.1";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.8.1", d: "25 Dec 2026", notes: [
+    "Fixed the real reason saving stopped: the database was missing a column the app sends with every entry (place_id), so the server refused every save with a 400 while reading carried on working. That is why it said Waiting for signal, why things typed before closing were lost, and why it felt slow — it was retrying a doomed save every few seconds.",
+    "From now on a missing column can never do that again: the app reads the column's name out of the refusal, carries on saving everything else, and says plainly on the screen which column your database needs.",
+    "Your typing is now held in IndexedDB as well as the browser's small store. The small one is about 5MB and photographs overflow it — and when it overflows nothing at all gets written. The new copy has room for all of it, so closing the app cannot lose what you just entered.",
+    "And if a device ever runs out of room for both, it now says so, and tells you to take a Backup before closing."
+  ]},
+  {v: "3.8", d: "24 Dec 2026", notes: [
+    "An entry can hold up to eight photographs instead of one. Add them all at once from the picker, or one at a time.",
+    "The first is the cover — the one the list, the wardrobe and the looks show. Hover any other and press make cover to promote it.",
+    "Tap a photo to open it big, then step through the rest with the arrows, the arrow keys, or a swipe.",
+    "The thumbnail in the list carries a small +2 when there are more behind it.",
+    "Each photograph is shrunk the same way the single one always was, and the same rule protects them: photos that go missing in transit are put back, and only pressing ✕ removes one."
+  ]},
   {v: "3.7.4", d: "22 Dec 2026", notes: [
     "The names under the graph were sliding away from their own columns the wider the panel got, and the last one had no name at all. Each one now hangs from the middle of its own column.",
     "The plain list of numbers was printing underneath every graph. It belongs to the Numbers view only, and it stays there now."
@@ -1526,11 +1566,27 @@ let S = null;                 // shared document state
 let mode = "local";           // "shared" | "local"
 let saveTimer = null, pendingSave = false;
 const ui = { cat:"all", sub:"all", place:"all", status:"all", buyer:"all", sort:"recent", q:"", job:"all" };
-let editingId = null, photoDraft = null;
+let editingId = null, photoDrafts = [];
 
 /* ======================= merge (so two devices reconcile) ======================= */
 const PHOTO_ELSEWHERE = "on-server";
 const hasRealPhoto = p => !!p && p !== PHOTO_ELSEWHERE;
+const MAX_PHOTOS = 8;
+/* An entry can carry several photographs. The first is the cover, and it is
+   also kept in `photo` on its own, so every older screen — the row thumbnail,
+   the wardrobe, the looks — goes on reading one photo and needs no changes. */
+function photosOf(i){
+  if(!i) return [];
+  if(Array.isArray(i.photos)) return i.photos.filter(hasRealPhoto);
+  return hasRealPhoto(i.photo) ? [i.photo] : [];
+}
+const photoBytes = i => photosOf(i).reduce((n, p) => n + p.length, 0);
+function setPhotos(obj, list){
+  const arr = (list || []).filter(hasRealPhoto).slice(0, MAX_PHOTOS);
+  obj.photos = arr.length ? arr : null;
+  obj.photo  = arr[0] || null;
+  return obj;
+}
 
 function mergeLists(a, b, key){
   const out = new Map();
@@ -1555,8 +1611,10 @@ function mergeItems(a, b){
     const lose = win === x ? cur : x;
     // A missing photo never beats a real one. The only way a photo goes away
     // is someone pressing Remove, which stamps photoCleared on the record.
-    if(!hasRealPhoto(win.photo) && hasRealPhoto(lose.photo) && !win.photoCleared){
-      out.set(x.id, {...win, photo: lose.photo});
+    // the winner holding fewer real photographs than the loser means they went
+    // missing in transit, not that she removed them
+    if(photosOf(win).length < photosOf(lose).length && !win.photoCleared){
+      out.set(x.id, setPhotos({...win}, photosOf(lose)));
       rescuedPhotos.push(x.id);
     }else{
       out.set(x.id, win);
@@ -1607,6 +1665,47 @@ function prune(st){
    pushed, and never allowed to overwrite the real photo — a blank photo only
    ever reaches the database when you actually delete one. */
 
+/* localStorage is about 5MB, which a list of photographs outgrows quickly —
+   and when it overflows the browser throws and NOTHING is written, so closing
+   the app loses what was just typed. IndexedDB has room for hundreds of MB, so
+   the real copy lives there and localStorage keeps a slimmed one for a fast
+   start. Everything typed survives a close even if the server is unreachable. */
+const IDBNAME = "gehaz-ledger", IDBSTORE = "state";
+function openIDB(){
+  return new Promise(done => {
+    try{
+      const rq = indexedDB.open(IDBNAME, 1);
+      rq.onupgradeneeded = () => { try{ rq.result.createObjectStore(IDBSTORE); }catch(e){} };
+      rq.onsuccess = () => done(rq.result);
+      rq.onerror = rq.onblocked = () => done(null);
+    }catch(e){ done(null); }
+  });
+}
+let idbFailed = false;
+async function idbWrite(state){
+  if(idbFailed) return false;
+  const db = await openIDB();
+  if(!db){ idbFailed = true; return false; }
+  return new Promise(done => {
+    try{
+      const tx = db.transaction(IDBSTORE, "readwrite");
+      tx.objectStore(IDBSTORE).put(JSON.stringify(state), "all");
+      tx.oncomplete = () => done(true);
+      tx.onerror = tx.onabort = () => done(false);
+    }catch(e){ done(false); }
+  });
+}
+async function idbRead(){
+  const db = await openIDB();
+  if(!db) return null;
+  return new Promise(done => {
+    try{
+      const rq = db.transaction(IDBSTORE, "readonly").objectStore(IDBSTORE).get("all");
+      rq.onsuccess = () => { try{ done(rq.result ? JSON.parse(rq.result) : null); }catch(e){ done(null); } };
+      rq.onerror = () => done(null);
+    }catch(e){ done(null); }
+  });
+}
 function readLocal(){
   try{ const raw = localStorage.getItem(LSKEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
 }
@@ -1621,17 +1720,37 @@ function writeLocal(){
     const keep = new Set();
     let used = 0;
     for(const i of S.items.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))){
-      if(!hasRealPhoto(i.photo)) continue;
-      if(unsent.has(i.id)){ keep.add(i.id); used += i.photo.length; continue; }
-      if(used + i.photo.length <= budget){ keep.add(i.id); used += i.photo.length; }
+      const size = photoBytes(i);
+      if(!size) continue;
+      if(unsent.has(i.id)){ keep.add(i.id); used += size; continue; }
+      if(used + size <= budget){ keep.add(i.id); used += size; }
     }
     return {...S, items: S.items.map(i =>
-      hasRealPhoto(i.photo) && !keep.has(i.id) ? {...i, photo: PHOTO_ELSEWHERE} : i)};
+      photoBytes(i) && !keep.has(i.id) ? {...i, photo: PHOTO_ELSEWHERE, photos: null} : i)};
   };
+  idbWrite(S).then(okIDB => {                 // the full copy, photographs and all
+    saveFloor.idb = okIDB;
+    showSaveFloor();
+  });
   for(const budget of [1500000, 600000, 0]){
-    try{ localStorage.setItem(LSKEY, JSON.stringify(build(budget))); return true; }catch(e){}
+    try{ localStorage.setItem(LSKEY, JSON.stringify(build(budget))); saveFloor.ls = true; return true; }catch(e){}
   }
+  saveFloor.ls = false;
+  showSaveFloor();
   return false;
+}
+/* If NEITHER store will take it, the next close really would lose things, so
+   that is the one case worth interrupting her for. */
+const saveFloor = {ls: true, idb: true};
+function showSaveFloor(){
+  const bad = !saveFloor.ls && saveFloor.idb === false;
+  const box = document.getElementById("colWarn");
+  if(!bad){ if(box && box.dataset.floor){ box.hidden = true; delete box.dataset.floor; } return; }
+  if(!box) return;
+  box.dataset.floor = "1";
+  box.innerHTML = `<strong>This device has run out of room to hold the list.</strong>
+    Don't close the app yet — open the menu and use Backup to save a copy first.`;
+  box.hidden = false;
 }
 function setMode(m, why){
   mode = m;
@@ -1682,9 +1801,38 @@ async function req(method, path, body, extraHeaders){
    any more". So: notice that answer, stop sending them, and carry on. The flag
    is not remembered — a reload tries again, and the day the columns exist it
    just works. */
+/* A database that is missing ANY column the app sends makes the server reject
+   the whole save with a 400 — and then nothing saves at all, quietly, for as
+   long as that lasts. So: read the column's name out of the rejection, stop
+   sending that one, say so on the screen, and carry on saving everything else. */
+const droppedCols = new Set();
+const CORE_COLS = new Set(["id","space","name","updated_at","created_at","del"]);
+function missingColumn(msg){
+  const m = String(msg || "");
+  const hit = m.match(/Could not find the '([^']+)' column/i)
+           || m.match(/column "([^"]+)" of relation/i)
+           || m.match(/column ([a-z_][a-z0-9_]*) does not exist/i);
+  return hit ? hit[1] : null;
+}
+function dropColumn(name){
+  droppedCols.add(name);
+  const box = document.getElementById("colWarn");
+  const list = [...droppedCols].map(c => `<code>${esc(c)}</code>`).join(", ");
+  box.innerHTML = `<strong>Your database is missing ${droppedCols.size === 1 ? "a column" : "some columns"}: ${list}.</strong>
+    Everything else is saving normally — only what those columns hold isn't reaching the other devices.
+    Add ${droppedCols.size === 1 ? "it" : "them"} in Supabase and reload.`;
+  box.hidden = false;
+}
+const withoutDropped = row => {
+  if(!droppedCols.size) return row;
+  const out = {};
+  for(const k in row) if(!droppedCols.has(k)) out[k] = row[k];
+  return out;
+};
 let serverHasGift = true;
 let serverHasJobs = true;
 let serverHasLooks = true;
+let serverHasPhotos = true;
 const asList = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
 // cat/sub stay as the primary pair so older copies of the app keep working
 const rowOf = i => ({
@@ -1695,9 +1843,17 @@ const rowOf = i => ({
   bought_on: i.date || null, place: i.place || "", place_id: i.placeId || null, buyer: i.by || "both",
   ...(serverHasGift ? {gift: !!i.gift, gift_from: i.giftFrom || ""} : {}),
   ...(serverHasJobs ? {jobs: JSON.stringify(jobList(i)), job_note: i.jobNote || "", role: i.role || ""} : {}),
-  notes: i.notes || "", photo: hasRealPhoto(i.photo) ? i.photo : null, del: !!i.del,
+  notes: i.notes || "", photo: photosOf(i)[0] || null, del: !!i.del,
+  ...(serverHasPhotos ? {photos: photosOf(i).length > 1 ? JSON.stringify(photosOf(i)) : null} : {}),
   created_at: i.createdAt || Date.now(), updated_at: i.updatedAt || Date.now()
 });
+function parsePhotos(raw, cover){
+  if(Array.isArray(raw)) return raw.filter(hasRealPhoto);
+  if(typeof raw === "string" && raw.trim().startsWith("[")){
+    try{ const a = JSON.parse(raw); if(Array.isArray(a)) return a.filter(hasRealPhoto); }catch(e){}
+  }
+  return hasRealPhoto(cover) ? [cover] : null;
+}
 const itemOf = r => ({
   id: r.id, name: r.name, cat: r.cat, sub: r.sub, qty: r.qty, unit: r.unit,
   cats: r.cats ? String(r.cats).split(",").filter(Boolean) : (r.cat ? [r.cat] : []),
@@ -1707,7 +1863,7 @@ const itemOf = r => ({
   date: r.bought_on || "", place: r.place, placeId: r.place_id || "", by: r.buyer, notes: r.notes,
   gift: !!r.gift, giftFrom: r.gift_from || "",
   jobs: parseJobs(r.jobs), jobNote: r.job_note || "", role: r.role || "",
-  photo: r.photo || null, del: !!r.del,
+  photo: r.photo || null, photos: parsePhotos(r.photos, r.photo), del: !!r.del,
   createdAt: Number(r.created_at) || 0, updatedAt: Number(r.updated_at) || 0
 });
 const metaSig = () => JSON.stringify([S.cats, S.places || [], S.jobs || [], S.looks || [], S.currency, S.tagline, S.lockHash || ""]);
@@ -1765,13 +1921,13 @@ async function push(){
     let chunk = [], bytes = 0;
     const flush = async () => {
       if(!chunk.length) return;
-      await req("POST", "/rest/v1/gehaz_items", chunk.map(rowOf),
+      await req("POST", "/rest/v1/gehaz_items", chunk.map(i => withoutDropped(rowOf(i))),
                 {"Prefer": "resolution=merge-duplicates,return=minimal"});
       chunk.forEach(i => pushed.set(i.id, i.updatedAt || 0));
       chunk = []; bytes = 0;
     };
     for(const i of queue){
-      const size = (i.photo || "").length + 400;
+      const size = photoBytes(i) + 400;
       if(chunk.length && bytes + size > 900000) await flush();
       chunk.push(i); bytes += size;
       if(chunk.length >= 20) await flush();
@@ -1782,9 +1938,9 @@ async function push(){
     const sig = metaSig();
     if(syncedOnce && sig !== lastMetaSig){
       await req("POST", "/rest/v1/gehaz_meta",
-        [{space: DB.space, cats: S.cats, places: S.places || [], ...(serverHasJobs ? {jobs: S.jobs || []} : {}), ...(serverHasLooks ? {looks: S.looks || []} : {}),
+        [withoutDropped({space: DB.space, cats: S.cats, places: S.places || [], ...(serverHasJobs ? {jobs: S.jobs || []} : {}), ...(serverHasLooks ? {looks: S.looks || []} : {}),
           currency: S.currency, tagline: S.tagline,
-          lock_hash: S.lockHash || null, updated_at: Date.now()}],
+          lock_hash: S.lockHash || null, updated_at: Date.now()})],
         {"Prefer": "resolution=merge-duplicates,return=minimal"});
       lastMetaSig = sig;
     }
@@ -1795,6 +1951,19 @@ async function push(){
     setSaveState("saved");
     flashSaved();
   }catch(err){
+    const miss = missingColumn(err && err.message);
+    if(miss && !droppedCols.has(miss) && !CORE_COLS.has(miss)){
+      dropColumn(miss);
+      push._busy = false;
+      toast(`Your database has no “${miss}” column — saving everything else.`);
+      return push();
+    }
+    if(serverHasPhotos && /photos/i.test(String(err && err.message))){
+      serverHasPhotos = false;
+      push._busy = false;
+      toast("Saving the first photo only — the database needs one more column for the rest.");
+      return push();
+    }
     if(serverHasLooks && /look/i.test(String(err && err.message))){
       serverHasLooks = false;
       push._busy = false;
@@ -2115,7 +2284,7 @@ function drawerParts(items){
 function piecePhoto(i, big){
   return `<figure class="wp${hasRealPhoto(i.photo) ? "" : " noimg"}" title="${esc(i.name)}">
     ${hasRealPhoto(i.photo)
-      ? `<img src="${i.photo}" alt="" loading="lazy" data-look-photo="${i.id}">`
+      ? `<img src="${photosOf(i)[0]}" alt="" loading="lazy" data-look-photo="${i.id}">`
       : `<span>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</span>`}
     <figcaption dir="auto">${esc(i.name)}${(Number(i.qty) || 1) > 1 ? ` <b>×${Number(i.qty)}</b>` : ""}</figcaption>
   </figure>`;
@@ -2319,7 +2488,7 @@ document.getElementById("wardBody").addEventListener("click", e => {
     return;
   }
   const ph = e.target.closest("[data-look-photo]");
-  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(i.photo, i.name); }
+  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(photosOf(i), 0, i.name); }
 });
 document.getElementById("wardBack").addEventListener("click", () => {
   openDrawer = null; openCupboard = null; renderWardrobe();
@@ -2345,7 +2514,7 @@ function lookCard(l){
     <div class="look-strip">
       ${pcs.map(i => `<figure${hasRealPhoto(i.photo) ? "" : ' class="noimg"'}>
           ${hasRealPhoto(i.photo)
-            ? `<img src="${i.photo}" alt="" loading="lazy" data-look-photo="${i.id}">`
+            ? `<img src="${photosOf(i)[0]}" alt="" loading="lazy" data-look-photo="${i.id}">`
             : `<span>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</span>`}
           <figcaption dir="auto">${esc(i.name)}</figcaption>
         </figure>`).join("")}
@@ -2453,7 +2622,7 @@ document.getElementById("looksBody").addEventListener("click", e => {
   const ed = e.target.closest("[data-look-edit]");
   if(ed){ openLook(ed.dataset.lookEdit); return; }
   const ph = e.target.closest("[data-look-photo]");
-  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(i.photo, i.name); }
+  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(photosOf(i), 0, i.name); }
 });
 
 /* ---------- the two doors to Claude ---------- */
@@ -3376,23 +3545,61 @@ menuEl.addEventListener("click", e => {
 });
 
 /* ---------- photo viewer ---------- */
-function openPhoto(src, caption){
-  if(!src) return;
+let lbList = [], lbAt = 0, lbCaption = "";
+/* Takes one photograph or a whole set. With a set you can step through them
+   with the arrows, the keyboard, or a swipe. */
+function openPhoto(src, index, caption){
+  const list = (Array.isArray(src) ? src : [src]).filter(hasRealPhoto);
+  if(!list.length) return;
+  if(typeof index === "string"){ caption = index; index = 0; }
+  lbList = list;
+  lbAt = Math.min(Math.max(0, Number(index) || 0), list.length - 1);
+  lbCaption = caption || "";
   const box = document.getElementById("lightbox");
-  document.getElementById("lbImg").src = src;
-  document.getElementById("lbCap").textContent = caption || "";
+  paintPhotoView();
   box.hidden = false;
   requestAnimationFrame(() => box.classList.add("on"));
   document.getElementById("lbClose").focus();
+}
+function paintPhotoView(){
+  document.getElementById("lbImg").src = lbList[lbAt];
+  const many = lbList.length > 1;
+  document.getElementById("lbCap").textContent =
+    many ? `${lbCaption}${lbCaption ? " · " : ""}${lbAt + 1} of ${lbList.length}` : lbCaption;
+  document.getElementById("lbPrev").hidden = !many;
+  document.getElementById("lbNext").hidden = !many;
+}
+function stepPhoto(by){
+  if(lbList.length < 2) return;
+  lbAt = (lbAt + by + lbList.length) % lbList.length;
+  paintPhotoView();
 }
 function closePhoto(){
   const box = document.getElementById("lightbox");
   if(box.hidden) return;
   box.classList.remove("on");
-  setTimeout(() => { box.hidden = true; document.getElementById("lbImg").removeAttribute("src"); }, 180);
+  setTimeout(() => { box.hidden = true; document.getElementById("lbImg").removeAttribute("src");
+                     lbList = []; lbAt = 0; }, 180);
 }
 document.getElementById("lightbox").addEventListener("click", closePhoto);
 document.getElementById("lbImg").addEventListener("click", e => e.stopPropagation());
+document.getElementById("lbPrev").addEventListener("click", e => { e.stopPropagation(); stepPhoto(-1); });
+document.getElementById("lbNext").addEventListener("click", e => { e.stopPropagation(); stepPhoto(1); });
+document.addEventListener("keydown", e => {
+  if(document.getElementById("lightbox").hidden) return;
+  if(e.key === "ArrowRight"){ e.preventDefault(); stepPhoto(1); }
+  if(e.key === "ArrowLeft"){ e.preventDefault(); stepPhoto(-1); }
+});
+(() => {                                  // a swipe on the phone
+  let x0 = null;
+  const box = document.getElementById("lightbox");
+  box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true});
+  box.addEventListener("touchend", e => {
+    if(x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(Math.abs(dx) > 45){ stepPhoto(dx < 0 ? 1 : -1); e.stopPropagation(); }
+  });
+})();
 
 /* ======================= rendering ======================= */
 function visibleItems(){
@@ -3566,8 +3773,10 @@ function itemRow(i){
   ].filter(Boolean).join(' <span class="sep">·</span> ');
   return `
   <article class="row" style="--h:${c.h||340}">
-    ${hasRealPhoto(i.photo)
-      ? `<img class="thumb" src="${i.photo}" alt="" loading="lazy">`
+    ${photosOf(i).length
+      ? `<div class="thumb-wrap"><img class="thumb" src="${photosOf(i)[0]}" alt="" loading="lazy"
+           data-look-photo="${i.id}">${photosOf(i).length > 1
+           ? `<span class="more">+${photosOf(i).length - 1}</span>` : ""}</div>`
       : `<div class="thumb"><span>${esc((i.name||"?").trim().charAt(0).toUpperCase())}</span></div>`}
     <div class="body">
       <div class="nm" dir="auto">${esc(i.name)}</div>
@@ -3886,15 +4095,25 @@ function openItem(id){
   document.getElementById("giftMore").hidden = !(it && it.gift);
   document.getElementById("fBy").value    = it ? it.by || "both" : (who === "gift" ? "gift" : who === "all" ? "both" : who);
   document.getElementById("fNotes").value = it ? it.notes || "" : "";
-  photoDraft = it ? (it.photo || null) : null;
-  paintPhoto();
+  photoDrafts = photosOf(it);
+  paintPhotos();
   dlgItem.showModal();
   setTimeout(() => document.getElementById("fName").focus(), 30);
 }
-function paintPhoto(){
-  const img = document.getElementById("fPhotoPrev"), clear = document.getElementById("btnPhotoClear");
-  if(photoDraft){ img.src = photoDraft; img.hidden = false; clear.hidden = false; }
-  else { img.removeAttribute("src"); img.hidden = true; clear.hidden = true; }
+function paintPhotos(){
+  const box = document.getElementById("fPhotos");
+  box.innerHTML = photoDrafts.map((p, n) => `
+    <div class="ph-cell">
+      <img src="${p}" alt="" data-ph-open="${n}">
+      <button class="ph-x" type="button" data-ph-del="${n}" aria-label="Remove this photo">✕</button>
+      ${n === 0 ? `<span class="ph-cover">COVER</span>`
+                : `<button class="ph-make" type="button" data-ph-cover="${n}">make cover</button>`}
+    </div>`).join("");
+  const btn = document.getElementById("btnPhoto");
+  btn.textContent = photoDrafts.length ? "Add another" : "Add photos";
+  btn.disabled = photoDrafts.length >= MAX_PHOTOS;
+  if(photoDrafts.length >= MAX_PHOTOS)
+    document.getElementById("photoSize").textContent = `That's ${MAX_PHOTOS} — remove one to add another.`;
 }
 function readForm(){
   const name = document.getElementById("fName").value.trim();
@@ -3928,7 +4147,7 @@ function readForm(){
     gift: document.getElementById("fGift").checked,
     giftFrom: document.getElementById("fGift").checked ? document.getElementById("fGiftFrom").value.trim() : "",
     notes: document.getElementById("fNotes").value.trim(),
-    photo: photoDraft
+    ...setPhotos({}, photoDrafts)
   };
 }
 function saveItem(keepOpen){
@@ -3939,7 +4158,7 @@ function saveItem(keepOpen){
   if(editingId){
     const it = S.items.find(x => x.id === editingId);
     // record a deliberate removal, so an empty photo is never mistaken for a gap
-    const cleared = hasRealPhoto(it.photo) && !data.photo ? true : (data.photo ? false : it.photoCleared);
+    const cleared = photosOf(it).length && !data.photo ? true : (data.photo ? false : it.photoCleared);
     Object.assign(it, data, {updatedAt: now, photoCleared: !!cleared});
   }else{
     S.items.push({id: uid(), createdAt: now, updatedAt: now, ...data});
@@ -3957,7 +4176,8 @@ function saveItem(keepOpen){
     document.getElementById("fGift").checked = false;
     document.getElementById("fGiftFrom").value = "";
     document.getElementById("giftMore").hidden = true;
-    photoDraft = null; paintPhoto();
+    photoDrafts = []; paintPhotos();
+    document.getElementById("photoSize").textContent = "Pick as many as you like, up to 8. Each one is shrunk so the list stays fast.";
     showNewRow("cat", false); showNewRow("sub", false); showNewRow("place", false); showNewRow("job", false);
     document.getElementById("fName").focus();
     toast("Saved. Next one…");
@@ -3967,9 +4187,34 @@ function saveItem(keepOpen){
   return true;
 }
 
-/* photo: shrink hard so the shared file stays small */
-function loadPhoto(file){
-  if(!file) return;
+/* photos: shrink each one hard so the shared file stays small */
+async function loadPhotos(files){
+  const list = [...(files || [])];
+  if(!list.length) return;
+  const room = MAX_PHOTOS - photoDrafts.length;
+  const take = list.slice(0, Math.max(0, room));
+  if(list.length > take.length) toast(`Only ${MAX_PHOTOS} photos fit on one entry.`);
+  const note = document.getElementById("photoSize");
+  let added = 0;
+  for(const f of take){
+    note.textContent = take.length > 1
+      ? `Shrinking photo ${added + 1} of ${take.length}…` : "Shrinking…";
+    try{
+      const out = await shrinkPhoto(f);
+      photoDrafts.push(out);
+      added++;
+      paintPhotos();
+    }catch(err){ toast("That image couldn't be read. Try a JPG or PNG."); }
+  }
+  const kb = Math.round(photoDrafts.reduce((n, p) => n + p.length, 0) * 0.75 / 1024);
+  note.textContent = photoDrafts.length
+    ? `${photoDrafts.length} photo${photoDrafts.length === 1 ? "" : "s"} · about ${kb} KB in all.`
+    : "Pick as many as you like, up to 8.";
+  paintPhotos();
+}
+function shrinkPhoto(file){
+ return new Promise((resolve, reject) => {
+  if(!file) return reject(new Error("no file"));
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
@@ -3995,16 +4240,14 @@ function loadPhoto(file){
           if(out.length <= CAP) break outer;
         }
       }
-      photoDraft = out;
-      paintPhoto();
-      const kb = Math.round(photoDraft.length * 0.75 / 1024);
-      document.getElementById("photoSize").textContent = `Compressed to about ${kb} KB.`;
+      resolve(out);
     };
-    img.onerror = () => toast("That image couldn't be read. Try a JPG or PNG.");
+    img.onerror = () => reject(new Error("bad image"));
     img.src = reader.result;
   };
-  reader.onerror = () => toast("That image couldn't be read. Try a JPG or PNG.");
+  reader.onerror = () => reject(new Error("unreadable"));
   reader.readAsDataURL(file);
+ });
 }
 
 /* ======================= category dialog ======================= */
@@ -4118,9 +4361,11 @@ async function copyOut(what, text){
 /* ======================= events ======================= */
 document.addEventListener("click", e => {
   const t = e.target;
-  if(t.matches("img.thumb")){                       // tap a photo to see it big
+  if(t.matches("img.thumb")){                       // tap a photo to see it big — and the rest behind it
     const row = t.closest(".row");
-    openPhoto(t.src, row ? (row.querySelector(".nm") || {}).textContent : "");
+    const it  = t.dataset.lookPhoto ? S.items.find(x => x.id === t.dataset.lookPhoto) : null;
+    openPhoto(it ? photosOf(it) : t.src, 0,
+              row ? (row.querySelector(".nm") || {}).textContent : "");
     return;
   }
   if(t.matches("[data-nostyle]")){
@@ -4268,11 +4513,18 @@ document.getElementById("dlgItem").addEventListener("click", e => {
 document.getElementById("formItem").addEventListener("submit", e => { e.preventDefault(); saveItem(false); });
 document.getElementById("btnSaveMore").addEventListener("click", () => saveItem(true));
 document.getElementById("btnPhoto").addEventListener("click", () => document.getElementById("fPhoto").click());
-document.getElementById("btnPhotoClear").addEventListener("click", () => { photoDraft = null; paintPhoto(); });
-document.getElementById("fPhotoPrev").addEventListener("click", () => {
-  openPhoto(photoDraft, document.getElementById("fName").value.trim());
+document.getElementById("fPhotos").addEventListener("click", e => {
+  const open = e.target.closest("[data-ph-open]");
+  if(open){ openPhoto(photoDrafts, Number(open.dataset.phOpen),
+                      document.getElementById("fName").value.trim()); return; }
+  const del = e.target.closest("[data-ph-del]");
+  if(del){ photoDrafts.splice(Number(del.dataset.phDel), 1); paintPhotos(); return; }
+  const cov = e.target.closest("[data-ph-cover]");
+  if(cov){ const n = Number(cov.dataset.phCover);
+           photoDrafts.unshift(photoDrafts.splice(n, 1)[0]); paintPhotos();
+           toast("That one is the cover now."); }
 });
-document.getElementById("fPhoto").addEventListener("change", e => { loadPhoto(e.target.files[0]); e.target.value = ""; });
+document.getElementById("fPhoto").addEventListener("change", e => { loadPhotos(e.target.files); e.target.value = ""; });
 document.getElementById("btnAddCat").addEventListener("click", () => {
   const el = document.getElementById("newCat"), name = el.value.trim();
   if(!name) return;
@@ -4530,6 +4782,18 @@ if(who && WHOLABEL[who]){                     // any view they chose, "Both of u
   openWho();
 }
 try{ setupIosApp(); }catch(err){}
+
+/* localStorage may have had to drop photographs to fit. IndexedDB kept the
+   whole thing, so fold it in — same newest-wins rule as the server's copy. */
+idbRead().then(kept => {
+  if(!kept || !kept.cats) return;
+  const before = JSON.stringify(S.items.map(i => [i.id, i.updatedAt, photosOf(i).length]));
+  S = merge(S, prune(kept));
+  if(JSON.stringify(S.items.map(i => [i.id, i.updatedAt, photosOf(i).length])) !== before){
+    render();
+    if(dbReady()) scheduleSave();          // anything it was still holding goes up
+  }
+}).catch(() => {});
 
 (async function boot(){
   if(!dbReady()){
