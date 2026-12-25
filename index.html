@@ -853,6 +853,8 @@ body.picking .row{cursor:pointer;grid-template-columns:22px 52px minmax(0,1fr) a
 @media (max-width:420px){ body.picking .row{grid-template-columns:22px 44px minmax(0,1fr) auto;gap:8px} }
 body.picking .row.on{outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft)}
 body.picking .row .acts{display:none}
+.group-head .guests{font-size:11px;padding:1px 7px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3);white-space:nowrap}
 .cat-block{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--surface-2);overflow:hidden}
 .cat-block > summary{
   display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none;
@@ -1433,7 +1435,11 @@ body.picking .row .acts{display:none}
     <h3 class="sec-title">Places</h3>
     <p class="hint" style="color:var(--ink-3);font-size:12px;margin:0 0 10px">
       Boxes, shelves, wherever things live. You pick one from a list when adding an item, then filter by it.
+      A place marked Bride only or Groom only shows in that view alone.
     </p>
+    <button class="btn" type="button" id="btnSortPlaces" style="margin:0 0 11px">
+      Work out whose each place is
+    </button>
     <div class="field">
       <div style="display:flex;gap:8px">
         <input id="newPlace" dir="auto" placeholder="e.g. Box 1">
@@ -1505,9 +1511,24 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.11";
+const VERSION = "3.12";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.12", d: "25 Dec 2026", notes: [
+    "A thing in two cupboards is counted once. A winter-and-spring pyjama belongs to the first cupboard you filed it in; the second still shows it — marked also in — so you find it from either, but only the first counts it.",
+    "So the room totals, the numbers down the side, What's in the wardrobe and Still to buy all add up to what you actually own and actually spent, instead of counting the same pyjama twice.",
+    "A cupboard that is showing something belonging elsewhere says so: +1 also here beside its count.",
+    "Nothing about adding changed — also in still puts a thing in up to three cupboards. Which one counts it is simply the first one, the one it is grouped under in the list."
+  ]},
+  {v: "3.11.2", d: "25 Dec 2026", notes: [
+    "A cupboard you add while in the Bride's view is now hers, and one added in the Groom's view is his — the same way places already worked. Added from any other view it is shared, and the menu beside it still changes that.",
+    "A new cupboard also goes to the end of your order instead of wherever the list happened to put it."
+  ]},
+  {v: "3.11.1", d: "25 Dec 2026", notes: [
+    "Every place you already had was Shared, so the Groom's view still listed all the Bride's boxes. There is now a Work out whose each place is button in Manage categories.",
+    "It reads what is actually kept in each box: everything in it bought by one of you makes it theirs, a mixture leaves it Shared, an empty one stays Shared.",
+    "It shows you the whole list of what it would change and alters nothing until you press Set them — and any of them can still be changed by hand afterwards."
+  ]},
   {v: "3.11", d: "25 Dec 2026", notes: [
     "Places belong to someone now, the same way cupboards already did. Each one in Manage categories has Shared · Bride only · Groom only beside it.",
     "So in the Groom's view he sees his own places and the shared ones, and none of the Bride's — and the same the other way round. The wider views still show every place.",
@@ -2244,6 +2265,13 @@ const liveCats = () => S.cats
   .sort((a, b) => a.k - b.k)
   .map(x => x.c);
 /* Writing the numbers back down from 0 keeps them tidy and leaves no gaps. */
+/* After the last one, counting a category that has no number of its own by
+   where it already sits — otherwise a new cupboard jumps to the top. */
+function nextCatOrd(){
+  const keys = S.cats.filter(c => !c.del)
+    .map((c, i) => typeof c.ord === "number" ? c.ord : 1000 + i);
+  return keys.length ? Math.max(...keys) + 1 : 0;
+}
 function renumberCats(){
   const now = Date.now();
   liveCats().forEach((c, i) => { if(c.ord !== i){ c.ord = i; c.updatedAt = now; } });
@@ -2394,6 +2422,12 @@ function paidByMe(i){
 }
 const itemIsMine = i => paidByMe(i) && (!asList(i.cats).length || asList(i.cats).some(catIsMine));
 const itemInCat  = (i, id) => asList(i.cats).includes(id);
+/* A thing can sit in more than one cupboard — a winter-and-spring pyjama lives
+   in both — but it was only bought once, so only the FIRST cupboard counts it.
+   The others still show it, marked "also in", so it is findable from either.
+   That is what keeps the room totals from adding up to more than you spent. */
+const homeCat    = i => asList(i.cats)[0] || "";
+const countsHere = (i, id) => homeCat(i) === id;
 const itemInSub  = (i, id) => asList(i.subs).includes(id);
 const catById   = id => S.cats.find(c => c.id === id);
 function money(n){
@@ -3430,7 +3464,7 @@ function barPanel(title, note, rows, fmt, cls){
 function countsTree(have){
   const tree = [];
   for(const c of myCats()){
-    const inCat = have.filter(i => asList(i.cats).includes(c.id));
+    const inCat = have.filter(i => countsHere(i, c.id));
     if(!inCat.length) continue;
     const subIds = new Set();
     for(const i of inCat) for(const sid of asList(i.subs)) subIds.add(sid);
@@ -3570,7 +3604,7 @@ function renderDash(){
 
   // spend per room
   const byCat = {};
-  for(const i of paidFor) for(const cid of new Set(asList(i.cats))) byCat[cid] = (byCat[cid] || 0) + lineTotal(i);
+  for(const i of paidFor) byCat[homeCat(i)] = (byCat[homeCat(i)] || 0) + lineTotal(i);
   const catRows = Object.entries(byCat).map(([id, v]) => {
     const c = catById(id);
     return {k: c ? c.name : "Uncategorised", v, h: c ? (c.h || 340) : 340,
@@ -3632,7 +3666,7 @@ function renderDash(){
   // rooms still untouched, and what is left to buy
   const emptyCats = myCats().filter(c => !have.some(i => asList(i.cats).includes(c.id)));
   const todoByCat = {};
-  for(const i of todo) for(const cid of new Set(asList(i.cats))) todoByCat[cid] = (todoByCat[cid] || 0) + 1;
+  for(const i of todo) todoByCat[homeCat(i)] = (todoByCat[homeCat(i)] || 0) + 1;
   const todoRows = Object.entries(todoByCat).map(([id, v]) => {
     const c = catById(id);
     return {k: c ? c.name : "Uncategorised", v, h: c ? (c.h || 340) : 340};
@@ -3905,16 +3939,21 @@ function renderRail(){
   const counts = {};
   const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked));
   const entries = {};
-  // the number beside a category is how many THINGS are in it, not how many lines
-  for(const i of mine) for(const cid of new Set(asList(i.cats))){
-    counts[cid]  = (counts[cid]  || 0) + (Number(i.qty) || 0);
-    entries[cid] = (entries[cid] || 0) + 1;
+  // the number beside a category is how many THINGS are in it, not how many
+  // lines — and each thing is counted once, in the cupboard it belongs to
+  const alsoIn = {};
+  for(const i of mine){
+    const home = homeCat(i);
+    counts[home]  = (counts[home]  || 0) + (Number(i.qty) || 0);
+    entries[home] = (entries[home] || 0) + 1;
+    for(const cid of new Set(asList(i.cats))) if(cid !== home) alsoIn[cid] = (alsoIn[cid] || 0) + 1;
   }
   const total = mine.reduce((n, i) => n + (Number(i.qty) || 0), 0);
   const cats = myCats();
   const tabs = cats.map(c => `
     <button class="tab" style="--h:${c.h||340}" data-cat="${c.id}" aria-current="${ui.cat===c.id}"
-      title="${entries[c.id]||0} entr${(entries[c.id]||0)===1?"y":"ies"} · ${counts[c.id]||0} pieces">
+      title="${entries[c.id]||0} entr${(entries[c.id]||0)===1?"y":"ies"} · ${counts[c.id]||0} pieces${
+        alsoIn[c.id] ? ` · ${alsoIn[c.id]} more shown here but counted in another cupboard` : ""}">
       <span class="bar"></span><span class="nm">${esc(c.name)}</span><span class="ct">${counts[c.id]||0}</span>
     </button>`).join("");
   document.getElementById("rail").innerHTML = `
@@ -4142,7 +4181,10 @@ function renderList(){
   el.innerHTML = html;
 }
 function groupBlock(c, list, bySub){
-  const owned  = list.filter(i => (i.status||"bought") !== "todo");
+  // things whose home is another cupboard are shown here but not counted here
+  const here   = list.filter(i => !c.id || countsHere(i, c.id));
+  const guests = list.length - here.length;
+  const owned  = here.filter(i => (i.status||"bought") !== "todo");
   const pieces = owned.reduce((n,i) => n + (Number(i.qty)||0), 0);
   const spent  = owned.reduce((n,i) => n + (Number(i.price)||0) * (Number(i.qty)||1), 0);
   let inner = "";
@@ -4165,7 +4207,8 @@ function groupBlock(c, list, bySub){
   return `<section class="group" style="--h:${c.h||340}">
     <div class="group-head">
       <h2>${esc(c.name)}</h2>
-      <span class="meta">${list.length} ${list.length===1?"entry":"entries"} · ${pieces} pcs${spent ? ` · ${money(spent)} ${esc(S.currency||"")}` : ""}</span>
+      <span class="meta">${here.length} ${here.length===1?"entry":"entries"} · ${pieces} pcs${spent ? ` · ${money(spent)} ${esc(S.currency||"")}` : ""}${
+        guests ? ` <span class="guests" title="Shown here as well, but counted in the cupboard they belong to">+${guests} also here</span>` : ""}</span>
     </div>${inner}</section>`;
 }
 
@@ -4273,7 +4316,11 @@ function fillPlaceSelect(placeId){
 }
 const HUES = [262,212,190,28,42,222,292,332,206,12,344,150,96,56,320,80,320,132];
 function createCategory(name){
-  const cat = {id: uid(), name, h: HUES[S.cats.length % HUES.length], subs: [], updatedAt: Date.now()};
+  // made while in the Bride's or the Groom's view, it is theirs; anywhere else
+  // it is shared — the same rule the places follow
+  const cat = {id: uid(), name, h: HUES[S.cats.length % HUES.length], subs: [],
+               who: personal() ? who : "both",
+               ord: nextCatOrd(), updatedAt: Date.now()};
   S.cats.push(cat);
   scheduleSave();
   return cat;
@@ -4918,6 +4965,46 @@ document.getElementById("btnAddPlace").addEventListener("click", () => {
 });
 document.getElementById("newPlace").addEventListener("keydown", e => {
   if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnAddPlace").click(); }
+});
+/* Every place she already had is Shared, which means the Groom's view lists
+   all of the Bride's boxes. Rather than make her set eight of them by hand,
+   this reads what is actually in each one: everything in it bought by one of
+   them makes it theirs, a mixture leaves it Shared. It shows the whole list
+   first and changes nothing until she says yes. */
+function placeOwners(){
+  const out = [];
+  for(const p of allPlaces()){
+    const inIt = liveItems().filter(i => !i.del && i.placeId === p.id);
+    const buyers = new Set(inIt.map(i => i.by || "both"));
+    let want = "both";
+    if(inIt.length && buyers.size === 1){
+      const only = [...buyers][0];
+      if(only === "bride" || only === "groom") want = only;
+    }
+    out.push({p, want, n: inIt.length, now: p.who || "both"});
+  }
+  return out;
+}
+document.getElementById("btnSortPlaces").addEventListener("click", async () => {
+  const rows = placeOwners();
+  const changing = rows.filter(r => r.want !== r.now);
+  if(!changing.length){ toast("Each place already says whose it is."); return; }
+  const WORD = {both: "Shared", bride: "Bride only", groom: "Groom only"};
+  const body = `<p style="margin:0 0 10px">Going by what is actually kept in each one:</p>
+    <ul style="margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:5px">
+      ${changing.map(r => `<li><b>${esc(r.p.name)}</b> → ${WORD[r.want]}
+        <span style="color:var(--ink-3)">(${r.n} ${r.n === 1 ? "entry" : "entries"} in it${
+          r.want === "both" ? ", bought by both of you" : ""})</span></li>`).join("")}
+    </ul>
+    <p style="margin:0;color:var(--ink-3);font-size:12.5px">An empty place stays Shared.
+      You can change any of them afterwards with the menu beside it.</p>`;
+  if(!await askConfirm("Set whose each place is?", body, "Set them")) return;
+  const now = Date.now();
+  for(const r of changing){ r.p.who = r.want; r.p.updatedAt = now; }
+  scheduleSave();
+  renderPlaces();
+  render();
+  toast(`${changing.length} place${changing.length === 1 ? "" : "s"} sorted.`);
 });
 document.getElementById("placeManage").addEventListener("change", e => {
   const t = e.target;
