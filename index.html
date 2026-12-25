@@ -589,59 +589,67 @@ dialog > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .pill.gift{background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent);border-color:color-mix(in srgb, var(--accent) 32%, transparent)}
 #dlgWard{width:min(880px,calc(100vw - 24px))}
 #dlgWard .dlg-head h2{flex:1}
-.drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px;margin-top:8px}
-.drawer{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px;cursor:pointer;
-  font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .12s}
-.drawer:hover{transform:translateY(-2px);border-color:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
-.dr-peek{display:flex;margin-bottom:8px;height:62px}
-.dr-peek img,.dr-peek i{width:44px;height:62px;border-radius:8px;object-fit:cover;border:2px solid var(--surface);
-  background:var(--surface-2);margin-left:-13px;display:flex;align-items:center;justify-content:center;
-  font-style:normal;font-family:var(--f-display);color:var(--ink-3);font-size:17px}
-.dr-peek img:first-child,.dr-peek i:first-child{margin-left:0}
-.dr-name{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
-.dr-sub{font-size:11px;color:var(--ink-3)}
-.dr-n{font-size:11px;color:var(--ink-3);font-family:var(--f-mono);margin-top:3px}
-.dr-mk{font-size:11px;color:var(--accent);margin-top:2px}
+/* ---------- the wardrobe: one row style, one shelf style, nothing else ---------- */
+.cups{display:flex;flex-direction:column;gap:7px}
 .cupline{
-  display:flex;align-items:center;gap:10px;padding:11px 14px;margin-bottom:7px;cursor:pointer;
-  border:1px solid var(--line);border-radius:13px;background:var(--surface);transition:border-color .18s;
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);
+  font:inherit;color:var(--ink);
 }
 .cupline:hover{border-color:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
-.cupline .dot{width:9px;height:9px;border-radius:3px;flex:none;background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
-.cupline b{font-size:14px;flex:none}
-.cupline span:last-child{font-size:11.5px;color:var(--ink-3);margin-left:auto;text-align:right}
-.unread{
-  border:1px solid var(--accent);border-radius:14px;padding:13px 15px;margin:4px 0 16px;
-  background:var(--accent-soft);display:flex;flex-direction:column;gap:5px;
-}
-.unread b{font-size:13.5px;color:var(--accent-2)}
-.unread span{font-size:12px;color:var(--ink-2);line-height:1.55}
-.unread-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
-.unread-row .btn{font-size:12px;padding:6px 12px}
-.kindpick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.kindpick button{font-family:inherit;font-size:12px;padding:7px 13px;border-radius:999px;cursor:pointer;
-  border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
-.kindpick button:hover{border-color:var(--accent);color:var(--accent)}
-.ward-sum{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
-.ward-sum span{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:12.5px;color:var(--ink-2)}
-.ward-sum b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
-.shelf{margin-bottom:20px}
-.shelf h4{margin:0 0 9px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
-  display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:7px}
-.shelf h4 b{color:var(--ink);font-size:13px;letter-spacing:0}
-.shelf h4 i{font-style:normal;text-transform:none;letter-spacing:0;font-size:11px;margin-left:auto}
-.shelf-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.wp{margin:0;width:92px;flex:none}
-.wp img,.wp.noimg > span{width:92px;height:112px;border-radius:11px;object-fit:cover;background:var(--surface-2);
-  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:zoom-in;
-  font-family:var(--f-display);font-size:26px;color:var(--ink-3)}
-.wp figcaption{font-size:10.5px;color:var(--ink-3);margin-top:4px;line-height:1.3;overflow-wrap:anywhere}
+.cupline .dot{width:9px;height:9px;border-radius:3px;flex:none;
+  background:hsl(var(--h,340) var(--bar-s) var(--bar-l))}
+.cupline b{font-size:14.5px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupline .cup-n{font-size:11.5px;color:var(--ink-3);margin-left:auto;white-space:nowrap}
+.cupline .chev{color:var(--ink-3);font-size:17px;line-height:1;flex:none}
+.wsum{margin:0 0 16px;font-size:12.5px;color:var(--ink-3)}
+.wsec{margin-bottom:20px}
+.wsec h4{margin:0 0 9px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);display:flex;align-items:center;gap:8px;font-weight:700}
+.wsec h4 b{color:var(--ink);font-size:12.5px;letter-spacing:0;
+  background:var(--surface-2);border-radius:999px;padding:1px 8px}
+.wsec h4 i{font-style:normal;text-transform:none;letter-spacing:0;font-size:11px;
+  color:var(--ink-3);margin-left:auto;font-weight:500}
+.wrow{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.wp{margin:0;width:78px;flex:none;scroll-snap-align:start}
+.wp img,.wp.noimg > span{width:78px;height:96px;border-radius:10px;object-fit:cover;
+  background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center}
+.wp.noimg > span{font-family:var(--f-display);font-size:21px;color:var(--ink-3)}
+.wp figcaption{font-size:10px;color:var(--ink-3);margin-top:4px;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wp figcaption b{color:var(--ink-2)}
-.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
-.combo{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface)}
-.combo-pair{display:flex;gap:8px;justify-content:center}
-.combo .btn{width:100%;justify-content:center;margin-top:9px;font-size:12px;padding:6px 10px}
-.combo .btn:disabled{opacity:.55;cursor:default}
+/* a look or a pair: its pieces overlapped into one tile the size of a piece */
+.wp .stack{display:flex;width:78px;height:96px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:var(--surface-2)}
+.wp .stack img,.wp .stack i{flex:1;min-width:0;object-fit:cover;height:100%;
+  display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--ink-3);
+  border-right:1px solid var(--surface)}
+.wp .stack > :last-child{border-right:0}
+.wp.look{cursor:pointer}
+.wp.look .stack{border-color:var(--accent)}
+.wp.pair .pair-acts{display:flex;gap:4px;margin-top:5px}
+.wp.pair .pair-acts button{
+  flex:1;font:inherit;font-size:10.5px;font-weight:600;padding:4px 0;cursor:pointer;
+  border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink-2);
+}
+.wp.pair .pair-acts button:first-child:hover{border-color:var(--accent);color:var(--accent-2)}
+.wp.pair .pair-acts button:last-child{flex:0 0 26px;color:var(--ink-3)}
+.wp.pair .pair-acts button:last-child:hover{color:var(--crit);border-color:var(--crit)}
+.wsec.fold{border:1px solid var(--line);border-radius:13px;padding:0 13px}
+.wsec.fold > summary{cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;
+  font-weight:600;color:var(--ink-2)}
+.wsec.fold > summary::-webkit-details-marker{display:none}
+.wsec.fold > summary::before{content:"▸ ";color:var(--ink-3);font-size:10px}
+.wsec.fold[open] > summary::before{content:"▾ "}
+.wsec.fold .wsec:last-child{margin-bottom:14px}
+.unread{border:1px solid var(--line-2);border-radius:13px;background:var(--surface-2);
+  padding:0 13px;margin-bottom:14px}
+.unread > summary{cursor:pointer;list-style:none;padding:11px 0;font-size:12.5px;color:var(--ink-2)}
+.unread > summary::-webkit-details-marker{display:none}
+.unread > summary::before{content:"▸ ";color:var(--ink-3);font-size:10px}
+.unread[open] > summary::before{content:"▾ "}
+.unread-row{display:flex;gap:7px;flex-wrap:wrap;padding-bottom:12px}
+.unread-row .btn{font-size:12px;padding:6px 12px}
 #dlgWard,#dlgLook{width:min(760px,calc(100vw - 24px))}
 .looks{display:flex;flex-direction:column;gap:14px;margin-top:6px}
 .look{border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--surface)}
@@ -1280,6 +1288,7 @@ body.dragging-row *{cursor:grabbing!important}
     <button class="btn" type="button" id="looksCopy">Copy my wardrobe for Claude</button>
     <button class="btn" type="button" id="looksPaste">Paste looks from Claude</button>
     <span class="spacer"></span>
+    <button class="btn" type="button" id="unskipAll" hidden>Bring back hidden suggestions</button>
     <button class="btn primary" type="button" id="looksNew">＋ New look</button>
     <button class="btn" type="button" data-close>Done</button>
   </div>
@@ -1531,9 +1540,17 @@ const BUYER  = {both:"Both of us", bride:"Bride", groom:"Groom", gift:"Gift", fa
 const LSKEY  = "gehaz-ledger-v1";
 /* Bumped every time a new file is published — check it after an upload to
    confirm you're looking at the new version and not a cached old one. */
-const VERSION = "3.14";
+const VERSION = "3.15";
 const SEENKEY = "gehaz-seen-version";
 const CHANGELOG = [
+  {v: "3.15", d: "25 Dec 2026", notes: [
+    "The wardrobe is rebuilt plain. Three levels and nothing else: a list of cupboards, one cupboard, one drawer. Every row looks the same and every shelf looks the same.",
+    "A suggestion you don't like has an ✕ — press it and it never comes back. Bring back hidden suggestions at the bottom undoes the lot if you change your mind.",
+    "Keep puts a pair on the Ready to wear shelf, where it sits as one small tile beside the sets you bought whole — the same size as a piece, not a card of its own.",
+    "Your looks no longer has its own block on the front page; a look lives on the shelf of the cupboard it came from. Tap it to open, rename or delete it.",
+    "Everything in here, piece by piece is folded away at the bottom of a cupboard, so the front of it is what you can wear rather than an inventory.",
+    "Tiles are smaller and the boxed summary is one quiet line."
+  ]},
   {v: "3.14", d: "25 Dec 2026", notes: [
     "Styling and the wardrobe are one screen. The menu entry is now The wardrobe & looks, and your saved looks sit at the top of it, above the drawers. ＋ New look, Copy my wardrobe and Paste looks are along the bottom where they always were.",
     "Every saved look has a Delete on it now — two presses, like everything else that removes something — instead of having to open it first.",
@@ -2449,11 +2466,32 @@ const needsAnything = i => openJobs(i).length > 0;
 /* A look belongs to one view. The bride's looks are hers; the groom's are his;
    nothing crosses over, the same way the categories don't. */
 const liveLooks  = () => (S.looks || []).filter(l => !l.del);
-const looksHere  = () => liveLooks().filter(l => (l.who || "both") === (who === "all" ? "both" : who))
+const looksHere  = () => liveLooks().filter(l => l.kind !== "skip" &&
+                                    (l.who || "both") === (who === "all" ? "both" : who))
                                     .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 const lookPieces = l => (l.items || []).map(id => S.items.find(x => x.id === id && !x.del)).filter(Boolean);
 /* A suggestion she has already kept shouldn't be offered again as if it were
    new — and pressing it a second time is how she takes it back out. */
+/* A pair she has waved away is remembered as a quiet entry alongside the looks,
+   so it travels between devices without the database needing anything new. */
+const pairKey = (a, b) => [a, b].sort().join("|");
+const skipList = () => (S.looks || []).filter(l => l.kind === "skip" && !l.del);
+const skipped = (a, b) => skipList().some(l => l.pair === pairKey(a, b) &&
+  (l.who || "both") === (who === "all" ? "both" : who));
+function skipPair(a, b){
+  S.looks = (S.looks || []).concat([{
+    id: uid(), kind: "skip", who: who === "all" ? "both" : who,
+    pair: pairKey(a, b), name: "", items: [], updatedAt: Date.now()
+  }]);
+  scheduleSave();
+}
+function unskipAll(){
+  const now = Date.now();
+  let n = 0;
+  for(const l of skipList()){ l.del = true; l.updatedAt = now; n++; }
+  if(n) scheduleSave();
+  return n;
+}
 function lookForPair(a, b){
   const want = [a, b].sort().join("|");
   return looksHere().find(l => (l.items || []).slice().sort().join("|") === want) || null;
@@ -2650,13 +2688,60 @@ function piecePhoto(i, big){
   </figure>`;
 }
 
-function shelf(title, list, note){
+/* ---------- the wardrobe, kept plain ----------
+   Three levels and nothing else: the cupboards, then one cupboard, then one
+   drawer. Everything on a level looks the same, so there is nothing to decode.
+   Looks live inside the cupboard they are made from, not on the front page. */
+function shelf(title, list, note, cls){
   if(!list.length) return "";
-  const why = [...new Set(list.map(roleSource))];
-  return `<div class="shelf">
-    <h4>${esc(title)} <b>${list.length}</b><i>${esc(note || why.join(" · "))}</i></h4>
-    <div class="shelf-row">${list.map(i => piecePhoto(i)).join("")}</div>
-  </div>`;
+  return `<section class="wsec ${cls || ""}">
+    <h4>${esc(title)}<b>${list.length}</b>${note ? `<i>${esc(note)}</i>` : ""}</h4>
+    <div class="wrow">${list.map(piecePhoto).join("")}</div>
+  </section>`;
+}
+/* Bought as one thing, or put together by her and kept — both are something
+   she can wear as it stands, so they sit on the same shelf. */
+function readyShelf(pool){
+  const ids = new Set((pool || []).map(i => i.id));
+  const looks = looksHere().filter(l => (l.items || []).length &&
+    (l.items || []).every(id => ids.has(id)));
+  const bought = (pool || []).filter(i => ["set", "dress"].includes(roleOf(i)));
+  if(!looks.length && !bought.length) return "";
+  return `<section class="wsec">
+    <h4>Ready to wear<b>${bought.length + looks.length}</b></h4>
+    <div class="wrow">
+      ${bought.map(piecePhoto).join("")}
+      ${looks.map(l => {
+        const pcs = lookPieces(l);
+        return `<figure class="wp look" data-look-open="${l.id}" title="${esc(l.name)}">
+          <span class="stack">${pcs.slice(0, 3).map(i => hasRealPhoto(i.photo)
+            ? `<img src="${photosOf(i)[0]}" alt="" loading="lazy">`
+            : `<i>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</i>`).join("")}</span>
+          <figcaption dir="auto">${esc(l.name)}</figcaption>
+        </figure>`;
+      }).join("")}
+    </div>
+  </section>`;
+}
+/* Pairs she has not kept and has not waved away. */
+function suggestShelf(ways){
+  const live = (ways || []).filter(([t, b]) => !lookForPair(t.id, b.id) && !skipped(t.id, b.id));
+  if(!live.length) return "";
+  suggestShelf._live = live;
+  return `<section class="wsec">
+    <h4>Could go together<b>${live.length}</b>${live.length > COMBO_SHOW
+      ? `<i>first ${COMBO_SHOW}</i>` : ""}</h4>
+    <div class="wrow">${live.slice(0, COMBO_SHOW).map(([t, bm], n) => `
+      <figure class="wp pair">
+        <span class="stack">${[t, bm].map(i => hasRealPhoto(i.photo)
+          ? `<img src="${photosOf(i)[0]}" alt="" loading="lazy">`
+          : `<i>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</i>`).join("")}</span>
+        <span class="pair-acts">
+          <button type="button" data-keep="${n}" title="Keep this one">Keep</button>
+          <button type="button" data-skip="${n}" title="Don't show this again" aria-label="Hide this suggestion">✕</button>
+        </span>
+      </figure>`).join("")}</div>
+  </section>`;
 }
 
 let openDrawer = null, openCupboard = null;
@@ -2664,129 +2749,86 @@ const COMBO_SHOW = 24;
 
 function renderWardrobe(){
   const body = document.getElementById("wardBody");
+  document.getElementById("unskipAll").hidden = !skipList().length;
   const all = drawers();
+  const back = document.getElementById("wardBack");
 
+  /* ---- the cupboards ---- */
   if(!openDrawer && !openCupboard){
     document.getElementById("wardTitle").textContent =
-      `Wardrobe & looks · ${who === "all" ? "everything" : WHOLABEL[who]}`;
-    document.getElementById("wardBack").hidden = true;
-    const unread = all.filter(d => d.id !== "__loose" && !d.kind
+      `Wardrobe · ${who === "all" ? "everything" : WHOLABEL[who]}`;
+    back.hidden = true;
+    const cups = cupboards();
+    const unread = all.filter(d => !String(d.id).startsWith("__loose") && !d.kind
       && d.items.some(i => !i.role && !guessRole(i.name)));
-    body.innerHTML = looksBlock() + (all.length
-      ? `<h3 class="ward-h">The wardrobe</h3>
-         <p class="note">Every drawer is one of your own subcategories, read as it is right now — rename one
-         and this follows. Open a drawer to see what's in it and what it makes.</p>
-         ${unread.length ? `<div class="unread">
-            <b>${unread.length} drawer${unread.length === 1 ? "" : "s"} I couldn't read.</b>
-            <span>I work out what a drawer holds from its name. These ones didn't say, so nothing in them
-            can be paired up yet — one tap each.</span>
+    body.innerHTML = cups.length
+      ? `${unread.length ? `<details class="unread">
+            <summary>${unread.length} drawer${unread.length === 1 ? "" : "s"} I couldn't read — nothing in ${
+              unread.length === 1 ? "it" : "them"} can be paired up yet</summary>
             <div class="unread-row">${unread.map(d => `
               <button class="btn" type="button" data-setkind="${esc(d.id)}">${esc(d.name)}</button>`).join("")}</div>
-         </div>` : ""}
-         ${cupboards().filter(c => c.items.length).map(c => `
-            <div class="cupline" data-cup="${c.id}" style="--h:${c.h}">
+         </details>` : ""}
+         <div class="cups">${cups.map(c => {
+            const ready = c.whole.length + looksHere().filter(l => (l.items || []).length &&
+              (l.items || []).every(id => c.items.some(i => i.id === id))).length;
+            return `<button class="cupline" type="button" data-cup="${c.id}" style="--h:${c.h}">
               <span class="dot"></span>
-              <b>${esc(c.name)}</b>
-              <span>${[
-                c.ways.length ? `${c.ways.length} look${c.ways.length === 1 ? "" : "s"} across its drawers` : "",
-                c.whole.length ? `${c.whole.length} ready to wear` : "",
-                (!c.ways.length && !c.whole.length)
-                  ? `${c.items.length} piece${c.items.length === 1 ? "" : "s"} · ${
-                      c.tops.length && !c.bots.length ? "no bottoms in here to pair them with"
-                      : c.bots.length && !c.tops.length ? "no tops in here to pair them with"
-                      : "nothing to pair up yet"}` : ""
-              ].filter(Boolean).join(" · ")}</span>
-            </div>`).join("")}
-         <div class="drawers">${all.map(d => {
-            const p = drawerParts(d.items);
-            const cup = cupboards().find(c => c.name === d.cat);
-            const peek = d.items.slice(0, 4);
-            return `<button class="drawer" type="button" style="--h:${d.h}" data-drawer="${esc(d.id)}">
-              <span class="dr-peek">${peek.map(i => hasRealPhoto(i.photo)
-                ? `<img src="${i.photo}" alt="" loading="lazy">`
-                : `<i>${esc((i.name||"?").trim().charAt(0).toUpperCase())}</i>`).join("")}</span>
-              <span class="dr-name" dir="auto">${esc(d.name)}</span>
-              <span class="dr-sub">${esc(d.cat)}</span>
-              <span class="dr-n">${d.items.length} entr${d.items.length === 1 ? "y" : "ies"}</span>
-              <span class="dr-mk">${
-                p.ways ? `${p.ways} look${p.ways === 1 ? "" : "s"} inside it`
-                : p.setPieces ? `${p.setPieces} ready to wear`
-                : cup && cup.ways.length ? `pairs up inside ${esc(cup.name)}`
-                : "nothing to pair with yet"}</span>
+              <b dir="auto">${esc(c.name)}</b>
+              <span class="cup-n">${c.items.length} piece${c.items.length === 1 ? "" : "s"}${
+                ready ? ` · ${ready} ready` : ""}${
+                c.ways.length ? ` · ${c.ways.length} to try` : ""}</span>
+              <span class="chev">›</span>
             </button>`;
           }).join("")}</div>`
-      : `<h3 class="ward-h">The wardrobe</h3>
-         <p class="empty-note">Nothing to hang up yet — once entries sit in subcategories, each one becomes a drawer here.</p>`);
+      : `<p class="empty-note">Nothing hanging up yet. Add some clothes and they appear here.</p>`;
     return;
   }
 
+  /* ---- one cupboard ---- */
   if(openCupboard){
     const c = cupboards().find(x => x.id === openCupboard);
     if(!c){ openCupboard = null; return renderWardrobe(); }
     document.getElementById("wardTitle").textContent = c.name;
-    document.getElementById("wardBack").hidden = false;
+    back.hidden = false;
     renderWardrobe._combos = c.ways;
-    body.innerHTML = `
-      <div class="ward-sum">
-        ${c.whole.length ? `<span><b>${c.whole.length}</b> ready to wear</span>` : ""}
-        ${c.ways.length ? `<span><b>${c.tops.length}</b> tops × <b>${c.bots.length}</b> bottoms = <b>${c.ways.length}</b> looks</span>` : ""}
-        <span><b>${c.items.length}</b> pieces in all</span>
-      </div>
-      <p class="note">Everything in this cupboard can meet everything else in it, whichever drawer it
-      sits in — and nothing outside it. Summer and winter are kept apart.</p>
-      ${savedShelf(c.items)}
-      ${shelf("Ready to wear", c.whole, "bought as one thing")}
-      ${shelf("Tops", c.tops)}
-      ${shelf("Bottoms", c.bots)}
-      ${c.ways.length ? `
-        <div class="shelf">
-          <h4>Put together <b>${c.ways.length}</b>${c.ways.length > COMBO_SHOW ? `<i>showing the first ${COMBO_SHOW}</i>` : ""}</h4>
-          <div class="combos">${c.ways.slice(0, COMBO_SHOW).map(([t, bm], n) => `
-            <div class="combo">
-              <div class="combo-pair">${piecePhoto(t)}${piecePhoto(bm)}</div>
-              ${(sv => `<button class="btn${sv ? " saved" : ""}" type="button" data-combo="${n}"
-                 title="${sv ? "Saved — press to take it out again" : "Keep this one"}">${
-                 sv ? "Saved ✓" : "Save as a look"}</button>`)(lookForPair(t.id, bm.id))}
-            </div>`).join("")}</div>
-        </div>` : ""}`;
+    const mine = all.filter(d => d.cat === c.name);
+    body.innerHTML =
+      `<p class="wsum">${c.items.length} piece${c.items.length === 1 ? "" : "s"} · ${
+        c.tops.length} top${c.tops.length === 1 ? "" : "s"} · ${
+        c.bots.length} bottom${c.bots.length === 1 ? "" : "s"}</p>` +
+      readyShelf(c.items) +
+      suggestShelf(c.ways) +
+      (mine.length > 1 ? `<section class="wsec">
+        <h4>Drawers<b>${mine.length}</b></h4>
+        <div class="cups">${mine.map(d => `
+          <button class="cupline" type="button" data-drawer="${esc(d.id)}" style="--h:${d.h}">
+            <span class="dot"></span><b dir="auto">${esc(d.name)}</b>
+            <span class="cup-n">${d.items.length}</span><span class="chev">›</span>
+          </button>`).join("")}</div>
+      </section>` : "") +
+      `<details class="wsec fold"><summary>Everything in here, piece by piece</summary>
+        ${shelf("Tops", c.tops)}${shelf("Bottoms", c.bots)}
+        ${shelf("Other", c.items.filter(i => !["top","bottom","set","dress"].includes(roleOf(i))))}
+      </details>`;
     return;
   }
 
+  /* ---- one drawer ---- */
   const d = all.find(x => x.id === openDrawer);
   if(!d){ openDrawer = null; return renderWardrobe(); }
   const p = drawerParts(d.items);
   document.getElementById("wardTitle").textContent = d.name;
-  document.getElementById("wardBack").hidden = false;
-
+  back.hidden = false;
   const combos = [];
   for(const t of p.tops) for(const bm of p.bottoms) combos.push([t, bm]);
-
-  body.innerHTML = `
-    <div class="ward-sum">
-      ${p.setPieces ? `<span><b>${p.setPieces}</b> ready to wear</span>` : ""}
-      ${p.ways ? `<span><b>${p.tops.length}</b> tops × <b>${p.bottoms.length}</b> bottoms = <b>${p.ways}</b> ways</span>` : ""}
-      ${!p.setPieces && !p.ways ? `<span>${d.items.length} pieces</span>` : ""}
-    </div>
-    ${shelf("Ready to wear", p.sets, "bought as one thing")}
-    ${shelf("Tops", p.tops)}
-    ${shelf("Bottoms", p.bottoms)}
-    ${savedShelf(d.items)}
-    ${shelf("Everything else in this drawer", p.rest)}
-    ${combos.length ? `
-      <div class="shelf">
-        <h4>Put together <b>${combos.length}</b>${combos.length > COMBO_SHOW ? `<i>showing the first ${COMBO_SHOW}</i>` : ""}</h4>
-        <div class="combos">${combos.slice(0, COMBO_SHOW).map(([t, bm], n) => `
-          <div class="combo">
-            <div class="combo-pair">${piecePhoto(t)}${piecePhoto(bm)}</div>
-            ${(sv => `<button class="btn${sv ? " saved" : ""}" type="button" data-combo="${n}"
-               title="${sv ? "Saved — press to take it out again" : "Keep this one"}">${
-               sv ? "Saved ✓" : "Save as a look"}</button>`)(lookForPair(t.id, bm.id))}
-          </div>`).join("")}</div>
-      </div>` : ""}
-    ${p.tops.length && !p.bottoms.length ? `<p class="empty-note">All tops and no bottoms in this drawer — nothing to pair them with yet.</p>` : ""}
-    ${!p.tops.length && p.bottoms.length ? `<p class="empty-note">All bottoms and no tops in this drawer yet.</p>` : ""}
-    ${!p.tops.length && !p.bottoms.length && !p.sets.length ? `<p class="empty-note">Nothing here is marked as a top, a bottom or a whole set, so there is nothing to pair. Open an entry and set <b>Kind of piece</b> — or let Claude set them all at once from Styling.</p>` : ""}`;
   renderWardrobe._combos = combos;
+  body.innerHTML =
+    `<p class="wsum">${d.cat ? esc(d.cat) + " · " : ""}${d.items.length} piece${
+      d.items.length === 1 ? "" : "s"}</p>` +
+    readyShelf(d.items) +
+    suggestShelf(combos) +
+    shelf("Tops", p.tops) + shelf("Bottoms", p.bottoms) +
+    shelf("Everything else", p.rest);
 }
 
 function openWardrobe(){
@@ -2845,31 +2887,28 @@ document.getElementById("wardBody").addEventListener("click", e => {
   const dr = e.target.closest("[data-drawer]");
   if(dr){ openDrawer = dr.dataset.drawer; openCupboard = null; renderWardrobe();
           document.getElementById("wardBody").scrollTop = 0; return; }
-  const us = e.target.closest("[data-unsave]");
-  if(us){
-    const l = (S.looks || []).find(x => x.id === us.dataset.unsave);
-    if(l){ removeLook(l.id); renderWardrobe(); toast(`“${l.name}” taken out.`); }
-    return;
-  }
-  const cb = e.target.closest("[data-combo]");
-  if(cb){
-    const pair = (renderWardrobe._combos || [])[Number(cb.dataset.combo)];
+  const lo = e.target.closest("[data-look-open]");
+  if(lo){ openLook(lo.dataset.lookOpen); return; }
+  const kp2 = e.target.closest("[data-keep]");
+  if(kp2){
+    const pair = (suggestShelf._live || [])[Number(kp2.dataset.keep)];
     if(!pair) return;
-    const already = lookForPair(pair[0].id, pair[1].id);
-    if(already){                                  // she pressed a saved one: take it out
-      removeLook(already.id);
-      renderWardrobe();
-      toast("Taken out of your saved looks.");
-      return;
-    }
     S.looks = (S.looks || []).concat([{
       id: uid(), who: who === "all" ? "both" : who,
       name: `${pair[0].name} + ${pair[1].name}`, occasion: "", season: "",
       items: [pair[0].id, pair[1].id], note: "", updatedAt: Date.now()
     }]);
-    scheduleSave();
+    scheduleSave(); renderWardrobe();
+    toast("Kept — it's on the Ready to wear shelf.");
+    return;
+  }
+  const sp = e.target.closest("[data-skip]");
+  if(sp){
+    const pair = (suggestShelf._live || [])[Number(sp.dataset.skip)];
+    if(!pair) return;
+    skipPair(pair[0].id, pair[1].id);
     renderWardrobe();
-    toast("Saved — it's in Styling, and on the Ready to wear shelf.");
+    toast("Won't suggest that one again.");
     return;
   }
   const ph = e.target.closest("[data-look-photo]");
@@ -2886,64 +2925,6 @@ document.getElementById("wardBack").addEventListener("click", () => {
    front of it — and show them back with the pieces' own photographs. So there
    are two doors in: build one by hand, or paste a set that Claude wrote. */
 
-/* Looks she has kept, made from things on this shelf — ready to wear in the
-   same sense a bought set is, just put together by her instead of a shop. */
-function savedShelf(pool){
-  const ids = new Set((pool || []).map(i => i.id));
-  const mine = looksHere().filter(l => (l.items || []).length && (l.items || []).every(id => ids.has(id)));
-  if(!mine.length) return "";
-  return `<div class="shelf saved-shelf">
-    <h4>Looks you saved <b>${mine.length}</b><i>ready to wear</i></h4>
-    <div class="combos">${mine.map(l => {
-      const pcs = lookPieces(l);
-      return `<div class="combo">
-        <div class="combo-pair">${pcs.map(piecePhoto).join("")}</div>
-        <span class="combo-name" dir="auto">${esc(l.name)}</span>
-        <button class="btn saved" type="button" data-unsave="${l.id}"
-          title="Take this one out">Saved ✓</button>
-      </div>`;
-    }).join("")}</div>
-  </div>`;
-}
-function lookCard(l){
-  const pcs = lookPieces(l);
-  const missing = (l.items || []).length - pcs.length;
-  return `<div class="look" data-look="${l.id}">
-    <div class="look-top">
-      <b dir="auto">${esc(l.name)}</b>
-      <span class="look-tags">${[l.occasion, l.season].filter(Boolean).map(t => `<i>${esc(t)}</i>`).join("")}</span>
-      <button class="btn icon" type="button" data-look-edit="${l.id}" aria-label="Edit ${esc(l.name)}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3z"/></svg></button>
-      <button class="kill" type="button" data-look-del="${l.id}">Delete</button>
-    </div>
-    <div class="look-strip">
-      ${pcs.map(i => `<figure${hasRealPhoto(i.photo) ? "" : ' class="noimg"'}>
-          ${hasRealPhoto(i.photo)
-            ? `<img src="${photosOf(i)[0]}" alt="" loading="lazy" data-look-photo="${i.id}">`
-            : `<span>${esc((i.name || "?").trim().charAt(0).toUpperCase())}</span>`}
-          <figcaption dir="auto">${esc(i.name)}</figcaption>
-        </figure>`).join("")}
-      ${pcs.length ? "" : `<p class="empty-note">Nothing picked yet.</p>`}
-    </div>
-    ${missing > 0 ? `<p class="look-missing">${missing} piece${missing === 1 ? " is" : "s are"} no longer in the list.</p>` : ""}
-    ${l.note ? `<p class="look-note" dir="auto">${esc(l.note)}</p>` : ""}
-  </div>`;
-}
-
-/* Styling used to be its own screen. It is the same subject as the wardrobe —
-   what you own and what it makes — so it lives at the top of it now. */
-function looksBlock(){
-  const mine = looksHere();
-  const label = who === "all" ? "both of you" : WHOLABEL[who].toLowerCase();
-  return `<div class="ward-looks">
-    <h3>Your looks${mine.length ? ` <b>${mine.length}</b>` : ""}</h3>
-    ${mine.length
-      ? `<p class="note">Saved for ${esc(label)} — each view keeps its own.</p>
-         <div class="looks">${mine.map(lookCard).join("")}</div>`
-      : `<p class="empty-note">No looks saved yet. Put one together from the shelves below and press
-         Save as a look — or build one by hand with ＋ New look at the bottom.</p>`}
-  </div>`;
-}
 const openLooks = () => openWardrobe();
 
 /* ---------- one look ---------- */
@@ -3001,11 +2982,16 @@ function saveLook(){
   if(at >= 0) S.looks[at] = l; else S.looks = (S.looks || []).concat([l]);
   scheduleSave();
   document.getElementById("dlgLook").close();
-  openLooks();
+  renderWardrobe();
   toast(`“${name}” saved.`);
 }
 
 document.getElementById("looksNew").addEventListener("click", () => openLook(null));
+document.getElementById("unskipAll").addEventListener("click", () => {
+  const n = unskipAll();
+  renderWardrobe();
+  toast(n ? `${n} suggestion${n === 1 ? "" : "s"} back.` : "None were hidden.");
+});
 document.getElementById("formLook").addEventListener("submit", e => { e.preventDefault(); saveLook(); });
 document.getElementById("lkPick").addEventListener("input", paintLookPicker);
 document.getElementById("dlgLook").addEventListener("click", e => {
@@ -3022,27 +3008,10 @@ document.getElementById("lkDelete").addEventListener("click", () => {
       const at = (S.looks || []).findIndex(x => x.id === lookDraft.id);
       if(at >= 0){ S.looks[at] = {...S.looks[at], del: true, updatedAt: Date.now()}; scheduleSave(); }
       document.getElementById("dlgLook").close();
-      openLooks();
+      renderWardrobe();
       toast("Look deleted.");
     });
 });
-document.getElementById("wardBody").addEventListener("click", e => {
-  const dl = e.target.closest("[data-look-del]");
-  if(dl){
-    const l = (S.looks || []).find(x => x.id === dl.dataset.lookDel);
-    if(!l) return;
-    if(!arm(dl, "Really?")) return;        // a second press, so nothing goes by accident
-    removeLook(l.id);
-    renderWardrobe();
-    toast(`“${l.name}” deleted.`);
-    return;
-  }
-  const ed = e.target.closest("[data-look-edit]");
-  if(ed){ openLook(ed.dataset.lookEdit); return; }
-  const ph = e.target.closest("[data-look-photo]");
-  if(ph){ const i = S.items.find(x => x.id === ph.dataset.lookPhoto); if(i) openPhoto(photosOf(i), 0, i.name); }
-});
-
 /* ---------- the two doors to Claude ---------- */
 function wardrobeText(){
   const mine = liveItems().filter(i => itemIsMine(i) && !(i.hidden && locked) && (i.status || "bought") !== "todo");
